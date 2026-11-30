@@ -340,7 +340,7 @@
 <div id="app" v-cloak class="max-w-[1680px] mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-2 border-indigo-100 min-h-[96vh] flex flex-col justify-between">
   
   <!-- 家長專屬頁面（只顯示自己孩子的資料） -->
-  <div v-if="parentMode" class="p-3 sm:p-5 max-w-xl mx-auto w-full space-y-3">
+  <div v-if="parentMode" class="p-3 sm:p-5 max-w-xl md:max-w-3xl lg:max-w-5xl mx-auto w-full space-y-3">
     <div class="text-center">
       <div class="text-lg font-black text-indigo-900">🐾 智慧班級經營{{ parentState.className ? ' · ' + parentState.className : '' }}</div>
       <div class="text-xs font-bold text-slate-500">家長專屬頁面</div>
@@ -359,7 +359,8 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl border border-amber-200 shadow p-4 space-y-2">
+      <div class="grid gap-3 md:grid-cols-2 md:items-start">
+      <div class="md:col-start-1 md:row-start-1 bg-white rounded-3xl border border-amber-200 shadow p-4 space-y-2">
         <div class="font-black text-amber-800 text-sm">🌟 今日成長分享</div>
         <div v-if="parentDay() && parentDay().badges.length" class="flex flex-wrap gap-2">
           <span v-for="(b, i) in parentDay().badges" :key="i" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 text-sm font-black text-amber-900"><span class="text-lg leading-none">{{ b.icon }}</span>{{ b.text }}</span>
@@ -373,8 +374,8 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl border border-emerald-200 shadow p-4 space-y-2">
-        <button @click="parentState.hwOpen = !parentState.hwOpen" class="w-full flex items-center justify-between gap-2 text-left active:scale-[.99]">
+      <div class="md:col-start-2 md:row-start-1 md:row-span-2 bg-white rounded-3xl border border-emerald-200 shadow p-4 space-y-2">
+        <div class="w-full flex items-center justify-between gap-2 text-left">
           <span class="font-black text-emerald-900 text-sm">📚 作業繳交及訂正狀況</span>
           <span class="flex items-center gap-2 text-xs font-black shrink-0">
             <template v-if="parentHwSum().total === 0"><span class="text-slate-400">沒有作業</span></template>
@@ -383,10 +384,9 @@
               <span v-if="parentHwSum().f" class="text-amber-700">需訂正 {{ parentHwSum().f }}</span>
               <span :class="parentHwSum().d === parentHwSum().total ? 'text-emerald-700' : 'text-slate-500'">完成 {{ parentHwSum().d }}/{{ parentHwSum().total }}<template v-if="parentHwSum().d === parentHwSum().total"> ✓</template></span>
             </template>
-            <span class="text-slate-400 text-sm transition-transform" :class="parentState.hwOpen ? 'rotate-180' : ''">▾</span>
           </span>
-        </button>
-        <template v-if="parentState.hwOpen">
+        </div>
+        <template v-if="true">
         <div v-for="g in parentHwGroups()" :key="g.label" class="space-y-1.5">
           <div class="text-xs font-black text-emerald-800 pt-1">{{ g.label }}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -402,13 +402,14 @@
         </template>
       </div>
 
-      <div class="bg-white rounded-2xl border-2 border-sky-200 shadow-sm p-3 flex items-center justify-between gap-2">
+      <div class="md:col-start-1 md:row-start-2 bg-white rounded-2xl border-2 border-sky-200 shadow-sm p-3 flex items-center justify-between gap-2">
         <div class="text-sm font-black text-sky-800">🌅 到班時間</div>
         <div class="text-lg font-black" :class="parentDay() && parentDay().leave ? 'text-slate-600' : (parentDay() && parentDay().arrive ? 'text-emerald-600' : 'text-slate-400')">
           <template v-if="parentDay() && parentDay().leave">請假（{{ parentDay().leave }}）</template>
           <template v-else-if="parentDay() && parentDay().arrive">{{ parentDay().arrive }}</template>
           <template v-else>{{ parentIsToday() ? '尚未到班' : '沒有紀錄' }}</template>
         </div>
+      </div>
       </div>
       <div class="text-center text-[11px] font-bold text-slate-400">資料每分鐘自動更新 · 更新於 {{ parentState.updated }}</div>
     </template>
@@ -5293,10 +5294,10 @@ const __app = createApp({
     },
     parentWeekRange() { const w = this.parentWeekBounds(); return w ? Number(w.a.slice(5, 7)) + '/' + Number(w.a.slice(8, 10)) + '～' + Number(w.b.slice(5, 7)) + '/' + Number(w.b.slice(8, 10)) : ''; },
     parentWeekStats() {
-      const w = this.parentWeekBounds();
-      if (!w) return [];
+      const w = this.parentWeekBounds(), cur = this.parentDay();
+      if (!w || !cur) return [];
       const m = new Map(), auto = ['⏰', '📘', '🪥', '🍚'];
-      (this.parentState.days || []).filter(d => d.date >= w.a && d.date <= w.b).forEach(d => {
+      (this.parentState.days || []).filter(d => d.date >= w.a && d.date <= w.b && d.date <= cur.date).forEach(d => {
         (d.badges || []).forEach(b => {
           const g = m.get(b.icon) || { k: b.icon, icon: b.icon, text: b.text.indexOf('擔任') === 0 ? '認真負責' : b.text, n: 0, unit: auto.includes(b.icon) ? '天' : '次' };
           g.n++; m.set(b.icon, g);
