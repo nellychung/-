@@ -2211,7 +2211,7 @@ function parent_(t) {
     const lv = (dy.leave || {})[kid.id];
     const dh = hwAll.filter(h => h.date === dk);
     const gone = (dy.hwGone || {});
-    Object.keys(gone).forEach(id => { const g = gone[id]; if (g && g.s && g.s[kid.id]) dh.push({ title: g.t, state: g.s[kid.id] }); });
+    Object.keys(gone).forEach(id => { const g = gone[id]; if (g && g.s && g.s[kid.id] && g.s[kid.id] !== 'n') dh.push({ title: g.t, state: g.s[kid.id] }); });
     const bs = [];
     if (arr && !lv) {
       const late = (arr.late !== undefined && arr.late !== null) ? !!arr.late : String(arr.t).slice(0, 5) > lateT;
