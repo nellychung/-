@@ -1001,7 +1001,7 @@
         <div v-if="!seekGroups.length" class="bg-white rounded-3xl p-8 text-center text-slate-400 font-bold">今天還沒有作業</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
         <div v-for="g in seekGroups" :key="g.hw.id" class="zy-font rounded-2xl px-3 py-2 border-2" :class="g.miss.length || g.fix.length ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'">
-          <div class="flex items-center gap-1.5 mb-1"><span class="text-lg">{{ g.icon }}</span><span class="text-base font-black text-slate-800 leading-tight">{{ g.hw.title }}</span>
+          <div class="flex items-center gap-1.5 mb-1"><span class="text-lg">{{ g.icon }}</span><span class="text-base font-black text-slate-800 leading-tight"><span v-if="hwMd(g.hw)" class="opacity-60 mr-1">{{ hwMd(g.hw) }}</span>{{ g.hw.title }}</span>
             <span v-if="!g.miss.length && !g.fix.length" class="text-sm font-black text-emerald-600 ml-auto">全部完成</span></div>
           <div v-if="g.miss.length" class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="text-sm font-black text-rose-600 w-[5.5rem] shrink-0">還沒交</span>
@@ -1028,7 +1028,7 @@
               </tr></thead>
               <tbody>
                 <tr v-for="hw in shownHw" :key="hw.id">
-                  <th class="hwt-rn truncate">{{ hw.title }}</th>
+                  <th class="hwt-rn truncate"><span v-if="hwMd(hw)" class="opacity-60 mr-1">{{ hwMd(hw) }}</span>{{ hw.title }}</th>
                   <td v-for="st in seatStudents" :key="st.id" style="height:38px"><i class="hwc block" :class="'hwc-' + hwState(st, hw)"></i></td>
                 </tr>
               </tbody>
@@ -1066,7 +1066,7 @@
                 </tr></thead>
                 <tbody>
                   <tr v-for="hw in shownHw" :key="hw.id">
-                    <th class="hwt-rn truncate">{{ hw.title }}</th>
+                    <th class="hwt-rn truncate"><span v-if="hwMd(hw)" class="opacity-60 mr-1">{{ hwMd(hw) }}</span>{{ hw.title }}</th>
                     <td v-for="st in seatStudents" :key="st.id" style="height:38px"><i class="hwc block" :class="'hwc-' + hwState(st, hw)"></i></td>
                   </tr>
                 </tbody>
@@ -1076,7 +1076,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div v-for="hw in shownHw" :key="hw.id" class="rounded-2xl border-2 border-purple-100 bg-purple-50/40 p-2">
                 <div class="flex items-center gap-2 mb-2">
-                  <span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span>
+                  <span v-if="hwMd(hw)" class="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-600 shrink-0">{{ hwMd(hw) }}</span><span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span>
                   <span class="ml-auto text-xs font-black px-2 py-0.5 rounded-full" :class="hwCount(hw, 'n') + hwCount(hw, 'f') ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'">{{ hwCount(hw, 'n') + hwCount(hw, 'f') ? '未完成 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) : '🎉 全部完成' }}</span>
                   <button @click="hwCfgId = hw.id" :title="'訂正期限：' + hwDaysText(hw)" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-purple-200 text-[11px] font-black text-purple-600">⚙️ {{ hwDaysText(hw) }}</button>
                   <button @click="removeHomework(hw.id)" class="text-rose-300 hover:text-rose-500 shrink-0 px-1">✕</button>
@@ -3829,6 +3829,7 @@ const __app = createApp({
   },
 
   methods: {
+    hwMd(hw) { const d = hw && hw.date; return d && /^\d{4}-\d\d-\d\d$/.test(d) ? Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) : ''; },
 
     // ---------- 早自修 ----------
     ensureDay() {
