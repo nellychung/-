@@ -1001,7 +1001,7 @@
         <div v-if="!seekGroups.length" class="bg-white rounded-3xl p-8 text-center text-slate-400 font-bold">今天還沒有作業</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
         <div v-for="g in seekGroups" :key="g.hw.id" class="zy-font rounded-2xl px-3 py-2 border-2" :class="g.miss.length || g.fix.length ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'">
-          <div class="flex items-center gap-1.5 mb-1"><span class="text-lg">{{ g.icon }}</span><span class="text-base font-black text-slate-800 leading-tight"><span v-if="hwMd(g.hw)" class="opacity-60 mr-1">{{ hwMd(g.hw) }}</span>{{ g.hw.title }}</span>
+          <div class="flex items-center gap-1.5 mb-1"><span class="text-lg">{{ g.icon }}</span><span class="text-base font-black text-slate-800 leading-tight">{{ g.hw.title }}</span>
             <span v-if="!g.miss.length && !g.fix.length" class="text-sm font-black text-emerald-600 ml-auto">全部完成</span></div>
           <div v-if="g.miss.length" class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="text-sm font-black text-rose-600 w-[5.5rem] shrink-0">還沒交</span>
@@ -1017,23 +1017,19 @@
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-black text-slate-600 mb-2">
             <span class="zy-font text-base text-purple-700">📊 全班總覽</span>
             <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-rose-400"></i>未交</span>
-            <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-amber-400"></i>需訂正</span>
-            <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-green-600"></i>已完成</span>
+            <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-amber-400"></i>待訂正</span>
+            <span class="text-slate-400">（目前顯示中的作業合計）</span>
           </div>
-          <div class="overflow-x-auto custom-scroll">
-            <table class="hwt">
-              <thead><tr>
-                <th class="hwt-rn text-purple-500">作業 ＼ 座號</th>
-                <th v-for="st in seatStudents" :key="st.id" class="hwt-sn">{{ st.seatNumber }}</th>
-              </tr></thead>
-              <tbody>
-                <tr v-for="hw in shownHw" :key="hw.id">
-                  <th class="hwt-rn truncate"><span v-if="hwMd(hw)" class="opacity-60 mr-1">{{ hwMd(hw) }}</span>{{ hw.title }}</th>
-                  <td v-for="st in seatStudents" :key="st.id" style="height:38px"><i class="hwc block" :class="'hwc-' + hwState(st, hw)"></i></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-10 gap-2">
+  <div v-for="r in seatHwSummary" :key="r.id" class="rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
+    <div class="zy-font text-xl font-black leading-none text-purple-900">{{ r.seat }}</div>
+    <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
+      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
+      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
+    </div>
+    <div v-else class="mt-1 text-[12px] font-black text-emerald-600">✓ 全完成</div>
+  </div>
+</div>
         </div>
       </div>
 
@@ -1058,20 +1054,16 @@
               <button v-if="oldHwCount" @click="hwShowOld = !hwShowOld" class="ml-auto px-3 py-1 rounded-full bg-slate-100 text-slate-500">{{ hwShowOld ? '收起更早的作業' : '顯示更早的作業（' + oldHwCount + '）' }}</button>
             </div>
 
-            <div v-if="hwOverview" class="overflow-x-auto custom-scroll mb-3">
-              <table class="hwt">
-                <thead><tr>
-                  <th class="hwt-rn text-purple-500">作業 ＼ 座號</th>
-                  <th v-for="st in seatStudents" :key="st.id" class="hwt-sn">{{ st.seatNumber }}</th>
-                </tr></thead>
-                <tbody>
-                  <tr v-for="hw in shownHw" :key="hw.id">
-                    <th class="hwt-rn truncate"><span v-if="hwMd(hw)" class="opacity-60 mr-1">{{ hwMd(hw) }}</span>{{ hw.title }}</th>
-                    <td v-for="st in seatStudents" :key="st.id" style="height:38px"><i class="hwc block" :class="'hwc-' + hwState(st, hw)"></i></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <div v-if="hwOverview" class="mb-3"><div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-10 gap-2">
+  <div v-for="r in seatHwSummary" :key="r.id" class="rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
+    <div class="zy-font text-xl font-black leading-none text-purple-900">{{ r.seat }}</div>
+    <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
+      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
+      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
+    </div>
+    <div v-else class="mt-1 text-[12px] font-black text-emerald-600">✓ 全完成</div>
+  </div>
+</div></div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div v-for="hw in shownHw" :key="hw.id" class="rounded-2xl border-2 border-purple-100 bg-purple-50/40 p-2">
@@ -3761,6 +3753,13 @@ const __app = createApp({
     },
     seatStudents() { return [...this.students].sort((a, b) => a.seatNumber - b.seatNumber); },
     hwCutoff() { const d = new Date(); d.setDate(d.getDate() - 14); return pkDateKey(d); },
+    seatHwSummary() {
+      return this.seatStudents.map(st => {
+        let n = 0, f = 0;
+        this.shownHw.forEach(h => { const x = this.hwState(st, h); if (x === 'n') n++; else if (x === 'f') f++; });
+        return { id: st.id, seat: st.seatNumber, n, f };
+      });
+    },
     shownHw() { return this.hwShowOld ? this.homeworkList : this.homeworkList.filter(h => !this.hwIsOld(h)); },
     oldHwCount() { return this.homeworkList.filter(h => this.hwIsOld(h)).length; },
     hwCfgTitle() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? h.title : ''; },
