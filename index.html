@@ -76,11 +76,14 @@
     .ck-big .ck-svg{width:min(92%,max(240px,calc(100vh - 320px)));height:auto;aspect-ratio:1}
     .ck-big .ck-digit{font-size:clamp(2.5rem,5vw,4.25rem);margin-top:.5rem}
     @media (min-width:1024px){.ck-big{flex-direction:row!important;gap:2.2rem}.ck-big .ck-svg{width:min(62%,max(260px,calc(100vh - 290px)))}.ck-big .ck-digit{font-size:clamp(3rem,5.5vw,6rem);margin-top:0}}
+    .lunch-grid{display:grid;gap:.5rem;grid-template-columns:1fr 1fr;align-items:start}
+    .lunch-grid>.lg-c{grid-column:1 / -1;order:-1}
+    @media (min-width:1024px){.lunch-grid{grid-template-columns:minmax(170px,19%) minmax(0,1fr) minmax(170px,19%)}.lunch-grid>.lg-c{grid-column:2;grid-row:1;order:0}.lunch-grid>.lg-l{grid-column:1;grid-row:1}.lunch-grid>.lg-r{grid-column:3;grid-row:1}}
     .lk-stage{position:relative}
     .lk-solo{grid-template-columns:minmax(0,1fr)}
-    .lk-corner{position:absolute;left:10px;bottom:10px;z-index:5;width:132px;gap:.2rem;padding:.35rem!important}
+    .lk-corner{position:absolute;left:10px;bottom:10px;z-index:5;width:160px;gap:.2rem;padding:.35rem!important}
     .lk-corner .tm-digits{font-size:1.7rem}
-    .lk-corner button{padding:.15rem .5rem!important;font-size:.7rem!important}
+    .lk-corner button{padding:.15rem .5rem!important;font-size:.7rem!important;white-space:nowrap}
     .lk-corner input{width:2.4rem!important}
     .tm-digits{font-size:2.2rem}
     .tm-big .tm-digits{font-size:clamp(6rem,24vw,18rem)}
@@ -707,7 +710,7 @@
 
       <!-- 頁面：午餐（用 v-show，切到別頁影片也不會中斷） -->
       <div v-show="currentTab === 'lunch'" class="grid gap-2 lg:grid-cols-[minmax(300px,24%)_1fr] items-start">
-        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg:order-1">
+        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg-l">
           <div v-for="m in [lunchDefs.meal]" :key="m.k" class="space-y-1">
             <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
             <div class="grid gap-1 grid-cols-4 xl:grid-cols-5" style="grid-auto-rows:3rem">
@@ -720,7 +723,7 @@
           </div>
           <div v-if="mealWeekTop.length" class="bg-amber-50 border border-amber-200 rounded-xl px-2 py-1 text-[11px] font-black text-amber-800">🍚 本週吃光光：<span v-for="(t, i) in mealWeekTop" :key="t.id" class="mr-2">{{ i + 1 }}. {{ t.seatNumber }} 號（{{ t.n }} 天）</span></div>
         </div>
-        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg:order-3">
+        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg-r">
           <div v-for="m in [lunchDefs.brush]" :key="m.k" class="space-y-1">
             <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
             <div class="grid gap-1 grid-cols-4 xl:grid-cols-5" style="grid-auto-rows:3rem">
@@ -732,7 +735,7 @@
             </div>
           </div>
         </div>
-        <div class="space-y-2 min-w-0 col-span-2 order-first lg:col-span-1 lg:order-2">
+        <div class="space-y-2 min-w-0 lg-c">
           <div class="flex flex-wrap items-center gap-2 bg-white/90 rounded-2xl border border-orange-200 px-3 py-1.5 text-[11px] font-black text-slate-600">
             <label class="flex items-center gap-1 flex-1 min-w-[200px]">▶ YouTube
               <input v-model="daily.settings.videoUrl" @change="saveDaily" placeholder="貼上影片或播放清單網址" class="flex-1 px-2 py-1 rounded-lg border border-orange-200 bg-white text-xs font-bold min-w-0" /></label>
