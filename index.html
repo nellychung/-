@@ -709,7 +709,7 @@
       </div>
 
       <!-- 頁面：午餐（用 v-show，切到別頁影片也不會中斷） -->
-      <div v-show="currentTab === 'lunch'" class="grid gap-2 lg:grid-cols-[minmax(300px,24%)_1fr] items-start">
+      <div v-show="currentTab === 'lunch'" class="lunch-grid">
         <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg-l">
           <div v-for="m in [lunchDefs.meal]" :key="m.k" class="space-y-1">
             <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
