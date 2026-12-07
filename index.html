@@ -704,9 +704,10 @@
           <div v-for="m in [{k:'brush',icon:'🪥',name:'刷牙',hd:'bg-emerald-500',on:'bg-emerald-600 border-emerald-800'},{k:'meal',icon:'🍚',name:'吃光光',hd:'bg-amber-500',on:'bg-amber-600 border-amber-800'}]" :key="m.k" class="space-y-1">
             <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
             <div class="grid gap-1 grid-cols-5" style="grid-auto-rows:2.5rem">
-              <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="m.k === 'meal' ? mealTap(stu) : brushTap(stu)" class="h-full flex items-center justify-center rounded-xl border-2 px-0.5 text-center leading-none transition active:scale-95 min-w-0"
+              <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="m.k === 'meal' ? mealTap(stu) : brushTap(stu)" class="relative h-full flex items-center justify-center rounded-xl border-2 px-0.5 text-center leading-none transition active:scale-95 min-w-0"
                       :class="dayRec[m.k][stu.id] ? m.on + ' text-white shadow-inner' : 'bg-white border-orange-200 text-[#8a3b12] hover:bg-orange-50'">
                 <span class="text-xl leading-none font-black">{{ stu.seatNumber }}</span>
+                <span v-if="stu.anim && String(stu.anim.tag).includes(m.name)" :key="stu.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-2xl animate-float-num whitespace-nowrap" :class="stu.anim.type === '+1' ? 'text-emerald-500' : 'text-rose-500'" style="text-shadow:0 0 6px #fff,0 0 3px #fff">{{ stu.anim.label }}</span>
               </button>
             </div>
           </div>
