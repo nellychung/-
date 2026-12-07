@@ -75,6 +75,10 @@
     .ck-svg{width:150px;height:150px}
     .ck-big .ck-svg{width:min(92%,max(240px,calc(100vh - 320px)));height:auto;aspect-ratio:1}
     .ck-big .ck-digit{font-size:clamp(2.5rem,5vw,4.25rem);margin-top:.5rem}
+    .lk-fill{grid-row:1 / span 2;align-self:stretch;gap:.9rem}
+    .lk-fill .tm-digits{font-size:clamp(3rem,5.5vw,5rem)}
+    .lk-fill button{font-size:1rem;padding:.45rem 1rem;border-radius:.8rem}
+    .lk-fill input{font-size:1rem;width:3.5rem;padding:.35rem}
     .tm-digits{font-size:2.2rem}
     .tm-big .tm-digits{font-size:clamp(6rem,24vw,18rem)}
     .tm-big .tm-done{font-size:2.2rem}
@@ -83,7 +87,7 @@
     .tm-big{gap:.8rem}
     .lk-video{aspect-ratio:16/9;width:100%}
     .lk-video-main{width:min(100%,calc((100vh - 235px) * 16 / 9));justify-self:center;align-self:center;min-height:0}
-    @media (max-width:1023px){.lk-stage{grid-template-columns:1fr}.lk-main,.lk-s1,.lk-s2{grid-column:1;grid-row:auto;min-height:0}}
+    @media (max-width:1023px){.lk-stage{grid-template-columns:1fr}.lk-main,.lk-s1,.lk-s2,.lk-fill{grid-column:1;grid-row:auto;min-height:0}}
     .animal-3d-img {
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
       transition: transform 0.3s ease;
@@ -744,7 +748,7 @@
             </svg>
             <div class="ck-digit text-xl font-black text-[#d9480f] tabular-nums leading-none">{{ currentTimeStr }}</div>
           </div>
-          <div class="tm-box bg-white/90 rounded-2xl border-2 p-2 flex flex-col items-center justify-center gap-1" :class="[lunchStage === 'timer' ? 'lk-main tm-big' : 'lk-s2', timers[timerMode].running && timers[timerMode].left <= 10 ? 'tm-ring border-rose-400' : 'border-orange-200']">
+          <div class="tm-box bg-white/90 rounded-2xl border-2 p-2 flex flex-col items-center justify-center gap-1" :class="[lunchStage === 'timer' ? 'lk-main tm-big' : (lunchPlaying ? 'lk-s2' : 'lk-s2 lk-fill'), timers[timerMode].running && timers[timerMode].left <= 10 ? 'tm-ring border-rose-400' : 'border-orange-200']">
             <div class="flex gap-1">
               <button @click="setTimerMode('gargle')" class="px-2 py-0.5 rounded-lg text-[11px] font-black border" :class="timerMode === 'gargle' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">💧漱口 {{ Math.round((daily.settings.gargleSec || 60) / 60 * 10) / 10 }}分</button>
               <button @click="setTimerMode('brush')" class="px-2 py-0.5 rounded-lg text-[11px] font-black border" :class="timerMode === 'brush' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">🪥刷牙 {{ Math.round((daily.settings.brushSec || 180) / 60 * 10) / 10 }}分</button>
