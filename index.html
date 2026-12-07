@@ -1055,6 +1055,7 @@
         <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-3 rounded-3xl shadow-lg flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-black flex items-center gap-2 mr-1"><span>📚</span> 作業・訂正</h2>
           <button @click="hwOverview = !hwOverview" class="hw-pill bg-white/20 text-white" :class="hwOverview ? '!bg-white !text-purple-700' : ''">📊 全班總覽</button>
+          <button v-if="goneList.length" @click="goneOpen = !goneOpen" class="hw-pill bg-white/20 text-white" :class="goneOpen ? '!bg-white !text-purple-700' : ''">🧹 家長頁已刪作業（{{ goneList.length }}）</button>
           <div class="flex items-center gap-1 bg-white/15 p-1.5 rounded-2xl ml-auto">
             <input v-model="newHomeworkTitle" @keyup.enter="addHomework" placeholder="新作業名稱 (例：數學習作 P.15)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 outline-none w-48 sm:w-60" />
             <button @click="addHomework" class="px-3 py-1.5 bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-xs font-black rounded-xl shadow">＋ 新增作業</button>
@@ -1062,6 +1063,12 @@
           <span class="text-[11px] text-purple-100 font-bold basis-full">預設未交（粉紅）。點一下＝需訂正（+1）；再點一下＝已完成（期限內 +1）；一次就對就連點兩下。長按格子＝取消。每份作業每人最多 2 分。</span>
         </div>
 
+        <div v-if="goneOpen && goneList.length" class="bg-white/95 rounded-3xl border-2 border-rose-200 p-3 shadow-md space-y-1.5">
+          <div class="text-xs font-black text-rose-600">這些是已刪除、但家長頁仍會顯示的作業紀錄。要清哪一項，就按那一項的 ✕（一次只清一項，不影響孩子的分數和其他作業）。</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span v-for="g in goneList" :key="g.date + g.id" class="inline-flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-full pl-3 pr-1 py-0.5 text-xs font-black text-slate-700">{{ g.md }}　{{ g.title }}<button @click="removeGone(g)" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-100">✕</button></span>
+          </div>
+        </div>
         <div class="bg-white/95 rounded-3xl border-2 border-purple-200 p-3 shadow-md">
           <div v-if="homeworkList.length === 0" class="text-center py-12 text-slate-400 font-bold">目前還沒有作業，請從上方新增。</div>
           <template v-else>
@@ -3471,6 +3478,7 @@ const __app = createApp({
       boardPhoto: '',
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
+      goneOpen: false,
       lunchPlaying: false,
       timerFocus: false,
       backupTick: 0,
@@ -3771,6 +3779,14 @@ const __app = createApp({
     },
     seatStudents() { return [...this.students].sort((a, b) => a.seatNumber - b.seatNumber); },
     hwCutoff() { const d = new Date(); d.setDate(d.getDate() - 14); return pkDateKey(d); },
+    goneList() {
+      const r = [];
+      Object.keys(this.daily.days || {}).sort().reverse().forEach(d => {
+        const g = (this.daily.days[d] || {}).hwGone || {};
+        Object.keys(g).forEach(id => r.push({ date: d, id: id, title: g[id].t, md: Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) }));
+      });
+      return r;
+    },
     seatHwSummary() {
       return this.seatStudents.map(st => {
         let n = 0, f = 0;
@@ -5526,6 +5542,11 @@ const __app = createApp({
       this.saveData();
     },
 
+    removeGone(g) {
+      const day = this.daily.days[g.date];
+      if (day && day.hwGone) delete day.hwGone[g.id];
+      this.saveData();
+    },
     async removeHomework(hwId) {
       if (!(await this.askConfirm('確定要刪除這項作業紀錄嗎？'))) return;
       // 刪除前先把「當天作業」的結果存進當天紀錄，家長頁當天仍會看到（測試用的作業可選擇不保留）
