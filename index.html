@@ -76,10 +76,12 @@
     .ck-big .ck-svg{width:min(92%,max(240px,calc(100vh - 320px)));height:auto;aspect-ratio:1}
     .ck-big .ck-digit{font-size:clamp(2.5rem,5vw,4.25rem);margin-top:.5rem}
     @media (min-width:1024px){.ck-big{flex-direction:row!important;gap:2.2rem}.ck-big .ck-svg{width:min(62%,max(260px,calc(100vh - 290px)))}.ck-big .ck-digit{font-size:clamp(3rem,5.5vw,6rem);margin-top:0}}
-    .lk-fill{grid-row:1 / span 2;align-self:stretch;gap:.9rem}
-    .lk-fill .tm-digits{font-size:clamp(3rem,5.5vw,5rem)}
-    .lk-fill button{font-size:1rem;padding:.45rem 1rem;border-radius:.8rem}
-    .lk-fill input{font-size:1rem;width:3.5rem;padding:.35rem}
+    .lk-stage{position:relative}
+    .lk-solo{grid-template-columns:minmax(0,1fr)}
+    .lk-corner{position:absolute;left:10px;bottom:10px;z-index:5;width:132px;gap:.2rem;padding:.35rem!important}
+    .lk-corner .tm-digits{font-size:1.7rem}
+    .lk-corner button{padding:.15rem .5rem!important;font-size:.7rem!important}
+    .lk-corner input{width:2.4rem!important}
     .tm-digits{font-size:2.2rem}
     .tm-big .tm-digits{font-size:clamp(6rem,24vw,18rem)}
     .tm-big .tm-done{font-size:2.2rem}
@@ -88,7 +90,7 @@
     .tm-big{gap:.8rem}
     .lk-video{aspect-ratio:16/9;width:100%}
     .lk-video-main{width:min(100%,calc((100vh - 235px) * 16 / 9));justify-self:center;align-self:center;min-height:0}
-    @media (max-width:1023px){.lk-stage{grid-template-columns:1fr}.lk-main,.lk-s1,.lk-s2,.lk-fill{grid-column:1;grid-row:auto;min-height:0}}
+    @media (max-width:1023px){.lk-stage{grid-template-columns:1fr}.lk-main,.lk-s1,.lk-s2{grid-column:1;grid-row:auto;min-height:0}}
     .animal-3d-img {
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
       transition: transform 0.3s ease;
@@ -705,10 +707,10 @@
 
       <!-- 頁面：午餐（用 v-show，切到別頁影片也不會中斷） -->
       <div v-show="currentTab === 'lunch'" class="grid gap-2 lg:grid-cols-[minmax(300px,24%)_1fr] items-start">
-        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5">
-          <div v-for="m in [{k:'brush',icon:'🪥',name:'刷牙',hd:'bg-emerald-500',on:'bg-emerald-600 border-emerald-800'},{k:'meal',icon:'🍚',name:'吃光光',hd:'bg-amber-500',on:'bg-amber-600 border-amber-800'}]" :key="m.k" class="space-y-1">
+        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg:order-1">
+          <div v-for="m in [lunchDefs.meal]" :key="m.k" class="space-y-1">
             <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
-            <div class="grid gap-1 grid-cols-5" style="grid-auto-rows:2.5rem">
+            <div class="grid gap-1 grid-cols-4 xl:grid-cols-5" style="grid-auto-rows:3rem">
               <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="m.k === 'meal' ? mealTap(stu) : brushTap(stu)" class="relative h-full flex items-center justify-center rounded-xl border-2 px-0.5 text-center leading-none transition active:scale-95 min-w-0"
                       :class="dayRec[m.k][stu.id] ? m.on + ' text-white shadow-inner' : 'bg-white border-orange-200 text-[#8a3b12] hover:bg-orange-50'">
                 <span class="text-xl leading-none font-black">{{ stu.seatNumber }}</span>
@@ -717,10 +719,20 @@
             </div>
           </div>
           <div v-if="mealWeekTop.length" class="bg-amber-50 border border-amber-200 rounded-xl px-2 py-1 text-[11px] font-black text-amber-800">🍚 本週吃光光：<span v-for="(t, i) in mealWeekTop" :key="t.id" class="mr-2">{{ i + 1 }}. {{ t.seatNumber }} 號（{{ t.n }} 天）</span></div>
-          <div class="text-[10px] font-bold text-slate-400 px-1">依座號排列（每排 5 個）。上方刷牙、下方吃光光，直接點座號 +1 分（每人每天一次）；再點一次就扣回來。</div>
         </div>
-
-        <div class="space-y-2 min-w-0">
+        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5 min-w-0 lg:order-3">
+          <div v-for="m in [lunchDefs.brush]" :key="m.k" class="space-y-1">
+            <div class="rounded-xl px-2 py-0.5 text-sm font-black text-white flex items-center justify-between" :class="m.hd"><span>{{ m.icon }} {{ m.name }}</span><span>{{ Object.keys(dayRec[m.k]).length }} / {{ students.length }}</span></div>
+            <div class="grid gap-1 grid-cols-4 xl:grid-cols-5" style="grid-auto-rows:3rem">
+              <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="m.k === 'meal' ? mealTap(stu) : brushTap(stu)" class="relative h-full flex items-center justify-center rounded-xl border-2 px-0.5 text-center leading-none transition active:scale-95 min-w-0"
+                      :class="dayRec[m.k][stu.id] ? m.on + ' text-white shadow-inner' : 'bg-white border-orange-200 text-[#8a3b12] hover:bg-orange-50'">
+                <span class="text-xl leading-none font-black">{{ stu.seatNumber }}</span>
+                <span v-if="stu.anim && String(stu.anim.tag).includes(m.name)" :key="stu.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-2xl animate-float-num whitespace-nowrap" :class="stu.anim.type === '+1' ? 'text-emerald-500' : 'text-rose-500'" style="text-shadow:0 0 6px #fff,0 0 3px #fff">{{ stu.anim.label }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2 min-w-0 col-span-2 order-first lg:col-span-1 lg:order-2">
           <div class="flex flex-wrap items-center gap-2 bg-white/90 rounded-2xl border border-orange-200 px-3 py-1.5 text-[11px] font-black text-slate-600">
             <label class="flex items-center gap-1 flex-1 min-w-[200px]">▶ YouTube
               <input v-model="daily.settings.videoUrl" @change="saveDaily" placeholder="貼上影片或播放清單網址" class="flex-1 px-2 py-1 rounded-lg border border-orange-200 bg-white text-xs font-bold min-w-0" /></label>
@@ -731,7 +743,7 @@
             <button @click="toggleLunchAuto" class="px-3 py-1 rounded-xl font-black border" :class="lunchAuto ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300'">{{ lunchAuto ? '✓ 這台自動播放＋鬧鐘' : '這台不自動執行' }}</button>
             <button @click="testLunch" class="px-2 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 font-black">🧪 測試</button>
           </div>
-          <div class="lk-stage">
+          <div class="lk-stage" :class="lunchStage === 'clock' && !lunchPlaying ? 'lk-solo' : ''">
           <div v-show="lunchPlaying" class="bg-black rounded-3xl overflow-hidden shadow-lg relative lk-video" :class="lunchStage === 'video' ? 'lk-main lk-video-main' : 'lk-s2'">
             <div id="ytHost" class="absolute inset-0 w-full h-full"></div>
             <button v-if="lunchPlaying && ytMuted" @click="unmuteYT" class="absolute top-2 left-2 z-10 px-4 py-2 rounded-2xl bg-amber-400 text-slate-900 font-black text-lg shadow-lg">🔊 開聲音</button>
@@ -749,7 +761,7 @@
             </svg>
             <div class="ck-digit text-xl font-black text-[#d9480f] tabular-nums leading-none">{{ currentTimeStr }}</div>
           </div>
-          <div class="tm-box bg-white/90 rounded-2xl border-2 p-2 flex flex-col items-center justify-center gap-1" :class="[lunchStage === 'timer' ? 'lk-main tm-big' : (lunchPlaying ? 'lk-s2' : 'lk-s2 lk-fill'), timers[timerMode].running && timers[timerMode].left <= 10 ? 'tm-ring border-rose-400' : 'border-orange-200']">
+          <div class="tm-box bg-white/90 rounded-2xl border-2 p-2 flex flex-col items-center justify-center gap-1" :class="[lunchStage === 'timer' ? 'lk-main tm-big' : (lunchStage === 'clock' && !lunchPlaying ? 'lk-corner' : 'lk-s2'), timers[timerMode].running && timers[timerMode].left <= 10 ? 'tm-ring border-rose-400' : 'border-orange-200']">
             <div class="flex gap-1">
               <button @click="setTimerMode('gargle')" class="px-2 py-0.5 rounded-lg text-[11px] font-black border" :class="timerMode === 'gargle' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">💧漱口 {{ Math.round((daily.settings.gargleSec || 60) / 60 * 10) / 10 }}分</button>
               <button @click="setTimerMode('brush')" class="px-2 py-0.5 rounded-lg text-[11px] font-black border" :class="timerMode === 'brush' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">🪥刷牙 {{ Math.round((daily.settings.brushSec || 180) / 60 * 10) / 10 }}分</button>
@@ -3455,6 +3467,7 @@ const __app = createApp({
       boardDateEdit: false,
       boardPhoto: '',
       photoMsg: '',
+      lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
       lunchPlaying: false,
       timerFocus: false,
       backupTick: 0,
