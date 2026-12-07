@@ -5528,9 +5528,10 @@ const __app = createApp({
 
     async removeHomework(hwId) {
       if (!(await this.askConfirm('確定要刪除這項作業紀錄嗎？'))) return;
-      // 刪除前先把「當天作業」的結果存進當天紀錄，家長頁當天仍會看到
+      // 刪除前先把「當天作業」的結果存進當天紀錄，家長頁當天仍會看到（測試用的作業可選擇不保留）
       const hw = this.homeworkList.find(h => h.id === hwId);
-      if (hw && hw.date) {
+      const keep = await this.askConfirm('家長頁要保留這項作業的紀錄嗎？\n按「確定」＝保留；按「取消」＝家長頁也一併刪除（測試用的作業請選取消）');
+      if (hw && hw.date && keep) {
         const d = this.daily.days;
         if (!d[hw.date]) d[hw.date] = { arrive: {}, leave: {}, brush: {}, meal: {}, pts: {}, net: {}, hw: {}, bdg: {} };
         if (!d[hw.date].hwGone) d[hw.date].hwGone = {};
@@ -5538,6 +5539,7 @@ const __app = createApp({
         this.students.forEach(st => { sn[st.id] = this.hwState(st, hw); });
         d[hw.date].hwGone[hwId] = { t: hw.title, s: sn };
       }
+      if (!keep && hw && hw.date && this.daily.days[hw.date] && this.daily.days[hw.date].hwGone) delete this.daily.days[hw.date].hwGone[hwId];
       this.homeworkList = this.homeworkList.filter(h => h.id !== hwId);
       this.saveData();
     },
