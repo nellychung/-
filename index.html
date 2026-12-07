@@ -706,7 +706,7 @@
             <div class="grid gap-1 grid-cols-5" style="grid-auto-rows:2.5rem">
               <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="m.k === 'meal' ? mealTap(stu) : brushTap(stu)" class="h-full flex items-center justify-center rounded-xl border-2 px-0.5 text-center leading-none transition active:scale-95 min-w-0"
                       :class="dayRec[m.k][stu.id] ? m.on + ' text-white shadow-inner' : 'bg-white border-orange-200 text-[#8a3b12] hover:bg-orange-50'">
-                <span class="flex flex-nowrap items-center justify-center gap-x-1 whitespace-nowrap"><span class="text-lg leading-none font-black">{{ stu.seatNumber }}</span><span class="text-[10px] leading-none font-black text-amber-700 bg-white/80 border border-amber-200 rounded-full px-1 py-0.5">{{ stu.score }}</span></span>
+                <span class="text-xl leading-none font-black">{{ stu.seatNumber }}</span>
               </button>
             </div>
           </div>
