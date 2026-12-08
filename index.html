@@ -1055,6 +1055,7 @@
         <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-3 rounded-3xl shadow-lg flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-black flex items-center gap-2 mr-1"><span>📚</span> 作業・訂正</h2>
           <button @click="hwOverview = !hwOverview" class="hw-pill bg-white/20 text-white" :class="hwOverview ? '!bg-white !text-purple-700' : ''">📊 全班總覽</button>
+          <button v-if="delStack.length" @click="undoRemoveHw" class="hw-pill bg-yellow-300 text-slate-900">↩ 復原「{{ delStack[delStack.length - 1].hw.title }}」</button>
           <button v-if="goneList.length" @click="goneOpen = !goneOpen" class="hw-pill bg-white/20 text-white" :class="goneOpen ? '!bg-white !text-purple-700' : ''">🧹 家長頁已刪作業（{{ goneList.length }}）</button>
           <div class="flex items-center gap-1 bg-white/15 p-1.5 rounded-2xl ml-auto">
             <input v-model="newHomeworkTitle" @keyup.enter="addHomework" placeholder="新作業名稱 (例：數學習作 P.15)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 outline-none w-48 sm:w-60" />
@@ -3479,6 +3480,7 @@ const __app = createApp({
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
       goneOpen: false,
+      delStack: [],
       lunchPlaying: false,
       timerFocus: false,
       backupTick: 0,
@@ -5548,11 +5550,10 @@ const __app = createApp({
       this.saveData();
     },
     async removeHomework(hwId) {
-      if (!(await this.askConfirm('確定要刪除這項作業紀錄嗎？'))) return;
-      // 刪除前先把「當天作業」的結果存進當天紀錄，家長頁當天仍會看到（測試用的作業可選擇不保留）
+      if (!(await this.askConfirm('確定要刪除這項作業嗎？\n（刪錯了可以按上方「↩ 復原」找回來）'))) return;
+      // 刪除前先把「當天作業」的結果存進當天紀錄，家長頁當天仍會看到（不想留的，可在上方「🧹 家長頁已刪作業」逐項清掉）
       const hw = this.homeworkList.find(h => h.id === hwId);
-      const keep = await this.askConfirm('家長頁要保留這項作業的紀錄嗎？\n按「確定」＝保留；按「取消」＝家長頁也一併刪除（測試用的作業請選取消）');
-      if (hw && hw.date && keep) {
+      if (hw && hw.date) {
         const d = this.daily.days;
         if (!d[hw.date]) d[hw.date] = { arrive: {}, leave: {}, brush: {}, meal: {}, pts: {}, net: {}, hw: {}, bdg: {} };
         if (!d[hw.date].hwGone) d[hw.date].hwGone = {};
@@ -5560,8 +5561,19 @@ const __app = createApp({
         this.students.forEach(st => { sn[st.id] = this.hwState(st, hw); });
         d[hw.date].hwGone[hwId] = { t: hw.title, s: sn };
       }
-      if (!keep && hw && hw.date && this.daily.days[hw.date] && this.daily.days[hw.date].hwGone) delete this.daily.days[hw.date].hwGone[hwId];
+      if (hw) { this.delStack.push({ hw: JSON.parse(JSON.stringify(hw)), idx: this.homeworkList.indexOf(hw) }); if (this.delStack.length > 5) this.delStack.shift(); }
       this.homeworkList = this.homeworkList.filter(h => h.id !== hwId);
+      this.saveData();
+    },
+    undoRemoveHw() {
+      const x = this.delStack.pop();
+      if (!x) return;
+      if (this.homeworkList.some(h => h.id === x.hw.id)) return;
+      const i = Math.min(Math.max(x.idx, 0), this.homeworkList.length);
+      this.homeworkList.splice(i, 0, x.hw);
+      const day = x.hw.date && this.daily.days[x.hw.date];
+      if (day && day.hwGone) delete day.hwGone[x.hw.id];
+      this.showToast('已復原「' + x.hw.title + '」');
       this.saveData();
     },
 
