@@ -1065,6 +1065,19 @@
           <span class="text-[11px] text-purple-100 font-bold basis-full">預設未交（粉紅）。點一下＝需訂正（+1）；再點一下＝已完成（期限內 +1）；一次就對就連點兩下。長按格子＝取消。每份作業每人最多 2 分。</span>
         </div>
 
+        <div class="bg-white/95 rounded-2xl border-2 border-purple-100 px-3 py-2 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-black text-purple-500">常用作業：</span>
+          <span v-for="(n, i) in hwPresetList" :key="n" class="inline-flex items-center">
+            <button @click="usePreset(n)" class="px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-black text-purple-700 active:scale-95">{{ n }}</button>
+            <button v-if="hwPresetEdit" @click="removePreset(i)" class="w-5 h-5 -ml-1 rounded-full bg-rose-100 text-rose-500 text-[10px] font-black">✕</button>
+          </span>
+          <template v-if="hwPresetEdit">
+            <input v-model="newPresetName" @keyup.enter="addPreset" placeholder="新增常用名稱" class="px-2 py-1 rounded-lg border border-purple-200 text-xs font-bold w-28 outline-none" />
+            <button @click="addPreset" class="px-2 py-1 rounded-lg bg-purple-500 text-white text-xs font-black">＋</button>
+          </template>
+          <button @click="hwPresetEdit = !hwPresetEdit" class="ml-auto text-[11px] font-black text-slate-400 hover:text-purple-500">{{ hwPresetEdit ? '完成' : '✎ 編輯常用' }}</button>
+          <span class="basis-full text-[10px] font-bold text-slate-400">點一下會填進上方的作業名稱，接著補上頁數（例：黃本 → 黃本37-39）再按新增。同一本（名稱前面相同）的作業會自動歸成一類，檢查前面的有沒有還沒完成。</span>
+        </div>
         <div v-if="goneOpen && goneList.length" class="bg-white/95 rounded-3xl border-2 border-rose-200 p-3 shadow-md space-y-1.5">
           <div class="text-xs font-black text-rose-600">這些是已刪除、但家長頁仍會顯示的作業紀錄。要清哪一項，就按那一項的 ✕（一次只清一項，不影響孩子的分數和其他作業）。</div>
           <div class="flex flex-wrap gap-1.5">
@@ -1100,9 +1113,10 @@
                   <button @click="hwCfgId = hw.id" :title="'訂正期限：' + hwDaysText(hw)" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-purple-200 text-[11px] font-black text-purple-600">⚙️ {{ hwDaysText(hw) }}</button>
                   <button @click="removeHomework(hw.id)" class="text-rose-300 hover:text-rose-500 shrink-0 px-1">✕</button>
                 </div>
+                <div v-if="hwPrevList(hw).length" class="mb-1.5 text-[11px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">⚠ 前面的「{{ hwCat(hw) }}」還沒完成：<span v-for="r in hwPrevList(hw)" :key="r.seat" class="mr-1.5">{{ r.seat }}號<span class="text-amber-600">（{{ r.n }}）</span></span></div>
                 <div class="grid grid-cols-5 gap-1">
-                  <button v-for="st in seatStudents" :key="st.id" class="hwb" :class="'hwc-' + hwState(st, hw)"
-                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}</button>
+                  <button v-for="st in seatStudents" :key="st.id" class="hwb relative" :class="'hwc-' + hwState(st, hw)"
+                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
                 </div>
                 <div class="mt-2 text-right"><button @click="batchSetHwStatus(hw.id)" class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[11px] rounded-full font-black">全部未交的直接完成（+2）</button></div>
               </div>
@@ -3493,6 +3507,8 @@ const __app = createApp({
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
       showGiftPicker: false,
+      hwPresetEdit: false,
+      newPresetName: '',
       giftFromLunch: false,
       goneOpen: false,
       delStack: [],
@@ -3804,6 +3820,7 @@ const __app = createApp({
       });
       return r;
     },
+    hwPresetList() { const p = this.daily && this.daily.settings && this.daily.settings.hwPresets; return Array.isArray(p) ? p : ['聯絡簿', '1號本', '2號本', '3號本', '黃本', '國習', '數習', '水果本']; },
     seatHwSummary() {
       return this.seatStudents.map(st => {
         let n = 0, f = 0;
@@ -5547,6 +5564,38 @@ const __app = createApp({
       this.saveData();
     },
 
+    hwCat(hw) {
+      if (hw && hw.cat) return hw.cat;
+      return String((hw && hw.title) || '').replace(/[\s\d\-－–~～、,，.．()（）]+$/, '').replace(/\s*[Pp]$/, '').trim() || String((hw && hw.title) || '');
+    },
+    // 同一類（同一本）作業裡，排在這份前面、這位同學還沒完成的份數
+    hwPrevN(st, hw) {
+      const i = this.homeworkList.findIndex(h => h.id === hw.id);
+      if (i <= 0) return 0;
+      const c = this.hwCat(hw);
+      let n = 0;
+      for (let k = 0; k < i; k++) { const h = this.homeworkList[k]; if (this.hwCat(h) === c && this.hwState(st, h) !== 'd') n++; }
+      return n;
+    },
+    hwPrevList(hw) {
+      return this.seatStudents.map(st => ({ seat: st.seatNumber, n: this.hwPrevN(st, hw) })).filter(r => r.n > 0);
+    },
+    usePreset(n) { this.newHomeworkTitle = n; this.$nextTick(() => { const el = document.querySelector('input[placeholder^="新作業名稱"]'); if (el) { el.focus(); const l = el.value.length; try { el.setSelectionRange(l, l); } catch (_) {} } }); },
+    addPreset() {
+      const n = (this.newPresetName || '').trim();
+      if (!n) return;
+      const L = this.hwPresetList.slice();
+      if (!L.includes(n)) L.push(n);
+      this.daily.settings.hwPresets = L;
+      this.newPresetName = '';
+      this.saveDaily();
+    },
+    removePreset(i) {
+      const L = this.hwPresetList.slice();
+      L.splice(i, 1);
+      this.daily.settings.hwPresets = L;
+      this.saveDaily();
+    },
     addHomework() {
       if (!this.newHomeworkTitle.trim()) return;
       this.homeworkList.push({
