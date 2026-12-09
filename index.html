@@ -734,6 +734,7 @@
               </button>
             </div>
           </div>
+          <button @click="showGiftPicker = true" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 text-white text-lg font-black shadow-md active:scale-95">🎁 兌換髮帽、口罩</button>
         </div>
         <div class="space-y-2 min-w-0 lg-c">
           <div class="flex flex-wrap items-center gap-2 bg-white/90 rounded-2xl border border-orange-200 px-3 py-1.5 text-[11px] font-black text-slate-600">
@@ -744,7 +745,6 @@
             <button @click="playLunchNow" class="px-3 py-1 rounded-xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-black shadow-sm">▶ 播放</button>
             <button @click="stopLunch" class="px-3 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 font-black">⏹ 停止</button>
             <button @click="toggleLunchAuto" class="px-3 py-1 rounded-xl font-black border" :class="lunchAuto ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300'">{{ lunchAuto ? '✓ 這台自動播放＋鬧鐘' : '這台不自動執行' }}</button>
-            <button @click="showGiftPicker = true" class="px-3 py-1 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-white font-black shadow-sm">🎁 兌換</button>
             <button @click="testLunch" class="px-2 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 font-black">🧪 測試</button>
           </div>
           <div class="lk-stage" :class="lunchStage === 'clock' && !lunchPlaying ? 'lk-solo' : ''">
