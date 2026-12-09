@@ -744,6 +744,7 @@
             <button @click="playLunchNow" class="px-3 py-1 rounded-xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-black shadow-sm">▶ 播放</button>
             <button @click="stopLunch" class="px-3 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 font-black">⏹ 停止</button>
             <button @click="toggleLunchAuto" class="px-3 py-1 rounded-xl font-black border" :class="lunchAuto ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300'">{{ lunchAuto ? '✓ 這台自動播放＋鬧鐘' : '這台不自動執行' }}</button>
+            <button @click="showGiftPicker = true" class="px-3 py-1 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-white font-black shadow-sm">🎁 兌換</button>
             <button @click="testLunch" class="px-2 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 font-black">🧪 測試</button>
           </div>
           <div class="lk-stage" :class="lunchStage === 'clock' && !lunchPlaying ? 'lk-solo' : ''">
@@ -1803,6 +1804,18 @@
   </div>
 
   <!-- 彈窗 1：🎒 學生個人頁面 -->
+  <div v-if="showGiftPicker" @click.self="showGiftPicker = false" class="fixed inset-0 bg-black/50 z-[45] flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl shadow-2xl border-4 border-teal-300 p-3 w-full max-w-xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2"><span class="zy-font text-lg font-black text-teal-700">🎁 誰要兌換？點自己的座號</span><button @click="showGiftPicker = false" class="text-slate-400 hover:text-slate-600 px-2 text-xl">✕</button></div>
+      <div class="grid grid-cols-5 sm:grid-cols-6 gap-1.5">
+        <button v-for="stu in studentsBySeatNo" :key="stu.id" @click="pickGift(stu)" class="rounded-2xl border-2 border-teal-200 bg-teal-50 hover:bg-teal-100 active:scale-95 py-2 text-center">
+          <div class="zy-font text-2xl font-black text-teal-800 leading-none">{{ stu.seatNumber }}</div>
+          <div class="text-[11px] font-black text-slate-500 truncate px-1">{{ stu.name }}</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div v-if="showProfileModal" class="fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl p-3.5 sm:p-4 max-w-4xl w-full shadow-2xl border-4 border-indigo-300 relative max-h-[96vh] flex flex-col justify-between overflow-hidden">
       <button @click="showProfileModal = false" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 z-10"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -3479,6 +3492,7 @@ const __app = createApp({
       boardPhoto: '',
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
+      showGiftPicker: false,
       goneOpen: false,
       delStack: [],
       lunchPlaying: false,
@@ -5884,6 +5898,7 @@ const __app = createApp({
       }, 100);
     },
 
+    pickGift(stu) { this.showGiftPicker = false; this.openProfileModal(stu); },
     openProfileModal(student) {
       this.profileStudent = student;
       this.showProfileModal = true;
