@@ -26,6 +26,25 @@ function readFile_(f) {
 }
 function propRev_() { return Number(PropertiesService.getScriptProperties().getProperty('rev')) || 0; }
 
+const BACKUP_PREFIX = 'pokemon_classroom_backup_';
+function tpDay_(ms) { return Utilities.formatDate(new Date(ms), 'Asia/Taipei', 'yyyy-MM-dd'); }
+// 每天第一次存檔前，把「前一次的存檔內容」另存一份備份（保留 14 天）。備份失敗不影響存檔
+function dailyBackup_(oldContent) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const day = tpDay_(Date.now());
+    if (props.getProperty('bkDay') === day) return;
+    if (!oldContent || !String(oldContent).trim()) return;
+    JSON.parse(oldContent);
+    const name = BACKUP_PREFIX + day + '.json';
+    if (!DriveApp.getFilesByName(name).hasNext()) DriveApp.createFile(name, oldContent, MimeType.PLAIN_TEXT);
+    props.setProperty('bkDay', day);
+    const cut = tpDay_(Date.now() - 14 * 86400000);
+    const all = DriveApp.searchFiles("title contains '" + BACKUP_PREFIX + "'");
+    while (all.hasNext()) { const g = all.next(); const m = g.getName().match(/_(\d{4}-\d{2}-\d{2})\.json$/); if (m && m[1] < cut) g.setTrashed(true); }
+  } catch (x) {}
+}
+
 function file_() {
   const it = DriveApp.getFilesByName(FILE_NAME);
   return it.hasNext() ? it.next() : null;
@@ -114,6 +133,22 @@ function doGet(e) {
       if (rf.blank) return out_({ state: null, rev: propRev_() });
       return out_({ state: rf.o.state, rev: rf.o.rev });
     }
+    if (action === 'backups') {
+      const days = [];
+      const it = DriveApp.searchFiles("title contains '" + BACKUP_PREFIX + "'");
+      while (it.hasNext()) { const m = it.next().getName().match(/_(\d{4}-\d{2}-\d{2})\.json$/); if (m) days.push(m[1]); }
+      days.sort().reverse();
+      return out_({ days: days });
+    }
+    if (action === 'backup') {
+      const day = String(e.parameter.day || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return out_({ error: '日期不對' });
+      const it = DriveApp.getFilesByName(BACKUP_PREFIX + day + '.json');
+      if (!it.hasNext()) return out_({ error: '找不到這天的備份' });
+      const rf = readFile_(it.next());
+      if (rf.blank) return out_({ error: '這份備份是空的' });
+      return out_({ state: rf.o.state, rev: rf.o.rev });
+    }
     if (action === 'photo') {
       const pf = photoFile_();
       return out_({ data: pf ? pf.getBlob().getDataAsString() : '' });
@@ -191,6 +226,7 @@ function doPost(e) {
     if (body.base !== undefined && body.base !== null && Number(body.base) !== curRev) return out_({ error: 'CONFLICT:' + curRev });
     const rev = curRev + 1;
     const content = JSON.stringify({ rev: rev, state: body.state });
+    if (f) { try { dailyBackup_(f.getBlob().getDataAsString()); } catch (x) {} }
     if (f) f.setContent(content); else DriveApp.createFile(FILE_NAME, content, MimeType.PLAIN_TEXT);
     PropertiesService.getScriptProperties().setProperty('rev', String(rev));
     return out_({ ok: true, rev: rev });

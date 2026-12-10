@@ -469,7 +469,7 @@
             <button @click="modeMenu = true" title="自動回學生版的時間" class="whitespace-nowrap px-1.5 py-1.5 rounded-xl text-xs font-black text-slate-400">⏱</button>
             <button @click="toggleMute" :title="muted ? '加減分音效：已靜音' : '加減分音效：開'" class="whitespace-nowrap px-1.5 py-1.5 rounded-xl text-xs font-black text-slate-400">{{ muted ? '🔕' : '🔔' }}</button>
           </template>
-          <button v-else @pointerdown="unlockStart" @pointerup="unlockEnd" @pointerleave="unlockEnd" @pointercancel="unlockEnd" @contextmenu.prevent class="whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-black text-slate-400 border border-slate-200 select-none">🧒 學生版・長按2秒切教師</button>
+          <button v-else-if="!studentOnly" @pointerdown="unlockStart" @pointerup="unlockEnd" @pointerleave="unlockEnd" @pointercancel="unlockEnd" @contextmenu.prevent class="whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-black text-slate-400 border border-slate-200 select-none">🧒 學生版・長按2秒切教師</button>
         </nav>
       </div>
     </header>
@@ -1750,6 +1750,17 @@
           <button @click="restoreBackup(b.i)" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-black">還原</button>
         </div>
       </div>
+      <div v-if="cfg().endpoint" class="border-t pt-2 space-y-1 text-left">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-slate-500">☁️ 雲端備份（每天一份，保留 14 天）</span>
+          <button @click="loadCloudBackups" class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-black">{{ cloudBk.loaded ? '重新整理' : '查看' }}</button>
+        </div>
+        <div v-if="cloudBk.msg" class="text-xs font-bold text-slate-500">{{ cloudBk.msg }}</div>
+        <div v-for="d in cloudBk.days" :key="d" class="flex items-center justify-between gap-2 text-xs font-bold text-slate-600">
+          <span>{{ Number(d.slice(5, 7)) }}/{{ Number(d.slice(8, 10)) }} 開始前的資料</span>
+          <button @click="restoreCloudBackup(d)" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-black">還原</button>
+        </div>
+      </div>
       <button @click="modeMenu = false" class="px-6 py-2 rounded-full bg-slate-100 font-black text-slate-600">關閉</button>
     </div>
   </div>
@@ -2208,6 +2219,25 @@ function readFile_(f) {
 }
 function propRev_() { return Number(PropertiesService.getScriptProperties().getProperty('rev')) || 0; }
 
+const BACKUP_PREFIX = 'pokemon_classroom_backup_';
+function tpDay_(ms) { return Utilities.formatDate(new Date(ms), 'Asia/Taipei', 'yyyy-MM-dd'); }
+// 每天第一次存檔前，把「前一次的存檔內容」另存一份備份（保留 14 天）。備份失敗不影響存檔
+function dailyBackup_(oldContent) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const day = tpDay_(Date.now());
+    if (props.getProperty('bkDay') === day) return;
+    if (!oldContent || !String(oldContent).trim()) return;
+    JSON.parse(oldContent);
+    const name = BACKUP_PREFIX + day + '.json';
+    if (!DriveApp.getFilesByName(name).hasNext()) DriveApp.createFile(name, oldContent, MimeType.PLAIN_TEXT);
+    props.setProperty('bkDay', day);
+    const cut = tpDay_(Date.now() - 14 * 86400000);
+    const all = DriveApp.searchFiles("title contains '" + BACKUP_PREFIX + "'");
+    while (all.hasNext()) { const g = all.next(); const m = g.getName().match(/_(\d{4}-\d{2}-\d{2})\.json$/); if (m && m[1] < cut) g.setTrashed(true); }
+  } catch (x) {}
+}
+
 function file_() {
   const it = DriveApp.getFilesByName(FILE_NAME);
   return it.hasNext() ? it.next() : null;
@@ -2296,6 +2326,22 @@ function doGet(e) {
       if (rf.blank) return out_({ state: null, rev: propRev_() });
       return out_({ state: rf.o.state, rev: rf.o.rev });
     }
+    if (action === 'backups') {
+      const days = [];
+      const it = DriveApp.searchFiles("title contains '" + BACKUP_PREFIX + "'");
+      while (it.hasNext()) { const m = it.next().getName().match(/_(\d{4}-\d{2}-\d{2})\.json$/); if (m) days.push(m[1]); }
+      days.sort().reverse();
+      return out_({ days: days });
+    }
+    if (action === 'backup') {
+      const day = String(e.parameter.day || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return out_({ error: '日期不對' });
+      const it = DriveApp.getFilesByName(BACKUP_PREFIX + day + '.json');
+      if (!it.hasNext()) return out_({ error: '找不到這天的備份' });
+      const rf = readFile_(it.next());
+      if (rf.blank) return out_({ error: '這份備份是空的' });
+      return out_({ state: rf.o.state, rev: rf.o.rev });
+    }
     if (action === 'photo') {
       const pf = photoFile_();
       return out_({ data: pf ? pf.getBlob().getDataAsString() : '' });
@@ -2373,6 +2419,7 @@ function doPost(e) {
     if (body.base !== undefined && body.base !== null && Number(body.base) !== curRev) return out_({ error: 'CONFLICT:' + curRev });
     const rev = curRev + 1;
     const content = JSON.stringify({ rev: rev, state: body.state });
+    if (f) { try { dailyBackup_(f.getBlob().getDataAsString()); } catch (x) {} }
     if (f) f.setContent(content); else DriveApp.createFile(FILE_NAME, content, MimeType.PLAIN_TEXT);
     PropertiesService.getScriptProperties().setProperty('rev', String(rev));
     return out_({ ok: true, rev: rev });
@@ -3506,6 +3553,7 @@ const __app = createApp({
       boardPhoto: '',
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
+      cloudBk: { days: [], loaded: false, msg: '' },
       showGiftPicker: false,
       hwPresetEdit: false,
       newPresetName: '',
@@ -3550,7 +3598,8 @@ const __app = createApp({
       homeworkList: [],
       hwShowOld: false,
       hwOverview: false,
-      teacherMode: (() => { try { return localStorage.getItem('pk_teacher') !== '0'; } catch (e) { return true; } })(),
+      studentOnly: (() => { try { return new URLSearchParams(location.search).has('s'); } catch (e) { return false; } })(),
+      teacherMode: (() => { try { if (new URLSearchParams(location.search).has('s')) return false; return localStorage.getItem('pk_teacher') !== '0'; } catch (e) { return true; } })(),
       idleMin: (() => { try { const v = localStorage.getItem('pk_idle'); return v === null ? 5 : Number(v); } catch (e) { return 5; } })(),
       modeMenu: false,
       classNameDlg: null,
@@ -5432,7 +5481,7 @@ const __app = createApp({
 
     // ---------- 教師版／學生版 ----------
     goStudent() { this.teacherMode = false; try { localStorage.setItem('pk_teacher', '0'); } catch (e) {} this.showToast('已切換成學生版'); },
-    goTeacher() { this.teacherMode = true; this.lastTouch = Date.now(); try { localStorage.setItem('pk_teacher', '1'); } catch (e) {} this.showToast('已切換成教師版'); },
+    goTeacher() { if (this.studentOnly) return; this.teacherMode = true; this.lastTouch = Date.now(); try { localStorage.setItem('pk_teacher', '1'); } catch (e) {} this.showToast('已切換成教師版'); },
     unlockStart() { clearTimeout(this._ulT); this._ulT = setTimeout(() => this.goTeacher(), 2000); },
     unlockEnd() { clearTimeout(this._ulT); },
     setIdle(n) { this.idleMin = n; try { localStorage.setItem('pk_idle', String(n)); } catch (e) {} this.modeMenu = false; this.showToast(n ? `教師版 ${n} 分鐘沒碰螢幕，會自動回到學生版` : '教師版不會自動回學生版'); },
@@ -6275,6 +6324,27 @@ const __app = createApp({
           return { i, label: new Date(b.t).toLocaleString('zh-TW', { hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }), n };
         });
       } catch (e) { return []; }
+    },
+    async loadCloudBackups() {
+      this.cloudBk.msg = '讀取中…';
+      try {
+        const r = await this.gas('GET', { action: 'backups' });
+        this.cloudBk.days = r.days || [];
+        this.cloudBk.loaded = true;
+        this.cloudBk.msg = this.cloudBk.days.length ? '' : '還沒有雲端備份（貼上新版雲端程式並部署後，每天第一次存檔時會自動建立）';
+      } catch (e) { this.cloudBk.msg = '讀取失敗：' + (e.message || '網路錯誤'); }
+    },
+    async restoreCloudBackup(day) {
+      if (!(await this.askConfirm('要還原成雲端「' + day + ' 開始前」的資料嗎？這之後的改動會消失（還原前這台會先自動留一份備份）。'))) return;
+      try {
+        const r = await this.gas('GET', { action: 'backup', day: day });
+        if (!r.state) throw new Error('這份備份沒有資料');
+        this.saveBackup(true);
+        this.applyRemoteState(r.state, false);
+        this.modeMenu = false; this.backupTick++;
+        this.saveData();
+        this.showToast('已從雲端備份還原');
+      } catch (e) { this.cloudBk.msg = '還原失敗：' + (e.message || '網路錯誤'); }
     },
     async restoreBackup(i) {
       let list = []; try { list = JSON.parse(localStorage.getItem('pk_backups') || '[]'); } catch (e) {}
