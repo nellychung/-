@@ -1056,6 +1056,8 @@
         <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-3 rounded-3xl shadow-lg flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-black flex items-center gap-2 mr-1"><span>📚</span> 作業・訂正</h2>
           <button @click="hwOverview = !hwOverview" class="hw-pill bg-white/20 text-white" :class="hwOverview ? '!bg-white !text-purple-700' : ''">📊 全班總覽</button>
+          <button @click="showLeavePop(false)" class="hw-pill bg-white/20 text-white">📋 放學前檢查</button>
+          <button @click="leaveSetOpen = true" class="hw-pill bg-white/20 text-white" title="放學前檢查設定">⚙️</button>
           <button v-if="delStack.length" @click="undoRemoveHw" class="hw-pill bg-yellow-300 text-slate-900">↩ 復原「{{ delStack[delStack.length - 1].hw.title }}」</button>
           <button v-if="goneList.length" @click="goneOpen = !goneOpen" class="hw-pill bg-white/20 text-white" :class="goneOpen ? '!bg-white !text-purple-700' : ''">🧹 家長頁已刪作業（{{ goneList.length }}）</button>
           <div class="flex items-center gap-1 bg-white/15 p-1.5 rounded-2xl ml-auto">
@@ -1680,6 +1682,45 @@
         </div>
       </div>
     </div>
+    <div v-if="leavePop.show" class="fixed inset-0 z-[380] bg-black/60 flex items-center justify-center p-3" @click="closeLeavePop">
+      <div class="zy-font bg-white rounded-[2rem] shadow-2xl border-8 border-amber-300 w-full max-w-5xl max-h-[94vh] overflow-y-auto p-5 space-y-4" @click.stop>
+        <div class="flex items-center justify-between"><div class="text-3xl font-black text-amber-700">📋 放學前檢查</div><button @click="closeLeavePop" class="text-slate-400 hover:text-slate-600 text-3xl px-2">✕</button></div>
+        <div v-if="leavePop.photo" class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-2 text-center"><div class="text-xl font-black text-amber-800 mb-1">📘 要帶回家的功課（聯絡簿）</div><img :src="leavePop.photo" class="max-w-full object-contain rounded-xl mx-auto" style="max-height:38vh" /></div>
+        <div v-else-if="leavePop.lines.length" class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-3 space-y-1">
+          <div class="text-xl font-black text-amber-800">📘 要帶回家的功課（聯絡簿）</div>
+          <div v-for="(l, i) in leavePop.lines" :key="i" class="text-3xl font-black text-slate-800 leading-snug">{{ i + 1 }}. {{ l }}</div>
+        </div>
+        <div v-if="leavePop.rows.length" class="space-y-2">
+          <div class="text-xl font-black text-rose-600">⚠ 還沒完成，放學前記得補好：</div>
+          <div v-for="r in leavePop.rows" :key="r.id" class="rounded-2xl border-2 border-rose-200 bg-rose-50 px-3 py-2 space-y-1">
+            <div class="text-2xl font-black text-slate-800">{{ r.md ? r.md + ' ' : '' }}{{ r.title }}</div>
+            <div v-if="r.miss.length" class="flex flex-wrap items-center gap-1.5"><span class="text-base font-black text-rose-600 mr-1">未交</span><span v-for="n in r.miss" :key="n" class="hw-chip hw-chip-s bg-rose-400 text-white">{{ n }}</span></div>
+            <div v-if="r.fix.length" class="flex flex-wrap items-center gap-1.5"><span class="text-base font-black text-amber-700 mr-1">待訂正</span><span v-for="n in r.fix" :key="n" class="hw-chip hw-chip-s bg-amber-400 text-amber-900">{{ n }}</span></div>
+          </div>
+        </div>
+        <div v-else class="text-center text-3xl font-black text-emerald-600 py-4">🎉 全班作業都完成了！</div>
+        <div class="text-center"><button @click="closeLeavePop" class="px-10 py-3 rounded-full bg-amber-400 text-slate-900 text-xl font-black shadow">知道了</button></div>
+      </div>
+    </div>
+
+    <div v-if="leaveSetOpen" class="fixed inset-0 z-[95] bg-slate-900/50 flex items-center justify-center p-4" @click.self="leaveSetOpen = false">
+      <div class="bg-white rounded-3xl p-5 w-[420px] max-w-full shadow-2xl space-y-3 text-sm font-bold text-slate-700">
+        <div class="flex items-center justify-between"><div class="text-lg font-black text-amber-700">📋 放學前檢查設定</div><button @click="leaveSetOpen = false" class="text-slate-400 text-xl px-2">✕</button></div>
+        <label class="flex items-center gap-2"><input type="checkbox" :checked="leaveCfg.on" @change="setLeave('on', $event.target.checked)" class="w-5 h-5" /> 到時間自動跳出（學生版、老師版都會）</label>
+        <div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 items-center">
+          <template v-for="d in [1, 2, 3, 4, 5]" :key="d"><span>星期{{ ['日','一','二','三','四','五','六'][d] }}</span><input type="time" :value="leaveCfg.times[d]" @change="setLeaveTime(d, $event.target.value)" class="px-2 py-1 rounded-lg border border-slate-300 font-black w-32" /></template>
+        </div>
+        <label class="flex items-center gap-2">跳出後自動關閉
+          <select :value="leaveCfg.popSec" @change="setLeave('popSec', Number($event.target.value))" class="px-2 py-1 rounded-lg border border-slate-300 font-black"><option :value="60">1 分鐘</option><option :value="120">2 分鐘</option><option :value="180">3 分鐘</option><option :value="300">5 分鐘</option></select></label>
+        <div class="space-y-1 border-t pt-2">
+          <label class="flex items-center gap-2"><input type="checkbox" :checked="leaveCfg.notify" @change="setLeave('notify', $event.target.checked)" class="w-5 h-5" /> 這台正在用別的程式（電子書、PPT）時，用系統通知提醒</label>
+          <div class="flex items-center gap-2"><button @click="askNotify" class="px-3 py-1 rounded-full bg-sky-500 text-white font-black text-xs">🔔 允許這台顯示通知</button><span class="text-xs text-slate-500">{{ notifyState }}</span></div>
+          <div class="text-[11px] text-slate-400">Windows 的「專注輔助／勿擾」如果開著，可能會把通知藏起來；請到 Windows 設定關掉，或把 Chrome 加進允許清單。Chrome 要保持開著（網頁可以放在背景）。</div>
+        </div>
+        <div class="flex gap-2"><button @click="showLeavePop(false); leaveSetOpen = false" class="flex-1 py-2 rounded-full bg-amber-400 text-slate-900 font-black">▶ 現在預覽</button><button @click="leaveSetOpen = false" class="flex-1 py-2 rounded-full bg-slate-100 text-slate-600 font-black">完成</button></div>
+      </div>
+    </div>
+
     <div v-if="friendPopup.show" class="fixed inset-0 z-[400] bg-black/60 flex items-center justify-center p-4" @click.self="friendPopup.show = false">
       <div class="bg-gradient-to-b from-amber-50 to-orange-100 rounded-[2rem] border-4 border-amber-400 shadow-2xl w-full max-w-xl p-6 text-center space-y-3">
         <div class="text-6xl">🤝🎉</div>
@@ -3553,6 +3594,9 @@ const __app = createApp({
       boardPhoto: '',
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
+      leavePop: { show: false, rows: [], lines: [], photo: '' },
+      leaveSetOpen: false,
+      notifyTick: 0,
       cloudBk: { days: [], loaded: false, msg: '' },
       showGiftPicker: false,
       hwPresetEdit: false,
@@ -3870,6 +3914,16 @@ const __app = createApp({
       return r;
     },
     hwPresetList() { const p = this.daily && this.daily.settings && this.daily.settings.hwPresets; return Array.isArray(p) ? p : ['聯絡簿', '1號本', '2號本', '3號本', '黃本', '國習', '數習', '水果本']; },
+    leaveCfg() {
+      const d = { on: true, notify: true, popSec: 120, times: { 1: '12:35', 2: '15:50', 3: '12:35', 4: '12:35', 5: '12:35' } };
+      const c = (this.daily.settings || {}).leave || {};
+      return { ...d, ...c, times: { ...d.times, ...(c.times || {}) } };
+    },
+    notifyState() {
+      void this.notifyTick;
+      if (typeof Notification === 'undefined') return '這個瀏覽器不支援通知';
+      return Notification.permission === 'granted' ? '✅ 這台已允許通知' : (Notification.permission === 'denied' ? '❌ 已被封鎖：請按網址列左邊的鎖頭，把「通知」改成允許' : '尚未允許，請按左邊的按鈕');
+    },
     seatHwSummary() {
       return this.seatStudents.map(st => {
         let n = 0, f = 0;
@@ -4831,7 +4885,7 @@ const __app = createApp({
       this.todayK = pkTodayKey();
       // 午餐播放與鬧鐘：只在這台有開「自動執行」、週一到週五才會動作
       if (!this.parentMode && this.lunchAuto) this.checkTimedEvents(now);
-      if (!this.parentMode) { this.checkFriendAuto(now); this.checkFriendPopup(); }
+      if (!this.parentMode) { this.checkFriendAuto(now); this.checkFriendPopup(); this.checkLeave(now); }
     },
 
     // 梯度經驗值計算精確實作
@@ -5293,6 +5347,62 @@ const __app = createApp({
       return true;
     },
     // 星期五到了設定的時間（預設 12:40）自動結算；只有老師版會動作，避免兩台同時結算
+    // ---------- 放學前檢查：自動跳出「要帶回家的功課」＋「還沒完成的作業名單」 ----------
+    boardLines() {
+      const off = this.daily.settings.boardNumOff || {}, out = [];
+      for (let c = 0; c < this.boardCols; c++) {
+        let t = '';
+        for (let r = 0; r < 7; r++) t += this.boardCell(c * 7 + r) || '';
+        if (!t) continue;
+        if (off[c] && out.length) out[out.length - 1] += t; else out.push(t);
+      }
+      return out;
+    },
+    leaveRows() {
+      const md = d => (d && /^\d{4}-\d\d-\d\d$/.test(d)) ? Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) : '';
+      return this.homeworkList.map(h => ({
+        id: h.id, title: h.title, md: md(h.date),
+        miss: this.seatStudents.filter(s => this.hwState(s, h) === 'n').map(s => s.seatNumber),
+        fix: this.seatStudents.filter(s => this.hwState(s, h) === 'f').map(s => s.seatNumber)
+      })).filter(r => r.miss.length || r.fix.length);
+    },
+    showLeavePop(auto) {
+      const photoMode = this.daily.settings.boardMode === 'photo' && this.boardPhoto;
+      this.leavePop = { show: true, rows: this.leaveRows(), lines: this.boardLines(), photo: photoMode ? this.boardPhoto : '' };
+      clearTimeout(this._lvT);
+      this._lvT = setTimeout(() => { this.leavePop.show = false; }, (this.leaveCfg.popSec || 120) * 1000);
+      if (auto) this.leaveNotify(this.leavePop.rows.length);
+    },
+    closeLeavePop() { this.leavePop.show = false; clearTimeout(this._lvT); },
+    leaveNotify(n) {
+      try {
+        if (!this.leaveCfg.notify || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+        if (document.hasFocus && document.hasFocus()) return;
+        const x = new Notification('📋 放學前檢查', { body: n ? '還有 ' + n + ' 項作業有同學沒完成，點一下查看' : '要帶回家的功課整理好了，點一下查看', requireInteraction: true, tag: 'pk-leave' });
+        x.onclick = () => { try { window.focus(); } catch (e) {} this.showLeavePop(false); try { x.close(); } catch (e) {} };
+      } catch (e) {}
+    },
+    async askNotify() {
+      try { if (typeof Notification !== 'undefined') await Notification.requestPermission(); } catch (e) {}
+      this.notifyTick++;
+    },
+    setLeave(k, v) { this.daily.settings.leave = { ...this.leaveCfg, [k]: v }; this.saveDaily(); },
+    setLeaveTime(d, v) { const t = { ...this.leaveCfg.times }; t[d] = v; this.setLeave('times', t); },
+    checkLeave(now) {
+      const c = this.leaveCfg;
+      if (!c.on) return;
+      const t = c.times[now.getDay()];
+      if (!t) return;
+      const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const end = (() => { const [h, m] = t.split(':').map(Number); const x = h * 60 + m + 20; return String(Math.floor(x / 60) % 24).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); })();
+      if (hm < t || hm >= end) return;
+      const k = pkTodayKey();
+      let shown = ''; try { shown = localStorage.getItem('pk_leaveShown') || ''; } catch (e) {}
+      if (shown === k) return;
+      if (this.cfg().endpoint && !this._baseState) return;
+      try { localStorage.setItem('pk_leaveShown', k); } catch (e) {}
+      this.showLeavePop(true);
+    },
     checkFriendAuto(now) {
       if (!this.teacherMode) return;
       const c = this.weeklyCfg();
