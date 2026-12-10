@@ -3906,8 +3906,21 @@ const __app = createApp({
       return this.students.reduce((sum, s) => sum + (s.cards ? s.cards.length : 0), 0);
     },
 
+    // 萬能指定卡可選的清單：一般特權卡＋（有開限定寶可夢時）本週限定／限定異色／異色版寶可夢
     availableSelectCards() {
-      return this.gachaCardPool.filter(c => !c.isWildcard);
+      const base = this.gachaCardPool.filter(c => !c.isWildcard);
+      if (!this.limitedActive) return base;
+      const w = this.weekPlan, c = this.limitedCfg(), seen = new Set(), out = [];
+      const add = (pid, shiny, tag) => {
+        const pet = this.petById(pid); if (!pet) return;
+        const key = 'lim:' + pid + ':' + (shiny ? 1 : 0);
+        if (seen.has(key)) return; seen.add(key);
+        out.push({ id: key, name: tag + '｜' + (shiny ? '✨異色 ' : '') + pet.name, rarity: '限定', isLimited: true, pid: pid, shiny: !!shiny });
+      };
+      if (w.rare) { add(w.rare, false, '🌟 本週限定'); add(w.rare, true, '✨ 限定異色'); }
+      w.shinies.forEach(id => add(id, true, '✨ 限定異色'));
+      (c.pool || []).concat(c.shinyPool || []).forEach(id => add(id, true, '✨ 異色版寶可夢'));
+      return base.concat(out);
     }
   },
 
@@ -5755,6 +5768,20 @@ const __app = createApp({
 
     confirmWildcardChoice() {
       if (!this.selectedWildcardTarget || !this.gachaDrawingStudent) return;
+      const tg = this.selectedWildcardTarget;
+      if (tg.isLimited) {
+        // 自選的是限定寶可夢：直接放進這位同學的限定收藏
+        const st = this.gachaDrawingStudent, pet = this.petById(tg.pid);
+        if (!pet) return;
+        const item = { uid: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36) + (this._uidN = (this._uidN || 0) + 1), pid: tg.pid, shiny: !!tg.shiny, t: Date.now() };
+        if (!st.collection) st.collection = [];
+        st.collection.push(item);
+        this.addLog(st.name, `使用萬能自選卡獲得了【${tg.shiny ? '✨異色 ' : ''}${pet.name}】`, 0);
+        this.limResult = { show: true, spin: false, student: st, pet: pet, shiny: !!tg.shiny, img: this.collImg(item) };
+        this.saveData();
+        this.showCardSelectModal = false;
+        return;
+      }
       if (!this.gachaDrawingStudent.cards) this.gachaDrawingStudent.cards = [];
       this.gachaDrawingStudent.cards.push({ ...this.selectedWildcardTarget });
       this.addLog(this.gachaDrawingStudent.name, `使用萬能自選卡獲得了【${this.selectedWildcardTarget.name}】`, 0);
