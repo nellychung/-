@@ -3906,7 +3906,7 @@ const __app = createApp({
       return this.students.reduce((sum, s) => sum + (s.cards ? s.cards.length : 0), 0);
     },
 
-    // 萬能指定卡可選的清單：一般特權卡＋（有開限定寶可夢時）本週限定／限定異色／異色版寶可夢
+    // 萬能指定卡可選的清單：一般特權卡＋（有開限定寶可夢時）「只限本週」的限定寶可夢（原色主角、主角異色、本週異色名單）
     availableSelectCards() {
       const base = this.gachaCardPool.filter(c => !c.isWildcard);
       if (!this.limitedActive) return base;
@@ -3919,7 +3919,6 @@ const __app = createApp({
       };
       if (w.rare) { add(w.rare, false, '🌟 本週限定'); add(w.rare, true, '✨ 限定異色'); }
       w.shinies.forEach(id => add(id, true, '✨ 限定異色'));
-      (c.pool || []).concat(c.shinyPool || []).forEach(id => add(id, true, '✨ 異色版寶可夢'));
       return base.concat(out);
     }
   },
