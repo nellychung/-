@@ -1052,7 +1052,7 @@
         </div>
       </div>
 
-      <div v-if="currentTab === 'homework' && teacherMode" class="space-y-3 max-w-[1500px] mx-auto">
+      <div v-if="currentTab === 'homework' && teacherMode" class="space-y-3 w-full">
         <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-3 rounded-3xl shadow-lg flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-black flex items-center gap-2 mr-1"><span>📚</span> 作業・訂正</h2>
           <button @click="hwOverview = !hwOverview" class="hw-pill bg-white/20 text-white" :class="hwOverview ? '!bg-white !text-purple-700' : ''">📊 全班總覽</button>
@@ -1107,7 +1107,7 @@
   </div>
 </div></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
               <div v-for="hw in shownHw" :key="hw.id" class="rounded-2xl border-2 border-purple-100 bg-purple-50/40 p-2">
                 <div class="flex items-center gap-2 mb-2">
                   <span v-if="hwMd(hw)" class="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-600 shrink-0">{{ hwMd(hw) }}</span><span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span>
