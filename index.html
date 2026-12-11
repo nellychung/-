@@ -428,7 +428,7 @@
   <div v-if="!parentMode">
     <!-- 頂部導覽列 -->
     <header class="macaron-header text-[#8a3b12] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 shadow-md 2xl:grid 2xl:grid-cols-[1fr_auto_1fr]">
-      <div class="flex items-center space-x-2.5 min-w-0 2xl:justify-self-start">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 2xl:justify-self-start">
         <div class="flex items-center space-x-2 text-base sm:text-lg font-black tracking-wide whitespace-nowrap bg-white/90 text-[#8a3b12] px-3 py-1 rounded-2xl shadow-sm">
           <span @click="teacherMode && openClassName()" :class="teacherMode ? 'cursor-pointer' : ''" :title="teacherMode ? '點一下可以修改班級名稱' : ''">智慧班級經營<template v-if="className"> · {{ className }}</template><span v-else-if="teacherMode" class="text-[11px] text-slate-400 font-bold"> ＋班級名稱</span></span>
         </div>
