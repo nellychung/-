@@ -49,6 +49,9 @@
 
     /* 寶可夢頭像：待機小動作（輕輕彈跳、搖擺；每隻節奏不同），加分時開心跳一下 */
     /* 最終形態：亮晶晶的金色（流動光澤＋閃爍星星） */
+    .stage-mega{position:relative;color:#fff;border-color:#a21caf;font-weight:900;background:linear-gradient(120deg,#7c3aed,#db2777,#f59e0b,#7c3aed);background-size:240% 100%;animation:megaFlow 3s linear infinite;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+    @keyframes megaFlow{to{background-position:240% 0}}
+    @media (prefers-reduced-motion: reduce){.stage-mega{animation:none}}
     .stage-gold{position:relative;color:#7a4a00;border-color:#e0a200;font-weight:900;
       background:linear-gradient(110deg,#ffd84a 0%,#ffb300 25%,#fff8c9 45%,#ffc928 60%,#ff9f00 80%,#ffd84a 100%);background-size:260% 100%;
       animation:goldShine 2.2s linear infinite;box-shadow:0 0 6px 1px rgba(255,190,30,.75),inset 0 0 3px rgba(255,255,255,.8);text-shadow:0 1px 0 rgba(255,255,255,.7)}
@@ -2682,6 +2685,9 @@ function computeSeatShuffle(o) {
 const PET_EGG_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><radialGradient id="eggGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="40%" stop-color="%23fef3c7"/><stop offset="100%" stop-color="%23f59e0b"/></radialGradient></defs><ellipse cx="50" cy="65" rx="38" ry="48" fill="url(%23eggGrad)" stroke="%23d97706" stroke-width="3.5"/><ellipse cx="38" cy="50" rx="7" ry="10" fill="%23f43f5e" opacity="0.8" transform="rotate(-15 38 50)"/><ellipse cx="65" cy="75" rx="9" ry="12" fill="%233b82f6" opacity="0.8" transform="rotate(20 65 75)"/><ellipse cx="55" cy="40" rx="6" ry="8" fill="%2310b981" opacity="0.8" transform="rotate(10 55 40)"/><ellipse cx="32" cy="80" rx="8" ry="10" fill="%238b5cf6" opacity="0.8" transform="rotate(-10 32 80)"/><path d="M 32 28 Q 25 18 38 20" fill="none" stroke="%23ffffff" stroke-width="3" stroke-linecap="round"/></svg>`;
 
 // 收錄完整 64 款原廠寶可夢與進化鏈
+// 超級進化：只有官方有超級進化的寶可夢（圖鑑編號），圖片放在 pk/mega/ 與 pk/mega/shiny/
+const MEGA_LV = 60;   // 達到幾級才超級進化（60 級＝3000 經驗值）
+const MEGA_DEX = new Set([3,6,9,15,18,26,36,65,80,94,130,149,150,154,160,181,212,248,254,257,260,282,334,373,376,384,445,448,500,652,655,658]);
 const FULL_64_POKEMON_POOL = [
   {
     id: 'charmander_line',
@@ -4914,7 +4920,7 @@ const __app = createApp({
     },
 
     // 取得圖片 URL (LV0 顯示寵物蛋，滿 50 EXP 自動孵化與同步進化)
-    getAvatarUrl(student) {
+    getAvatarUrlBase(student) {
       const levelData = this.getStudentLevelData(student.score);
       if (levelData.level === 0) {
         return PET_EGG_SVG;
@@ -4939,8 +4945,25 @@ const __app = createApp({
       return pet ? (student.petShiny && this.shinyReady(pet.url) ? this.shinyUrlFor(pet.url) : pet.url) : PET_EGG_SVG;
     },
 
+    // 超級進化：只有官方有超級進化的寶可夢，且達到 MEGA_LV 等級才會換成超級進化圖
+    megaOf(student) {
+      if (!student || this.getStudentLevelData(student.score).level < MEGA_LV) return null;
+      const u = this.getAvatarUrlBase(student);
+      const m = /^(.*?pk\/)(shiny\/)?(\d+)\.png$/.exec(String(u || ''));
+      if (!m || !MEGA_DEX.has(Number(m[3]))) return null;
+      return { url: m[1] + 'mega/' + (m[2] || '') + m[3] + '.png' };
+    },
+    getAvatarUrl(student) {
+      const mg = this.megaOf(student);
+      return mg ? mg.url : this.getAvatarUrlBase(student);
+    },
+
     // 取得寵物名稱 (包含原廠同步進化名稱)
     getPetName(student) {
+      const nm = this.getPetNameRaw(student);
+      return this.megaOf(student) ? nm.replace(/^(✨?)/, '$1超級') : nm;
+    },
+    getPetNameRaw(student) {
       const levelData = this.getStudentLevelData(student.score);
       if (levelData.level === 0) {
         return '寵物蛋';
@@ -4964,6 +4987,7 @@ const __app = createApp({
     getStageName(student) {
       const level = this.getStudentLevelData(student.score).level;
       if (level < 1) return '寵物蛋';
+      if (this.megaOf(student)) return '超級進化';
       const pet = this.getStudentPetObj(student);
       if (student.customAvatar && (!pet || !pet.evolutions)) return /^pk\//.test(String(student.customAvatar)) ? '唯一型態' : '第 1 階段';   // 寶可夢圖（如抽到的阿爾宙斯）＝唯一型態；老師上傳的照片維持第 1 階段
       const evos = (pet && pet.evolutions) || [];
@@ -4976,6 +5000,7 @@ const __app = createApp({
     // 每個階段一種顏色：蛋＝灰、1＝天藍、2＝綠、3＝紫、4以上＝粉紅、最終形態＝亮晶晶金色、唯一型態＝黃色
     stageClass(student) {
       const n = this.getStageName(student);
+      if (n === '超級進化') return 'stage-mega';
       if (n.includes('最終')) return 'stage-gold';
       if (n === '唯一型態') return 'bg-amber-300 text-amber-900 border-amber-500 shadow-sm';
       if (n === '寵物蛋') return 'bg-slate-100 text-slate-600 border-slate-300';
