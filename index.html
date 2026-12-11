@@ -268,7 +268,7 @@
     /* 40 級起的屬性小圖示：緩緩淡入，環繞寵物 */
     :root{--ps:clamp(3.6rem,5.4vw,6.4rem)}
     /* 寬螢幕（每排 10 人、共 3 排）：寵物大小跟著視窗高度，盡量放大又不用往下捲 */
-    @media (min-width:1050px){:root{--ps:clamp(3.6rem,min(7.4vw,calc((100vh - 630px) / 3)),12rem)}}
+    @media (min-width:1050px){:root{--ps:clamp(3.6rem,min(7.4vw,calc((100vh - 580px) / 3)),12rem)}}
     .pet-wrap{position:relative;width:var(--ps);margin:5px auto}
     /* 早自修：黑板聯絡簿 */
     .cl-board{background:linear-gradient(135deg,#2f5d50,#265044);border:10px solid #b08968;border-radius:1.25rem;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);padding:14px 18px;display:flex;justify-content:center;overflow:hidden}
