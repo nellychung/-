@@ -5971,6 +5971,7 @@ const __app = createApp({
     },
 
     executeCardTrade() {
+      this.rebindStudentRefs();
       const sA = this.tradePartyA.student;
       const sB = this.tradePartyB.student;
       if (!sA || !sB) {
@@ -6385,6 +6386,12 @@ const __app = createApp({
       }
     },
 
+    // 雲端同步會換掉整個 students 陣列；畫面上還握著舊同學物件的地方（卡片交換、扭蛋、換寵物…）要重新指到新的，不然改的是舊副本，等於沒改
+    rebindStudentRefs() {
+      const find = id => (this.students || []).find(x => x.id === id) || null;
+      ['tradePartyA', 'tradePartyB'].forEach(k => { const t = this[k]; if (t) t.student = t.studentId ? find(t.studentId) : null; });
+      ['gachaDrawingStudent', 'petSelectingStudent', 'arriveSheet'].forEach(k => { if (this[k] && this[k].id) this[k] = find(this[k].id); });
+    },
     applyRemoteState(st, animate) {
       if (!st) return;
       const oldScores = {};
@@ -6404,6 +6411,7 @@ const __app = createApp({
         this.profileStudent = this.students.find(s => s.id === this.profileStudent.id) || null;
         if (!this.profileStudent) this.showProfileModal = false;
       }
+      this.rebindStudentRefs();
       try {
         ['students','homework','logs','gacha','items','pets','seatPlan','daily'].forEach(k => localStorage.setItem('pk_' + k, this.serializeKey(k)));
       } catch (e) {}
