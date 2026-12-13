@@ -76,6 +76,9 @@
     .lk-s1{grid-column:2;grid-row:1}
     .lk-s2{grid-column:2;grid-row:2;align-self:end}
     .ck-svg{width:150px;height:150px}
+    /* 數位時間每秒數字寬度不同會把時鐘擠大擠小：時鐘不縮放、數字區固定寬度 */
+    .ck-svg{flex:0 0 auto}
+    .ck-digit{min-width:9.5ch;text-align:center;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
     .ck-big .ck-svg{width:min(92%,max(240px,calc(100vh - 320px)));height:auto;aspect-ratio:1}
     .ck-big .ck-digit{font-size:clamp(2.5rem,5vw,4.25rem);margin-top:.5rem}
     @media (min-width:1024px){.ck-big{flex-direction:row!important;gap:2.2rem}.ck-big .ck-svg{width:min(62%,max(260px,calc(100vh - 290px)))}.ck-big .ck-digit{font-size:clamp(3rem,5.5vw,6rem);margin-top:0}}
