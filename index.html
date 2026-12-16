@@ -285,6 +285,7 @@
     .cl-num{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fde68a;font-weight:900;font-size:62cqmin;line-height:1;cursor:pointer;font-family:"Noto Sans TC",sans-serif;direction:ltr}
     .cl-num.off{cursor:default}
     .cl-cell{width:100%;height:100%;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;text-align:center;direction:ltr;font-weight:700;font-size:calc(var(--bh) / 7 * .62);font-size:68cqmin;line-height:1;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;outline:none;padding:0;min-width:0}
+    .zy-big{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;letter-spacing:.04em;word-break:break-all;white-space:normal}
     .zy-font{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
     .cl-board.zy .cl-cell{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
     .cl-cell:focus{background:rgba(255,255,255,.16);border-color:#fde68a}
@@ -1631,7 +1632,7 @@
     </div>
     <div v-if="confirmState.show" class="fixed inset-0 z-[300] bg-black/45 flex items-end justify-center px-3 pb-3 sm:pb-6" @click.self="answerConfirm(false)">
       <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border-4 border-amber-300 p-4 sm:p-5 space-y-3">
-        <div class="text-lg sm:text-xl font-black text-slate-800 text-center" style="white-space:pre-line">{{ confirmState.msg }}</div>
+        <div class="zy-big text-xl sm:text-2xl font-black text-slate-800 text-center" style="white-space:pre-line">{{ confirmState.msg }}</div>
         <div class="grid grid-cols-2 gap-3">
           <button @click="answerConfirm(false)" class="py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xl">取消</button>
           <button @click="answerConfirm(true)" class="py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-900 font-black text-xl shadow-md">確定</button>
@@ -1970,7 +1971,7 @@
           <div class="space-y-2.5">
             <div class="bg-amber-50/60 p-2.5 rounded-2xl border border-amber-200 space-y-1.5">
               <div class="flex justify-between items-center">
-                <h4 class="text-xs font-black text-amber-950 flex items-center gap-1">
+                <h4 class="zy-big text-base font-black text-amber-950 flex items-center gap-1">
                   <i class="fa-solid fa-gem text-amber-500"></i> 幸運扭蛋抽卡機
                 </h4>
                 <span class="text-[9px] font-bold text-amber-800 bg-amber-200/80 px-1.5 py-0.2 rounded-full">
@@ -1980,7 +1981,7 @@
 
               <button @click="drawGacha(profileStudent)" class="w-full py-2 bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-black text-xs rounded-xl shadow transition active:scale-95 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-dice-d20"></i>
-                <span>消耗 50 EXP 啟動扭蛋抽卡</span>
+                <span class="zy-big text-base">消耗 50 EXP 啟動扭蛋抽卡</span>
               </button>
             </div>
 
@@ -2000,24 +2001,24 @@
             </div>
 
             <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200 space-y-1.5">
-              <h4 class="text-xs font-black text-slate-800 flex items-center justify-between">
+              <h4 class="zy-big text-base font-black text-slate-800 flex items-center justify-between gap-2">
                 <span><i class="fa-solid fa-address-card text-indigo-500 mr-1"></i> 已擁有的特權卡片</span>
-                <span class="text-[9px] text-slate-500 font-bold">點擊卡片使用</span>
+                <span class="zy-big text-sm text-slate-500 font-bold shrink-0">點一下卡片使用</span>
               </h4>
 
-              <div v-if="profileStudent.cards && profileStudent.cards.length > 0" class="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto custom-scroll p-0.5">
+              <div v-if="profileStudent.cards && profileStudent.cards.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto custom-scroll p-0.5">
                 <div v-for="(card, cIdx) in profileStudent.cards" :key="cIdx" 
                      @click="useCard(profileStudent, cIdx)"
-                     class="p-1.5 bg-white rounded-xl border border-slate-200 hover:border-rose-400 transition cursor-pointer text-xs space-y-0.5 group">
-                  <div class="flex justify-between items-center">
-                    <span class="font-black text-slate-800 text-[10px] truncate">{{ card.name }}</span>
+                     class="p-2.5 bg-white rounded-xl border-2 border-slate-200 hover:border-rose-400 active:scale-95 transition cursor-pointer space-y-0.5 group">
+                  <div class="flex justify-between items-center gap-2">
+                    <span class="zy-big font-black text-slate-800 text-lg">{{ card.name }}</span>
                     <span :class="['text-[8px] font-black px-1 py-0.2 rounded text-white', card.rarity === 'SSR' ? 'bg-amber-500' : card.rarity === 'SR' ? 'bg-purple-600' : 'bg-slate-600']">
                       {{ card.rarity }}
                     </span>
                   </div>
                 </div>
               </div>
-              <div v-else class="text-center py-2 text-slate-400 text-[11px] font-bold border border-dashed rounded-xl">尚無特權卡片</div>
+              <div v-else class="zy-big text-center py-2 text-slate-400 text-sm font-bold border border-dashed rounded-xl">還沒有特權卡片</div>
             </div>
           </div>
         </div>
@@ -2028,7 +2029,7 @@
 
   <!-- 彈窗 2：🎰 扭蛋特效 Modal -->
   <div v-if="showGachaModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3">
-    <div class="bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900 text-white rounded-3xl p-6 max-w-md w-full shadow-2xl border-4 border-amber-400 relative text-center space-y-4">
+    <div class="zy-big bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900 text-white rounded-3xl p-6 max-w-md w-full shadow-2xl border-4 border-amber-400 relative text-center space-y-4">
       <h3 class="text-xl font-black text-amber-300 flex items-center justify-center gap-2">
         <i class="fa-solid fa-volcano text-amber-400"></i> 神秘幸運扭蛋機
       </h3>
@@ -2040,12 +2041,12 @@
           </div>
         </div>
         <div class="text-lg font-black text-yellow-200 tracking-wider animate-pulse">
-          扭蛋滾動中，幸運降臨...
+          扭蛋滾動中，幸運降臨…
         </div>
       </div>
 
       <div v-else-if="gachaResultCard" class="py-4 space-y-4 animate-card-pop">
-        <div class="text-xs font-black text-amber-300">🎉 恭喜獲得特權獎勵卡品！</div>
+        <div class="text-base font-black text-amber-300">🎉 恭喜你獲得特權卡！</div>
 
         <div class="p-5 rounded-2xl border-4 bg-gradient-to-b shadow-2xl text-slate-900 space-y-2 relative overflow-hidden"
              :class="gachaResultCard.rarity === 'SSR' ? 'from-amber-200 via-yellow-300 to-amber-400 border-yellow-200 ring-4 ring-amber-300/50' : gachaResultCard.rarity === 'SR' ? 'from-purple-200 via-pink-200 to-purple-300 border-purple-300' : 'from-slate-100 to-slate-200 border-slate-300'">
@@ -2057,27 +2058,27 @@
             <span class="text-[10px] font-bold text-slate-700">CLASS SPECIAL CARD</span>
           </div>
 
-          <div class="text-xl font-black py-2 tracking-wide text-indigo-950">
+          <div class="text-3xl font-black py-2 tracking-wide text-indigo-950">
             {{ gachaResultCard.name }}
           </div>
 
-          <p v-if="gachaResultCard.isWildcard" class="text-xs font-extrabold text-purple-900 bg-white/80 p-1.5 rounded-xl border">
-            ✨ 這是一張萬能指定卡，可自由挑選卡片池內任意一張特權卡！
+          <p v-if="gachaResultCard.isWildcard" class="text-base font-extrabold text-purple-900 bg-white/80 p-2 rounded-xl border">
+            ✨ 這是萬能指定卡，可以自己選一張喜歡的卡！
           </p>
         </div>
 
         <div v-if="gachaResultCard.isWildcard" class="space-y-2 pt-2">
-          <select v-model="wildcardSelectId" class="w-full p-3 rounded-xl text-sm font-black text-slate-900 bg-white border-2 border-amber-300 outline-none">
-            <option value="">-- 請從下拉選單選擇一張卡片 --</option>
+          <select v-model="wildcardSelectId" class="zy-big w-full p-3 rounded-xl text-lg font-black text-slate-900 bg-white border-2 border-amber-300 outline-none">
+            <option value="">-- 請選一張卡片 --</option>
             <option v-for="cardOption in availableSelectCards" :key="cardOption.id" :value="cardOption.id">[{{ cardOption.rarity }}] {{ cardOption.name }}</option>
           </select>
-          <button @click="confirmWildcardFromGacha" :disabled="!wildcardSelectId" class="w-full py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-black text-sm rounded-xl shadow-lg transition disabled:opacity-50">
-            ✨ 確認獲得此卡片
+          <button @click="confirmWildcardFromGacha" :disabled="!wildcardSelectId" class="w-full py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-black text-lg rounded-xl shadow-lg transition disabled:opacity-50">
+            ✨ 確定拿這張
           </button>
         </div>
         <div v-else class="flex space-x-2 pt-2">
-          <button @click="showGachaModal = false" class="flex-1 py-3 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-900 font-black text-sm rounded-xl shadow-lg hover:scale-105 transition">
-            收下卡片並放入背包
+          <button @click="showGachaModal = false" class="flex-1 py-3 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-900 font-black text-lg rounded-xl shadow-lg hover:scale-105 transition">
+            收下卡片
           </button>
         </div>
       </div>
@@ -2086,15 +2087,15 @@
 
   <!-- 彈窗 3：✨ 自選指定卡片 Modal -->
   <div v-if="showCardSelectModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-3">
-    <div class="bg-white rounded-3xl p-5 max-w-xl w-full shadow-2xl space-y-4 border-4 border-amber-400 relative max-h-[90vh] flex flex-col">
+    <div class="zy-big bg-white rounded-3xl p-5 max-w-xl w-full shadow-2xl space-y-4 border-4 border-amber-400 relative max-h-[90vh] flex flex-col">
       <button @click="showCardSelectModal = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-2xl"></i></button>
 
       <div class="text-center space-y-1">
         <h3 class="text-lg font-black text-slate-800 flex items-center justify-center gap-2">
           <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> 指定卡片自選門戶
         </h3>
-        <p class="text-xs text-slate-500 font-bold">
-          請從下方卡片池中選擇一張你最想要的卡片：
+        <p class="text-base text-slate-500 font-bold">
+          選一張你最想要的卡片：
         </p>
       </div>
 
@@ -2105,10 +2106,10 @@
                :class="['p-3 rounded-2xl cursor-pointer border-2 transition flex flex-col justify-between space-y-2', 
                        selectedWildcardTarget?.id === cardOption.id ? 'border-amber-500 bg-amber-100 shadow-md ring-2 ring-amber-400 scale-[1.02]' : 'border-slate-200 bg-white hover:border-amber-300']">
             <div class="flex justify-between items-center">
-              <span class="font-black text-slate-800 text-xs truncate">{{ cardOption.name }}</span>
+              <span class="font-black text-slate-800 text-lg">{{ cardOption.name }}</span>
               <span class="text-[10px] font-black px-1.5 py-0.2 rounded bg-indigo-600 text-white">{{ cardOption.rarity }}</span>
             </div>
-            <div class="text-[10px] text-amber-700 font-bold text-right">點擊選取這張卡片</div>
+            <div class="text-sm text-amber-700 font-bold text-right">點一下選這張</div>
           </div>
         </div>
       </div>
