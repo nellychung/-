@@ -286,6 +286,11 @@
     .cl-num.off{cursor:default}
     .cl-cell{width:100%;height:100%;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;text-align:center;direction:ltr;font-weight:700;font-size:calc(var(--bh) / 7 * .62);font-size:68cqmin;line-height:1;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;outline:none;padding:0;min-width:0}
     .zy-big{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;letter-spacing:.04em;word-break:break-all;white-space:normal}
+    /* 注音字型挑錯讀音時（例如「加分長」長＝ㄓㄤˇ）：字改用一般字體，再把正確注音疊在右邊 */
+    .zyc{display:inline-block;position:relative;padding-right:.66em;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+    .zyc .zyz{position:absolute;right:.02em;top:50%;transform:translateY(-50%);width:.5em;display:flex;flex-direction:column;align-items:center;font-family:"Bpmf Iansui","Noto Sans TC",sans-serif;font-size:.4em;line-height:1;font-weight:700}
+    .zyc .zyz i{font-style:normal;display:block}
+    .zyc .zyz b{position:absolute;left:100%;top:50%;transform:translateY(-45%);font-weight:700}
     .zy-font{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
     .cl-board.zy .cl-cell{font-family:"Bpmf Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
     .cl-cell:focus{background:rgba(255,255,255,.16);border-color:#fde68a}
@@ -1632,7 +1637,7 @@
     </div>
     <div v-if="confirmState.show" class="fixed inset-0 z-[300] bg-black/45 flex items-end justify-center px-3 pb-3 sm:pb-6" @click.self="answerConfirm(false)">
       <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border-4 border-amber-300 p-4 sm:p-5 space-y-3">
-        <div class="zy-big text-xl sm:text-2xl font-black text-slate-800 text-center" style="white-space:pre-line">{{ confirmState.msg }}</div>
+        <div class="zy-big text-xl sm:text-2xl font-black text-slate-800 text-center" style="white-space:pre-line" v-html="zyHtml(confirmState.msg)"></div>
         <div class="grid grid-cols-2 gap-3">
           <button @click="answerConfirm(false)" class="py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xl">取消</button>
           <button @click="answerConfirm(true)" class="py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-900 font-black text-xl shadow-md">確定</button>
@@ -2011,7 +2016,7 @@
                      @click="useCard(profileStudent, cIdx)"
                      class="p-2.5 bg-white rounded-xl border-2 border-slate-200 hover:border-rose-400 active:scale-95 transition cursor-pointer space-y-0.5 group">
                   <div class="flex justify-between items-center gap-2">
-                    <span class="zy-big font-black text-slate-800 text-lg">{{ card.name }}</span>
+                    <span class="zy-big font-black text-slate-800 text-lg" v-html="zyHtml(card.name)"></span>
                     <span :class="['text-[8px] font-black px-1 py-0.2 rounded text-white', card.rarity === 'SSR' ? 'bg-amber-500' : card.rarity === 'SR' ? 'bg-purple-600' : 'bg-slate-600']">
                       {{ card.rarity }}
                     </span>
@@ -2058,9 +2063,7 @@
             <span class="text-[10px] font-bold text-slate-700">CLASS SPECIAL CARD</span>
           </div>
 
-          <div class="text-3xl font-black py-2 tracking-wide text-indigo-950">
-            {{ gachaResultCard.name }}
-          </div>
+          <div class="text-3xl font-black py-2 tracking-wide text-indigo-950" v-html="zyHtml(gachaResultCard.name)"></div>
 
           <p v-if="gachaResultCard.isWildcard" class="text-base font-extrabold text-purple-900 bg-white/80 p-2 rounded-xl border">
             ✨ 這是萬能指定卡，可以自己選一張喜歡的卡！
@@ -2068,10 +2071,12 @@
         </div>
 
         <div v-if="gachaResultCard.isWildcard" class="space-y-2 pt-2">
-          <select v-model="wildcardSelectId" class="zy-big w-full p-3 rounded-xl text-lg font-black text-slate-900 bg-white border-2 border-amber-300 outline-none">
-            <option value="">-- 請選一張卡片 --</option>
-            <option v-for="cardOption in availableSelectCards" :key="cardOption.id" :value="cardOption.id">[{{ cardOption.rarity }}] {{ cardOption.name }}</option>
-          </select>
+          <div class="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto custom-scroll p-1">
+            <button v-for="cardOption in availableSelectCards" :key="cardOption.id" @click="wildcardSelectId = cardOption.id"
+                    :class="['zy-big w-full px-3 py-2 rounded-xl text-lg font-black text-slate-900 border-2 transition text-left flex items-center justify-between gap-2', wildcardSelectId === cardOption.id ? 'bg-amber-200 border-amber-500 ring-2 ring-amber-400' : 'bg-white border-amber-200']">
+              <span v-html="zyHtml(cardOption.name)"></span><span class="text-xs font-black px-1.5 rounded bg-indigo-600 text-white">{{ cardOption.rarity }}</span>
+            </button>
+          </div>
           <button @click="confirmWildcardFromGacha" :disabled="!wildcardSelectId" class="w-full py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-black text-lg rounded-xl shadow-lg transition disabled:opacity-50">
             ✨ 確定拿這張
           </button>
@@ -2106,7 +2111,7 @@
                :class="['p-3 rounded-2xl cursor-pointer border-2 transition flex flex-col justify-between space-y-2', 
                        selectedWildcardTarget?.id === cardOption.id ? 'border-amber-500 bg-amber-100 shadow-md ring-2 ring-amber-400 scale-[1.02]' : 'border-slate-200 bg-white hover:border-amber-300']">
             <div class="flex justify-between items-center">
-              <span class="font-black text-slate-800 text-lg">{{ cardOption.name }}</span>
+              <span class="font-black text-slate-800 text-lg" v-html="zyHtml(cardOption.name)"></span>
               <span class="text-[10px] font-black px-1.5 py-0.2 rounded bg-indigo-600 text-white">{{ cardOption.rarity }}</span>
             </div>
             <div class="text-sm text-amber-700 font-bold text-right">點一下選這張</div>
@@ -2116,7 +2121,7 @@
 
       <div class="pt-2 flex items-center justify-between gap-3 border-t">
         <div class="text-xs font-bold text-slate-700">
-          已選定：<span class="text-amber-600 font-black">{{ selectedWildcardTarget?.name || '尚未選擇' }}</span>
+          已選定：<span class="text-amber-600 font-black" v-html="zyHtml(selectedWildcardTarget?.name || '尚未選擇')"></span>
         </div>
         <div class="flex space-x-2">
           <button @click="showCardSelectModal = false" class="px-4 py-2 bg-slate-200 text-slate-700 text-xs font-black rounded-xl hover:bg-slate-300 transition">
@@ -2690,6 +2695,13 @@ const PET_EGG_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/
 
 // 收錄完整 64 款原廠寶可夢與進化鏈
 // 超級進化：只有官方有超級進化的寶可夢（圖鑑編號），圖片放在 pk/mega/ 與 pk/mega/shiny/
+// 注音字型挑錯讀音時，用這裡的規則蓋上正確注音：[正規式（比對到的最後一個字才換）, 注音符號, 聲調]
+const ZY_RULES = [
+  [/(?<=[組位分餐潔序班隊副老校社部科])長/g, ['ㄓ','ㄤ'], 'ˇ'],   // 組長、加分長、午餐長、整潔長、午休秩序長…
+  [/一(?=[次件條])/g, ['ㄧ'], 'ˊ'],                                 // 一次（一＋四聲＝二聲）
+  [/一(?=[張個本枝支隻])/g, ['ㄧ'], 'ˋ'],                             // 一張（一＋一二三聲＝四聲）
+  [/更(?=換)/g, ['ㄍ','ㄥ'], 'ˋ'],                                   // 更換
+];
 const MEGA_LV = 60;   // 達到幾級才超級進化（60 級＝3000 經驗值）
 const MEGA_DEX = new Set([3,6,9,15,18,26,36,65,80,94,130,149,150,154,160,181,212,248,254,257,260,282,334,373,376,384,445,448,500,652,655,658]);
 const FULL_64_POKEMON_POOL = [
@@ -4949,6 +4961,13 @@ const __app = createApp({
       return pet ? (student.petShiny && this.shinyReady(pet.url) ? this.shinyUrlFor(pet.url) : pet.url) : PET_EGG_SVG;
     },
 
+    // 帶「正確注音」的文字（輸出 HTML，已跳脫）：配合 zy-big / zy-font 使用
+    zyHtml(text) {
+      const t = String(text == null ? '' : text), ov = {};
+      ZY_RULES.forEach(([re, syms, tone]) => { re.lastIndex = 0; let m; while ((m = re.exec(t))) { ov[m.index] = [syms, tone]; if (m.index === re.lastIndex) re.lastIndex++; } });
+      const esc = c => c.replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+      return [...t].map((ch, i) => ov[i] ? `<span class="zyc">${esc(ch)}<span class="zyz">${ov[i][0].map(y => '<i>' + y + '</i>').join('')}${ov[i][1] ? '<b>' + ov[i][1] + '</b>' : ''}</span></span>` : esc(ch)).join('');
+    },
     // 超級進化：只有官方有超級進化的寶可夢，且達到 MEGA_LV 等級才會換成超級進化圖
     megaOf(student) {
       if (!student || this.getStudentLevelData(student.score).level < MEGA_LV) return null;
