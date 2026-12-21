@@ -861,6 +861,14 @@
               <span class="text-slate-400 font-bold">（老師版開著時才會執行；所有裝置都會跳出視窗）</span></div>
             <div class="flex items-center gap-1.5 text-[11px] font-black text-slate-600">🚫 友你真好不計入的組別（測試組等，用逗號分開）：
               <input :value="(weeklyCfg().friendExclude || []).join(',')" @change="weeklyCfg().friendExclude = $event.target.value.split(/[,，\s]+/).map(Number).filter(n => n > 0); saveData()" class="w-24 px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" /></div>
+            <div class="space-y-1 text-[11px] font-black text-slate-600">
+              <div class="flex flex-wrap items-center gap-1.5">➖ 本週友你真好不計入的分數（補分用）：座號
+                <input v-model.number="fxSeat" type="number" min="1" inputmode="numeric" class="w-14 px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" />
+                分數 <input v-model.number="fxAmt" type="number" min="1" inputmode="numeric" class="w-16 px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" />
+                <button @click="addFx" class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-black active:scale-95">加入</button></div>
+              <div v-for="f in fxList" :key="f.id" class="flex items-center gap-2 pl-4 text-slate-500">{{ f.seat }} 號 {{ f.name }}：本週先扣掉 {{ f.amt }} 分
+                <button @click="removeFx(f.id)" class="px-2 rounded-full bg-slate-200 text-slate-600">移除</button></div>
+            </div>
             <div class="flex items-center gap-1.5 text-[11px] font-black text-slate-600">🤝 友你真好徽章名稱：
               <input :value="weeklyCfg().friendBadge" @change="weeklyCfg().friendBadge = $event.target.value; refreshBadgeNames(); saveData()" class="w-28 px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" /></div>
             <div class="text-[10px] font-bold text-slate-400">「作業當天完成」＝當天出的作業，在當天按完成才算一天；沒出作業的日子也算一天（隔天才算）。任務達成時會自動加分並發徽章；之後又被取消（例如取消刷牙）而不足時，會自動收回。每週一重新計算。</div>
@@ -3631,6 +3639,7 @@ const __app = createApp({
       showGiftPicker: false,
       hwPresetEdit: false,
       newPresetName: '',
+      fxSeat: '', fxAmt: '',
       giftFromLunch: false,
       goneOpen: false,
       delStack: [],
@@ -3853,6 +3862,10 @@ const __app = createApp({
       const next = gs.find(x => x.avg < top - 1e-9) || null;
       return { leaders, next, avg: top };
     },
+    fxList() {
+      const fx = ((this.daily.weekly || {})[this.weekKey] || {}).fx || {};
+      return Object.keys(fx).filter(id => Number(fx[id]) > 0).map(id => { const st = this.students.find(x => x.id === id); return st ? { id, seat: st.seatNumber, name: st.name, amt: Number(fx[id]) } : null; }).filter(Boolean);
+    },
     leadSet() { const o = {}; ((this.leadInfo && this.leadInfo.leaders) || []).forEach(x => { o[x.g] = true; }); return o; },
     groupStandings() {
       const keys = this.weekDayKeys, gs = {};
@@ -3860,7 +3873,8 @@ const __app = createApp({
       const ex = (this.weeklyCfg().friendExclude || []).map(Number);
       return Object.keys(gs).filter(g => !ex.includes(Number(g))).map(g => {
         const members = gs[g];
-        const total = members.reduce((a, st) => a + keys.reduce((b, k) => b + ((((this.daily.days[k] || {}).pts) || {})[st.id] || 0), 0), 0);
+        const fx = ((this.daily.weekly || {})[this.weekKey] || {}).fx || {};
+        const total = members.reduce((a, st) => a + keys.reduce((b, k) => b + ((((this.daily.days[k] || {}).pts) || {})[st.id] || 0), 0) - (Number(fx[st.id]) || 0), 0);
         return { g: Number(g), members, total, avg: members.length ? total / members.length : 0 };
       }).sort((a, b) => b.avg - a.avg || b.total - a.total || a.g - b.g);
     },
@@ -5391,6 +5405,24 @@ const __app = createApp({
         m.set(k, g);
       });
       return [...m.values()].sort((a, b) => (b.last > a.last ? 1 : b.last < a.last ? -1 : 0));
+    },
+    // 補分之類不想算進本週友你真好的分數：記在本週的 fx，結算時先扣掉
+    addFx() {
+      const seat = Number(this.fxSeat), amt = Number(this.fxAmt);
+      const st = this.students.find(x => Number(x.seatNumber) === seat);
+      if (!st) { this.showToast('找不到這個座號'); return; }
+      if (!(amt > 0)) { this.showToast('請輸入要扣掉的分數'); return; }
+      if (!this.daily.weekly) this.daily.weekly = {};
+      const wk = this.weekKey, w = this.daily.weekly[wk] = this.daily.weekly[wk] || {};
+      w.fx = { ...(w.fx || {}), [st.id]: (Number((w.fx || {})[st.id]) || 0) + amt };
+      this.fxSeat = ''; this.fxAmt = '';
+      this.saveData();
+      this.showToast(`${st.seatNumber} 號本週友你真好先扣掉 ${amt} 分`);
+    },
+    removeFx(id) {
+      const w = (this.daily.weekly || {})[this.weekKey]; if (!w || !w.fx) return;
+      const fx = { ...w.fx }; delete fx[id]; w.fx = fx;
+      this.saveData();
     },
     thisWeekKey() { return pkMonKey(new Date()); },
     // 家長頁只顯示「本週」拿到的徽章（每週一重新開始，不會愈累積愈多）
