@@ -6405,6 +6405,8 @@ const __app = createApp({
             payload = pkMergeStates(this._baseState, this.snapshotState(), cur.state);
             this.saveBackup();
             this.applyRemoteState(payload, true);
+            // 這台現在已經包含雲端這一版的內容：基準改成這一版。否則上傳失敗重試時，別台的加減分會被再算一次
+            this._baseState = JSON.parse(JSON.stringify(cur.state)); this._rev = cur.rev; this.saveCloudBase();
           }
         }
         if (!payload) payload = this.snapshotState();
@@ -6462,6 +6464,19 @@ const __app = createApp({
       this.rebindStudentRefs();
       try {
         ['students','homework','logs','gacha','items','pets','seatPlan','daily'].forEach(k => localStorage.setItem('pk_' + k, this.serializeKey(k)));
+      } catch (e) {}
+      try {
+        // 查帳用：同步後某人的分數變動超過 15，但新出現的紀錄加不出這個數字，就留一行說明（不影響分數）
+        const fresh = (this.logs || []).filter(l => !oldLogKeys.has(`${l.time}|${l.name}|${l.action}`));
+        const add = [];
+        (this.students || []).forEach(x => {
+          if (oldScores[x.id] === undefined) return;
+          const diff = (Number(x.score) || 0) - (Number(oldScores[x.id]) || 0);
+          const explained = fresh.filter(l => l.name === x.name).reduce((t, l) => t + (Number(l.change) || 0), 0);
+          const gap = diff - explained;
+          if (Math.abs(gap) >= 15) add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: '⚠ 同步後分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄，查原因用，不影響分數）', change: 0 });
+        });
+        if (add.length) this.logs = [...add, ...this.logs];
       } catch (e) {}
       if (animate) this.animateRemoteChanges(oldScores, oldLogKeys);
     },
