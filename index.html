@@ -6474,9 +6474,15 @@ const __app = createApp({
           const diff = (Number(x.score) || 0) - (Number(oldScores[x.id]) || 0);
           const explained = fresh.filter(l => l.name === x.name).reduce((t, l) => t + (Number(l.change) || 0), 0);
           const gap = diff - explained;
-          if (Math.abs(gap) >= 15) add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: '⚠ 同步後分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄，查原因用，不影響分數）', change: 0 });
+          if (Math.abs(gap) >= 15) {
+            // 分數保護：從別台同步來的變動，如果大到 15 分以上、又找不到對應的加扣分紀錄，就不接受，維持這台原本的分數，並留下紀錄
+            const guard = animate === true;
+            if (guard) { x.score = (Number(oldScores[x.id]) || 0) + explained; this._guardFixed = true; }
+            add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: guard ? '🛡 擋下不明的分數變動 ' + (gap > 0 ? '+' : '') + gap + '（沒有對應的加扣分紀錄，已維持原分數）' : '⚠ 分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄）', change: 0 });
+          }
         });
         if (add.length) this.logs = [...add, ...this.logs];
+        if (this._guardFixed) { this._guardFixed = false; this.showToast('🛡 擋下了一筆不明的分數變動，已維持原分數（歷程有紀錄）'); setTimeout(() => this.saveData(), 300); }
       } catch (e) {}
       if (animate) this.animateRemoteChanges(oldScores, oldLogKeys);
     },
