@@ -1814,6 +1814,14 @@
           <button @click="restoreCloudBackup(d)" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-black">還原</button>
         </div>
       </div>
+      <div class="border-t pt-2 space-y-1 text-left">
+        <div class="text-xs font-black text-slate-500">🧾 分數查帳（不是加減分造成的分數變動）</div>
+        <div v-if="!scoreAuditRows.length" class="text-xs font-bold text-slate-400">目前沒有異常。從現在起，如果有人的分數不是因為加減分而變動，會記在這裡（日期、座號、變動多少分）。</div>
+        <div v-for="(a, i) in scoreAuditRows" :key="i" class="flex items-center justify-between gap-2 text-xs font-bold text-slate-600">
+          <span>{{ a.md }}　{{ a.seat }} 號 {{ a.name }}</span>
+          <span :class="a.amt < 0 ? 'text-rose-600' : 'text-emerald-600'" class="font-black">{{ a.amt > 0 ? '+' : '' }}{{ a.amt }} 分</span>
+        </div>
+      </div>
       <button @click="modeMenu = false" class="px-6 py-2 rounded-full bg-slate-100 font-black text-slate-600">關閉</button>
     </div>
   </div>
@@ -3927,6 +3935,16 @@ const __app = createApp({
     },
     seatStudents() { return [...this.students].sort((a, b) => a.seatNumber - b.seatNumber); },
     hwCutoff() { const d = new Date(); d.setDate(d.getDate() - 14); return pkDateKey(d); },
+    // 分數查帳：最近幾天，哪位同學的分數有「不是加減分造成」的變動
+    scoreAuditRows() {
+      const out = [], days = this.daily.days, byId = {};
+      this.students.forEach(x => { byId[x.id] = x; });
+      Object.keys(days).sort().reverse().forEach(k => {
+        const j = (days[k] && days[k].jump) || {};
+        Object.keys(j).forEach(id => { if (j[id] && byId[id]) out.push({ k, md: Number(k.slice(5, 7)) + '/' + Number(k.slice(8, 10)), seat: byId[id].seatNumber, name: byId[id].name, amt: j[id] }); });
+      });
+      return out.slice(0, 40);
+    },
     goneList() {
       const r = [];
       Object.keys(this.daily.days || {}).sort().reverse().forEach(d => {
@@ -5110,12 +5128,28 @@ const __app = createApp({
       return maxScore > 0 && student.score === maxScore;
     },
 
+    // 最近一次加減分之後記下的分數（往前找最近有紀錄的那天）
+    lastKnownScore(id) {
+      const d = this.daily.days;
+      const ks = Object.keys(d).sort().reverse();
+      for (const k of ks) { const sc = d[k] && d[k].sc; if (sc && sc[id] !== undefined) return sc[id]; }
+      return undefined;
+    },
     // 加減分邏輯 + 1秒即時飄浮數字 (+1 / -1) 與綠/紅邊框閃爍
     addScore(student, val, reason = '手動調整經驗值', tag = '', tmp = false, allowNeg = false) {
       const oldScore = student.score;
+      // 查帳：這次加減分之前，分數跟「上一次加減分後的分數」對不上，代表中間有不經過加扣分的變動（同步合併、還原備份…），記在 jump
+      try {
+        const r0 = this.ensureDay(), last = this.lastKnownScore(student.id);
+        if (last !== undefined && Number(last) !== Number(oldScore)) {
+          if (!r0.jump) r0.jump = {};
+          r0.jump[student.id] = (r0.jump[student.id] || 0) + (Number(oldScore) - Number(last));
+        }
+      } catch (e) {}
       // 一般加減分最低到 0；實體兌換可以扣成負數。已經是負數時，不會被「拉回 0」，加分則從負數往上加
       student.score = Math.max(allowNeg ? -1e9 : Math.min(0, oldScore), oldScore + val);
       const diff = student.score - oldScore;
+      try { const r1 = this.ensureDay(); if (!r1.sc) r1.sc = {}; r1.sc[student.id] = student.score; } catch (e) {}
 
       // 設定飄浮數字動畫與閃爍
       student.anim = {
