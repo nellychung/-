@@ -5851,7 +5851,16 @@ const __app = createApp({
 
     hwCat(hw) {
       if (hw && hw.cat) return hw.cat;
-      return String((hw && hw.title) || '').replace(/[\s\d\-－–~～、,，.．()（）]+$/, '').replace(/\s*[Pp]$/, '').trim() || String((hw && hw.title) || '');
+      const t0 = String((hw && hw.title) || '');
+      let t = t0;
+      // 一直剝掉結尾的「頁碼、第○課／單元／頁、L5／U3」之類，剩下的就是「哪一本」
+      for (let i = 0; i < 4; i++) {
+        const u = t.replace(/[\s\d\-－–~～、,，.．()（）]+$/, '').replace(/\s*[Pp]$/, '')
+          .replace(/\s*第\s*[\d一二三四五六七八九十百]+\s*(課|单元|單元|頁|页|節|回|章|冊|冊)$/, '')
+          .replace(/\s*(L|U|Lesson|Unit)\s*\d+$/i, '').replace(/(?<=[^A-Za-z])[LlUu]$/, '').trim();
+        if (u === t) break; t = u;
+      }
+      return t || t0;
     },
     // 同一類（同一本）作業裡，排在這份前面、這位同學還沒完成的份數
     hwPrevN(st, hw) {
