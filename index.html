@@ -354,6 +354,7 @@
     .owe-strip{background:#fbbf24;color:#78350f;font-weight:900;font-size:13px;line-height:1;min-height:20px;display:flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 1px 0 #b45309}
     .btn-plus{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
     .hw-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:18px;font-weight:900;font-size:26px;padding:0 8px}
+    .stu-hw .hw-chip-s{min-width:58px;height:58px;border-radius:16px;font-size:34px}
     .hw-chip-s{min-width:36px;height:36px;border-radius:12px;font-size:18px;padding:0 6px}
 </style>
 </head>
@@ -1037,37 +1038,37 @@
         </div>
       </div>
 
-      <div v-if="currentTab === 'homework' && !teacherMode" class="space-y-3 max-w-[1100px] mx-auto">
+      <div v-if="currentTab === 'homework' && !teacherMode" class="stu-hw space-y-4 max-w-[1800px] mx-auto">
         <div v-if="shownHw.length" class="bg-white/95 rounded-3xl border-2 border-purple-200 p-3 shadow-md">
-          <div class="flex flex-wrap items-center gap-3 text-[11px] font-black text-slate-600 mb-2">
-            <span class="zy-font text-base text-purple-700">📊 全班總覽</span>
+          <div class="flex flex-wrap items-center gap-4 text-xl font-black text-slate-600 mb-3">
+            <span class="zy-font text-3xl text-purple-700">📊 全班總覽</span>
             <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-rose-400"></i>未交</span>
             <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-amber-400"></i>待訂正</span>
             <span class="text-slate-400">（目前顯示中的作業合計）</span>
           </div>
-          <div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-10 gap-2">
+          <div class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9 gap-3">
   <div v-for="r in seatHwSummary" :key="r.id" class="rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
-    <div class="zy-font text-xl font-black leading-none text-purple-900">{{ r.seat }}</div>
+    <div class="zy-font text-4xl font-black leading-none text-purple-900">{{ r.seat }}</div>
     <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
-      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
-      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
+      <div class="text-lg font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
+      <div class="text-lg font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
     </div>
-    <div v-else class="mt-1 text-[12px] font-black text-emerald-600">✓ 全完成</div>
+    <div v-else class="mt-1 text-lg font-black text-emerald-600">✓ 全完成</div>
   </div>
 </div>
         </div>
-        <div class="zy-font bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-3 py-2 rounded-2xl shadow font-black text-base">找找看，有沒有我的座號？</div>
+        <div class="zy-font bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-3 rounded-2xl shadow font-black text-3xl">找找看，有沒有我的座號？</div>
         <div v-if="!seekGroups.length" class="bg-white rounded-3xl p-8 text-center text-slate-400 font-bold">今天還沒有作業</div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-        <div v-for="g in seekGroups" :key="g.hw.id" class="zy-font rounded-2xl px-3 py-2 border-2" :class="g.miss.length || g.fix.length ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'">
-          <div class="flex items-center gap-1.5 mb-1"><span class="text-lg">{{ g.icon }}</span><span class="text-base font-black text-slate-800 leading-tight">{{ g.hw.title }}</span>
-            <span v-if="!g.miss.length && !g.fix.length" class="text-sm font-black text-emerald-600 ml-auto">全部完成</span></div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+        <div v-for="g in seekGroups" :key="g.hw.id" class="zy-font rounded-2xl px-4 py-3 border-2" :class="g.miss.length || g.fix.length ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'">
+          <div class="flex items-center gap-1.5 mb-1"><span class="text-3xl">{{ g.icon }}</span><span class="text-3xl font-black text-slate-800 leading-tight">{{ g.hw.title }}</span>
+            <span v-if="!g.miss.length && !g.fix.length" class="text-2xl font-black text-emerald-600 ml-auto">全部完成</span></div>
           <div v-if="g.miss.length" class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="text-sm font-black text-rose-600 w-[5.5rem] shrink-0">還沒交</span>
+            <span class="text-2xl font-black text-rose-600 w-[7.5rem] shrink-0">還沒交</span>
             <span v-for="n in g.miss" :key="n" class="hw-chip hw-chip-s bg-rose-400 text-white" style="box-shadow:0 2px 0 #be123c">{{ n }}</span>
           </div>
           <div v-if="g.fix.length" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-sm font-black text-amber-700 w-[5.5rem] shrink-0">要訂正</span>
+            <span class="text-2xl font-black text-amber-700 w-[7.5rem] shrink-0">要訂正</span>
             <span v-for="n in g.fix" :key="n" class="hw-chip hw-chip-s bg-amber-400 text-amber-900" style="box-shadow:0 2px 0 #b45309">{{ n }}</span>
           </div>
         </div>
