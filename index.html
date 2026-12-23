@@ -1781,8 +1781,8 @@
   </transition>
 
   <!-- 自訂加減經驗值 -->
-  <div v-if="hwPeek" class="fixed inset-0 z-[90] bg-slate-900/50 flex items-center justify-center p-4" @click="closeHwPeek">
-    <div class="zy-font bg-white rounded-3xl shadow-2xl border-4 w-full max-w-3xl p-6 text-center" :class="hwPeek.miss.length || hwPeek.fix.length ? 'border-rose-300' : 'border-emerald-300'" @click.stop>
+  <teleport to="body"><div v-if="hwPeek" style="position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden" @click="closeHwPeek">
+    <div class="zy-font bg-white rounded-3xl shadow-2xl border-4 w-full max-w-3xl p-6 text-center" style="max-height:92vh;overflow:auto" :class="hwPeek.miss.length || hwPeek.fix.length ? 'border-rose-300' : 'border-emerald-300'" @click.stop>
       <div class="text-6xl font-black text-purple-800 mb-4">{{ hwPeek.seat }} 號</div>
       <template v-if="hwPeek.miss.length || hwPeek.fix.length">
         <div v-if="hwPeek.miss.length" class="mb-4">
@@ -1795,9 +1795,9 @@
         </div>
       </template>
       <div v-else class="text-5xl font-black text-emerald-600 py-4">🎉 作業全部完成！</div>
-      <div class="text-lg font-bold text-slate-400 mt-3">5 秒後自動關閉（點一下也可以關）</div>
+      <div class="text-lg font-bold text-slate-400 mt-3">10 秒後自動關閉（點一下也可以關）</div>
     </div>
-  </div>
+  </div></teleport>
   <div v-if="classNameDlg !== null" class="fixed inset-0 z-[80] bg-slate-900/50 flex items-center justify-center p-4" @click.self="classNameDlg = null">
     <div class="bg-white rounded-3xl p-5 w-[360px] max-w-full text-center shadow-2xl space-y-3">
       <div class="font-black text-slate-800 text-base">班級名稱</div>
@@ -5896,7 +5896,7 @@ const __app = createApp({
       this.shownHw.forEach(h => { const x = this.hwState(st, h); if (x === 'n') miss.push(h.title); else if (x === 'f') fix.push(h.title); });
       this.hwPeek = { seat: st.seatNumber, miss, fix };
       clearTimeout(this.hwPeekT);
-      this.hwPeekT = setTimeout(() => { this.hwPeek = null; }, 5000);
+      this.hwPeekT = setTimeout(() => { this.hwPeek = null; }, 10000);
     },
     closeHwPeek() { clearTimeout(this.hwPeekT); this.hwPeek = null; },
     hwCat(hw) {
