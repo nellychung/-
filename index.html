@@ -360,10 +360,8 @@
     .pip-fab{display:flex;align-items:center;justify-content:center;width:100%;height:calc(100vh - 12px);min-height:30px;border-radius:12px;border:3px solid #047857;background:#10b981;color:#fff;font-size:18px;font-weight:900;line-height:1}
     .pip-fab small{font-size:12px}
     .pip-bar{display:flex;gap:4px;margin-bottom:6px}
-    .pip-b{height:36px;min-width:30px;padding:0 2px;font-size:17px;font-weight:900;border-radius:10px;border:2px solid #ddd6fe;background:#fff;color:#6b7280;line-height:1}
-    .pip-b.pm{font-size:15px;min-width:40px}
-    .pip-b.on-water{background:#38bdf8;border-color:#0369a1;color:#fff}
-    .pip-cell.water{background:#e0f2fe;border-color:#38bdf8;color:#075985}
+    .pip-b{height:36px;min-width:34px;padding:0 4px;font-size:17px;font-weight:900;border-radius:10px;border:2px solid #ddd6fe;background:#fff;color:#6b7280;line-height:1}
+    .pip-b.pm{font-size:16px;min-width:44px}
     .pip-b.on-plus{background:#10b981;border-color:#047857;color:#fff}
     .pip-b.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
     .pip-b:disabled{opacity:.35}
@@ -480,7 +478,7 @@
           <button @click="openPicker()" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
             <i class="fa-solid fa-dice"></i> 隨機抽籤
           </button>
-          <button v-if="teacherMode" @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
+          <button @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
           <button v-if="teacherMode" @click="openBadgeBatch()" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-amber-300 text-amber-900 hover:bg-amber-400 transition shadow-sm">🏅 發徽章</button>
         </div>
        </div>
@@ -1832,7 +1830,6 @@
         <div class="pip-bar">
           <button class="pip-b pm" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
           <button class="pip-b pm" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
-          <button class="pip-b" :class="pipSign === 'water' ? 'on-water' : ''" @click="pipSign = 'water'" title="喝水加分（+1）">💧</button>
           <button class="pip-b" :disabled="!undoBar" @click="undoLast()" title="還原">↩</button>
           <button class="pip-b" @click="pipPick()" title="隨機抽籤">🎲</button>
           <button class="pip-b close" @click="pipToggle()" title="縮回角落">▼</button>
@@ -1843,7 +1840,7 @@
           <button class="pip-pick-x" @click="pipClearPick()">✕</button>
         </div>
         <div class="pip-strip">
-          <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign === 'water' ? 'water' : (pipSign > 0 ? 'plus' : 'minus')" @click="pipTap(st)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
+          <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
         </div>
       </template>
     </div>
@@ -3871,7 +3868,7 @@ const __app = createApp({
 
   watch: {
     className(v) { if (!this.parentMode) document.title = '智慧班級經營' + (v ? '-' + v : ''); },
-    teacherMode(v) { if (!v) this.closePip(); if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
+    teacherMode(v) { if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
     currentTab(v) { if (v === 'weekly') this.students.forEach(st => this.checkWeekly(st)); }
   },
   computed: {
@@ -6432,18 +6429,6 @@ const __app = createApp({
       const had = !!this.pipPicked;
       this.pipPicked = this.students[Math.floor(Math.random() * this.students.length)];
       if (!had) this.$nextTick(() => this.pipApply());
-    },
-    pipTap(st) {
-      if (this.pipSign === 'water') this.quickWater(st); else this.quickPlus(st, this.pipSign);
-    },
-    quickWater(student) {
-      const now = Date.now();
-      this._cool = this._cool || {};
-      if (this._cool[student.id] && now - this._cool[student.id] < 1500) return;
-      this._cool[student.id] = now;
-      this.addScore(student, 1, '喝水加分', '💧 喝水');
-      this.undoBar = { id: student.id, seat: student.seatNumber, delta: 1 };
-      clearTimeout(this._ubT); this._ubT = setTimeout(() => { this.undoBar = null; }, 5000);
     },
     pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
     // 浮動視窗：平常縮成角落一顆小按鍵，點了展開成小面板，用完再縮回角落
