@@ -1141,7 +1141,7 @@
                 <div v-if="hwPrevList(hw).length" class="mb-1.5 text-[11px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">⚠ 前面的「{{ hwCat(hw) }}」還沒完成：<span v-for="r in hwPrevList(hw)" :key="r.seat" class="mr-1.5">{{ r.seat }}號<span class="text-amber-600">（{{ r.n }}）</span></span></div>
                 <div class="grid grid-cols-5 gap-1">
                   <button v-for="st in seatStudents" :key="st.id" class="hwb relative" :class="'hwc-' + hwState(st, hw)"
-                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
+                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim && hwFx[st.id + '|' + hw.id]" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
                 </div>
                 <div class="mt-2 text-right"><button @click="batchSetHwStatus(hw.id)" class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[11px] rounded-full font-black">全部未交的直接完成（+2）</button></div>
               </div>
@@ -3692,7 +3692,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null,
+      hwPeek: null, hwPeekT: null, hwFx: {},
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -5377,7 +5377,7 @@ const __app = createApp({
           if (k > today) return;
           const hws = this.homeworkList.filter(h => h.date === k);
           if (!hws.length) { if (k < today) n++; return; }
-          if (hws.every(h => { const d = st.homeworks && st.homeworks[h.id]; return d && d.completed && d.doneDate === k; })) n++;
+          if (hws.every(h => { const d = st.homeworks && st.homeworks[h.id]; return d && d.completed && !d.fix && (d.fixDone || d.doneDate) === k; })) n++;
         });
       }
       return n;
@@ -5837,7 +5837,14 @@ const __app = createApp({
       if (!lp.fired && lp.key === student.id + '|' + hw.id) this.hwTap(student, hw);
     },
     hwAbort() { if (this._lp) { clearTimeout(this._lp.t); this._lp = null; } },
+    hwMarkFx(pairs) {
+      const o = {}; pairs.forEach(p => { o[p] = true; });
+      this.hwFx = o;
+      clearTimeout(this._hwFxT);
+      this._hwFxT = setTimeout(() => { this.hwFx = {}; }, 2000);
+    },
     hwTap(student, hw) {
+      this.hwMarkFx([student.id + '|' + hw.id]);
       if (!student.homeworks) student.homeworks = {};
       if (!student.homeworks[hw.id]) student.homeworks[hw.id] = { submitted: false, completed: false, revision: false };
       const d = student.homeworks[hw.id];
@@ -5870,6 +5877,7 @@ const __app = createApp({
       if (!d || !d.completed) return;
       const earned = this.hwEarned(d);
       if (!(await this.askConfirm(`取消 ${student.seatNumber} 號「${hw.title}」，回到未交？` + (earned ? `（扣回 ${earned} 分）` : '')))) return;
+      this.hwMarkFx([student.id + '|' + hw.id]);
       d.completed = false; d.submitted = false; d.fix = false; d.checked = false; d.fromSheet = false; d.doneDate = ''; d.fixDate = ''; d.fixDone = ''; d.pts = 0;
       if (earned) this.addScore(student, -earned, `取消作業：${hw.title}`, '取消完成');
       this.saveData();
@@ -5879,6 +5887,7 @@ const __app = createApp({
       const todo = this.students.filter(st => this.hwState(st, hw) === 'n');
       if (!todo.length) { this.showToast('大家都已經交了'); return; }
       if (!(await this.askConfirm(`把「${hw.title}」還沒交的 ${todo.length} 人，直接標成已完成（每人 +2）？`))) return;
+      this.hwMarkFx(todo.map(st => st.id + '|' + hw.id));
       todo.forEach(st => {
         if (!st.homeworks) st.homeworks = {};
         const d = st.homeworks[hw.id] = st.homeworks[hw.id] || { submitted: false, completed: false, revision: false };
