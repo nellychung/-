@@ -1141,7 +1141,7 @@
                 <div v-if="hwPrevList(hw).length" class="mb-1.5 text-[11px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">⚠ 前面的「{{ hwCat(hw) }}」還沒完成：<span v-for="r in hwPrevList(hw)" :key="r.seat" class="mr-1.5">{{ r.seat }}號<span class="text-amber-600">（{{ r.n }}）</span></span></div>
                 <div class="grid grid-cols-5 gap-1">
                   <button v-for="st in seatStudents" :key="st.id" class="hwb relative" :class="'hwc-' + hwState(st, hw)"
-                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
+                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
                 </div>
                 <div class="mt-2 text-right"><button @click="batchSetHwStatus(hw.id)" class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[11px] rounded-full font-black">全部未交的直接完成（+2）</button></div>
               </div>
@@ -5847,7 +5847,6 @@ const __app = createApp({
         d.completed = true; d.submitted = true; d.fix = true; d.checked = false; d.fromSheet = false;
         d.fixDate = today; d.doneDate = today; d.pts = 1;
         this.addScore(student, 1, `作業已交（需訂正）：${hw.title}`, '作業完成');
-        this.showBigFx(`${student.name} 作業已交`, '+1 EXP', 'plus');
       } else if (k === 'f') {
         // 需訂正 → 已完成：期限內再 +1
         const dl = new Date((d.fixDate || today) + 'T00:00:00'); dl.setDate(dl.getDate() + this.hwDays(hw));
@@ -5856,7 +5855,6 @@ const __app = createApp({
         if (inTime && this.hwEarned(d) < 2) {
           d.pts = 2;
           this.addScore(student, 1, `作業完成：${hw.title}`, '作業批改');
-          this.showBigFx(`${student.name} 作業完成`, '+1 EXP', 'plus');
         } else {
           this.addLog(student.name, `作業完成（超過訂正期限，不加分）：${hw.title}`, 0);
           this.showToast(`${student.seatNumber} 號「${hw.title}」超過訂正期限，已完成但不加分`);
