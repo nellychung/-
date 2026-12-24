@@ -361,6 +361,11 @@
     .pip-mode.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
     .pip-undo{flex:1.2;font-size:15px;font-weight:900;border-radius:14px;border:3px solid #fde68a;background:#fffbeb;color:#92400e}
     .pip-undo:disabled{opacity:.35}
+    .pip-tool{width:48px;font-size:22px;border-radius:14px;border:3px solid #ddd6fe;background:#fff}
+    .pip-pick{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px 10px;border-radius:14px;background:#fef3c7;border:3px solid #fbbf24}
+    .pip-pick-n{flex:1;font-size:24px;font-weight:900;color:#78350f}
+    .pip-pick-b{font-size:20px;font-weight:900;padding:6px 14px;border-radius:12px;background:#10b981;color:#fff;border:0}
+    .pip-pick-x{font-size:18px;font-weight:900;padding:6px 10px;border-radius:12px;background:#fff;border:2px solid #fbbf24;color:#92400e}
     .pip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
     .pip-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;border-radius:14px;border:3px solid;font-weight:900;line-height:1.1;touch-action:manipulation}
     .pip-cell.plus{background:#d1fae5;border-color:#34d399;color:#065f46}
@@ -465,7 +470,7 @@
         </div>
 
         <div class="flex items-center bg-white/90 p-1 rounded-2xl border-2 border-white shadow-sm">
-          <button @click="showPickerModal = true" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
+          <button @click="openPicker()" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
             <i class="fa-solid fa-dice"></i> 隨機抽籤
           </button>
           <button v-if="teacherMode" @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
@@ -1821,8 +1826,15 @@
         <button class="pip-mode" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
         <button class="pip-mode" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
         <button class="pip-undo" :disabled="!undoBar" @click="undoLast()">{{ undoBar ? '↩ 還原 ' + undoBar.seat + ' 號' : '↩ 還原' }}</button>
+        <button class="pip-tool" @click="pipPick()">🎲</button>
+        <button class="pip-tool" @click="pipToggleMini()">{{ pipMini ? '⤢' : '⤡' }}</button>
       </div>
-      <div class="pip-grid">
+      <div v-if="pipPicked" class="pip-pick">
+        <span class="pip-pick-n">🎯 {{ pipPicked.seatNumber }} 號 {{ pipPicked.name }}</span>
+        <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
+        <button class="pip-pick-x" @click="pipPicked = null">✕</button>
+      </div>
+      <div v-show="!pipMini" class="pip-grid">
         <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">
           <span class="pip-seat">{{ st.seatNumber }}</span>
           <span class="pip-name">{{ st.name }}</span>
@@ -3744,7 +3756,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, hwDateId: '', hwDateVal: '',
+      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipMini: false, hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -6403,17 +6415,18 @@ const __app = createApp({
     // 隨機抽籤
     startPickStudent() {
       if (this.students.length === 0) return;
-      this.isPicking = true;
-      let count = 0;
-      const interval = setInterval(() => {
-        const randIdx = Math.floor(Math.random() * this.students.length);
-        this.pickedStudent = this.students[randIdx];
-        count++;
-        if (count > 20) {
-          clearInterval(interval);
-          this.isPicking = false;
-        }
-      }, 100);
+      this.isPicking = false;
+      this.pickedStudent = this.students[Math.floor(Math.random() * this.students.length)];
+    },
+    openPicker() { this.showPickerModal = true; this.startPickStudent(); },
+    pipPick() {
+      if (!this.students.length) return;
+      this.pipPicked = this.students[Math.floor(Math.random() * this.students.length)];
+    },
+    pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
+    pipToggleMini() {
+      this.pipMini = !this.pipMini;
+      try { const w = this._pipWin; if (w) w.resizeTo(this.pipMini ? 460 : 460, this.pipMini ? 190 : 560); } catch (e) {}
     },
 
     pickGift(stu) { this.showGiftPicker = false; this.openProfileModal(stu); this.giftFromLunch = true; },
