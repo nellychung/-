@@ -1844,9 +1844,6 @@
         <div class="pip-strip">
           <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
         </div>
-        <div class="pip-corners">縮回的位置：
-          <button v-for="c in [['tl','↖'],['tr','↗'],['bl','↙'],['br','↘']]" :key="c[0]" class="pip-b side" :class="pipCorner === c[0] ? 'cur' : ''" @click="pipSetCorner(c[0])">{{ c[1] }}</button>
-        </div>
       </template>
     </div>
   </teleport>
@@ -6437,7 +6434,6 @@ const __app = createApp({
     },
     pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
     // 浮動視窗：平常縮成角落一顆小按鍵，點了展開成小面板，用完再縮回角落
-    pipSetCorner(c) { this.pipCorner = c; try { localStorage.setItem('pk_pip_corner', c); } catch (e) {} this.pipApply(); },
     pipToggle() { this.pipCollapsed = !this.pipCollapsed; this.$nextTick(() => this.pipApply()); },
     pipClearPick() { this.pipPicked = null; this.$nextTick(() => this.pipApply()); },
     pipApply() {
@@ -6451,14 +6447,10 @@ const __app = createApp({
         else {
           const rows = Math.ceil(Math.max((this.students || []).length, 1) / 5);
           iw = 5 * 43 + 14;
-          ih = 42 + (this.pipPicked ? 42 : 0) + rows * 43 + 40 + 12;
+          ih = 42 + (this.pipPicked ? 42 : 0) + rows * 43 + 12;
         }
         const W = iw + FRAME, H = Math.min(ih + TITLE, ah);
         w.resizeTo(W, H);
-        const c = this.pipCorner || 'br';
-        const x = c[1] === 'l' ? sx + 4 : sx + aw - W - 4;
-        const y = c[0] === 't' ? sy + 4 : sy + ah - H - 4;
-        w.moveTo(x, y);
       } catch (e) {}
     },
 
