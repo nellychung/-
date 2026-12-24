@@ -24,6 +24,7 @@
       user-select: none;
     }
     [v-cloak] { display: none; }
+    teleport { display: none !important; }
 
     .custom-scroll::-webkit-scrollbar {
       width: 4px;
@@ -2245,8 +2246,8 @@
   </div>
 
   <!-- 彈窗 4：🎲 隨機抽籤 Modal -->
-  <div v-if="showPickerModal" class="fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-3">
-    <div class="bg-white rounded-3xl p-5 max-w-md w-full shadow-2xl space-y-4 border-4 border-amber-300 relative text-center">
+  <teleport to="body"><div v-if="showPickerModal" style="position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:99998;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden">
+    <div class="bg-white rounded-3xl p-5 max-w-md w-full shadow-2xl space-y-4 border-4 border-amber-300 relative text-center" style="max-height:94vh;overflow:auto">
       <button @click="showPickerModal = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-2xl"></i></button>
 
       <h3 class="text-lg font-black text-slate-800 flex items-center justify-center gap-2">
@@ -2288,7 +2289,7 @@
         {{ isPicking ? '🎲 正在抽籤中...' : '🎯 開始隨機抽籤' }}
       </button>
     </div>
-  </div>
+  </div></teleport>
 
   <!-- 彈窗 5：🐾 選擇/更換寵物 Modal (全 64 款寶可夢與自訂上傳陣容) -->
   <div v-if="showPetSelectModal" class="fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-3">
@@ -5924,6 +5925,7 @@ const __app = createApp({
         const box = w.document.createElement('div');
         w.document.body.appendChild(box);
         this.pipBody = box;
+        setTimeout(() => this.pipDock(), 150);
         w.addEventListener('pagehide', () => { this.pipBody = null; this._pipWin = null; });
       } catch (e) { this.showToast('浮動視窗開不起來：' + ((e && e.message) || e)); }
     },
@@ -6424,9 +6426,18 @@ const __app = createApp({
       this.pipPicked = this.students[Math.floor(Math.random() * this.students.length)];
     },
     pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
+    // 視窗貼邊：靠螢幕右下角
+    pipDock() {
+      try {
+        const w = this._pipWin; if (!w) return;
+        const W = w.outerWidth || 460, H = w.outerHeight || 560;
+        const sx = (screen.availLeft || 0), sy = (screen.availTop || 0);
+        w.moveTo(sx + screen.availWidth - W - 4, sy + screen.availHeight - H - 4);
+      } catch (e) {}
+    },
     pipToggleMini() {
       this.pipMini = !this.pipMini;
-      try { const w = this._pipWin; if (w) w.resizeTo(this.pipMini ? 460 : 460, this.pipMini ? 190 : 560); } catch (e) {}
+      try { const w = this._pipWin; if (w) { w.resizeTo(460, this.pipMini ? 190 : 560); this.pipDock(); } } catch (e) {}
     },
 
     pickGift(stu) { this.showGiftPicker = false; this.openProfileModal(stu); this.giftFromLunch = true; },
@@ -6987,7 +6998,7 @@ const __app = createApp({
         .then(function (reg) { if (reg.active) reg.active.postMessage({ type: 'warm' }); }).catch(function () {});
     });
   }
-  try { __app.mount('#app'); show('版本 v4：啟動完成'); setTimeout(function(){ var b=document.getElementById('pk-err'); if (b && b.textContent.trim()==='版本 v4：啟動完成') b.remove(); }, 4000); }
+  try { __app.mount('#app'); }
   catch (e) { show('[mount] ' + (e && e.stack || e)); }
 })();
 </script>
