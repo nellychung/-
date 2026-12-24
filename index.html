@@ -357,31 +357,30 @@
     .hw-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:18px;font-weight:900;font-size:26px;padding:0 8px}
     .pip-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:6px;background:#f5f3ff;min-height:100vh;box-sizing:border-box;-webkit-user-select:none;user-select:none;overflow:hidden}
     .pip-root button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-    .pip-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
-    .pip-root.vert .pip-bar{display:grid;grid-template-columns:repeat(4,1fr)}
-    .pip-b{height:36px;min-width:36px;padding:0 6px;font-size:18px;font-weight:900;border-radius:10px;border:2px solid #ddd6fe;background:#fff;color:#6b7280;line-height:1}
-    .pip-b.pm{font-size:17px;min-width:48px}
+    .pip-fab{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:calc(100vh - 12px);min-height:48px;border-radius:16px;border:3px solid #047857;background:#10b981;color:#fff;font-size:22px;font-weight:900;line-height:1.1}
+    .pip-fab small{font-size:12px}
+    .pip-bar{display:flex;gap:4px;margin-bottom:6px}
+    .pip-b{height:36px;min-width:34px;padding:0 4px;font-size:17px;font-weight:900;border-radius:10px;border:2px solid #ddd6fe;background:#fff;color:#6b7280;line-height:1}
+    .pip-b.pm{font-size:16px;min-width:44px}
     .pip-b.on-plus{background:#10b981;border-color:#047857;color:#fff}
     .pip-b.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
     .pip-b:disabled{opacity:.35}
-    .pip-b small{font-size:10px;margin-left:1px}
-    .pip-b.side{font-size:14px;min-width:30px;padding:0 4px}
+    .pip-b.close{margin-left:auto;background:#ede9fe;border-color:#a78bfa;color:#5b21b6}
+    .pip-b.side{height:28px;font-size:15px;min-width:30px}
     .pip-b.side.cur{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}
-    .pip-strip{display:flex;gap:3px}
-    .pip-root.vert .pip-strip{flex-direction:column}
-    .pip-cell{position:relative;flex:1 1 0;min-width:0;width:var(--cw);height:var(--ch);border-radius:8px;border:2px solid;font-weight:900;font-size:var(--fs);line-height:1;padding:0;touch-action:manipulation}
-    .pip-root.horiz .pip-cell{flex:0 0 var(--cw)}
-    .pip-root.vert .pip-cell{flex:0 0 var(--ch)}
+    .pip-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+    .pip-cell{position:relative;height:40px;min-width:0;border-radius:8px;border:2px solid;font-weight:900;font-size:17px;line-height:1;padding:0;touch-action:manipulation}
     .pip-cell.plus{background:#d1fae5;border-color:#34d399;color:#065f46}
     .pip-cell.minus{background:#ffe4e6;border-color:#fb7185;color:#9f1239}
     .pip-cell:active{transform:scale(.9)}
     .pip-float{position:absolute;left:50%;top:10%;z-index:5;font-size:20px;font-weight:900;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff;pointer-events:none}
     .pip-float.p{color:#047857}.pip-float.m{color:#be123c}
-    .pip-pick{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:10px;background:#fef3c7;border:2px solid #fbbf24;grid-column:1/-1}
-    .pip-pick-n{flex:1;font-size:18px;font-weight:900;color:#78350f;white-space:nowrap}
-    .pip-pick-n small{font-size:12px;margin-left:3px}
-    .pip-pick-b{font-size:15px;font-weight:900;padding:4px 8px;border-radius:8px;background:#10b981;color:#fff;border:0}
-    .pip-pick-x{font-size:13px;font-weight:900;padding:4px 7px;border-radius:8px;background:#fff;border:2px solid #fbbf24;color:#92400e}
+    .pip-corners{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:#6b7280}
+    .pip-pick{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:10px;background:#fef3c7;border:2px solid #fbbf24;margin-bottom:6px;height:36px;box-sizing:border-box}
+    .pip-pick-n{flex:1;font-size:17px;font-weight:900;color:#78350f;white-space:nowrap;overflow:hidden}
+    .pip-pick-n small{font-size:12px;margin-left:4px}
+    .pip-pick-b{font-size:15px;font-weight:900;padding:3px 8px;border-radius:8px;background:#10b981;color:#fff;border:0}
+    .pip-pick-x{font-size:13px;font-weight:900;padding:3px 7px;border-radius:8px;background:#fff;border:2px solid #fbbf24;color:#92400e}
     .stu-hw .hw-chip-s{min-width:58px;height:58px;border-radius:16px;font-size:34px}
     .hw-chip-s{min-width:36px;height:36px;border-radius:12px;font-size:18px;padding:0 6px}
 </style>
@@ -1827,25 +1826,28 @@
 
   <!-- 自訂加減經驗值 -->
   <teleport v-if="pipBody" :to="pipBody">
-    <div class="pip-root" :class="pipVert ? 'vert' : 'horiz'" :style="pipStyle">
-      <div class="pip-bar">
-        <button class="pip-b pm" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
-        <button class="pip-b pm" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
-        <button class="pip-b" :disabled="!undoBar" @click="undoLast()" title="還原">↩<small v-if="undoBar">{{ undoBar.seat }}</small></button>
-        <button class="pip-b" @click="pipPick()" title="隨機抽籤">🎲</button>
-        <button class="pip-b side" :class="pipSide === 'top' ? 'cur' : ''" @click="pipSetSide('top')" title="靠上">⬆</button>
-        <button class="pip-b side" :class="pipSide === 'bottom' ? 'cur' : ''" @click="pipSetSide('bottom')" title="靠下">⬇</button>
-        <button class="pip-b side" :class="pipSide === 'left' ? 'cur' : ''" @click="pipSetSide('left')" title="靠左">⬅</button>
-        <button class="pip-b side" :class="pipSide === 'right' ? 'cur' : ''" @click="pipSetSide('right')" title="靠右">➡</button>
+    <div class="pip-root" :style="pipStyle">
+      <button v-if="pipCollapsed" class="pip-fab" @click="pipToggle()" title="展開加減分">＋1<small>▲</small></button>
+      <template v-else>
+        <div class="pip-bar">
+          <button class="pip-b pm" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
+          <button class="pip-b pm" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
+          <button class="pip-b" :disabled="!undoBar" @click="undoLast()" title="還原">↩</button>
+          <button class="pip-b" @click="pipPick()" title="隨機抽籤">🎲</button>
+          <button class="pip-b close" @click="pipToggle()" title="縮回角落">▼</button>
+        </div>
         <div v-if="pipPicked" class="pip-pick">
-          <span class="pip-pick-n">🎯{{ pipPicked.seatNumber }}<small>{{ pipPicked.name }}</small></span>
+          <span class="pip-pick-n">🎯 {{ pipPicked.seatNumber }} 號<small>{{ pipPicked.name }}</small></span>
           <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
           <button class="pip-pick-x" @click="pipClearPick()">✕</button>
         </div>
-      </div>
-      <div class="pip-strip">
-        <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
-      </div>
+        <div class="pip-strip">
+          <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
+        </div>
+        <div class="pip-corners">縮回的位置：
+          <button v-for="c in [['tl','↖'],['tr','↗'],['bl','↙'],['br','↘']]" :key="c[0]" class="pip-b side" :class="pipCorner === c[0] ? 'cur' : ''" @click="pipSetCorner(c[0])">{{ c[1] }}</button>
+        </div>
+      </template>
     </div>
   </teleport>
   <teleport to="body"><div v-if="hwPeek" style="position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden" @click="closeHwPeek">
@@ -3760,7 +3762,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipSide: (() => { try { return localStorage.getItem('pk_pip_side') || 'bottom'; } catch (e) { return 'bottom'; } })(), pipDim: { cw: 40, ch: 40, fs: 17 }, hwDateId: '', hwDateVal: '',
+      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipCollapsed: false, pipCorner: (() => { try { return localStorage.getItem('pk_pip_corner') || 'br'; } catch (e) { return 'br'; } })(), hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -4087,8 +4089,7 @@ const __app = createApp({
     },
     shownHw() { const l = this.hwShowOld ? this.homeworkList : this.homeworkList.filter(h => !this.hwIsOld(h)); return this.teacherMode ? l : l.filter(h => !this.hwIsFuture(h)); },
     oldHwCount() { return this.homeworkList.filter(h => this.hwIsOld(h)).length; },
-    pipVert() { return this.pipSide === 'left' || this.pipSide === 'right'; },
-    pipStyle() { const d = this.pipDim; return '--cw:' + d.cw + 'px;--ch:' + d.ch + 'px;--fs:' + d.fs + 'px'; },
+    pipStyle() { return ''; },
     hwDateTitle() { const h = this.homeworkList.find(x => x.id === this.hwDateId); return h ? h.title : ''; },
     hwCfgTitle() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? h.title : ''; },
     hwCfgDays() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? this.hwDays(h) : 0; },
@@ -5929,6 +5930,7 @@ const __app = createApp({
         w.document.body.style.margin = '0';
         const box = w.document.createElement('div');
         w.document.body.appendChild(box);
+        this.pipCollapsed = false;
         this.pipBody = box;
         this.pipApply();
         setTimeout(() => this.pipApply(), 200);
@@ -6434,34 +6436,28 @@ const __app = createApp({
       if (!had) this.$nextTick(() => this.pipApply());
     },
     pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
-    // 浮動視窗：全班排成一條，可靠上／下／左／右，視窗大小依方向自動調整
-    pipSetSide(side) { this.pipSide = side; try { localStorage.setItem('pk_pip_side', side); } catch (e) {} this.pipApply(); },
-    pipClearPick() { this.pipPicked = null; this.pipApply(); },
+    // 浮動視窗：平常縮成角落一顆小按鍵，點了展開成小面板，用完再縮回角落
+    pipSetCorner(c) { this.pipCorner = c; try { localStorage.setItem('pk_pip_corner', c); } catch (e) {} this.pipApply(); },
+    pipToggle() { this.pipCollapsed = !this.pipCollapsed; this.$nextTick(() => this.pipApply()); },
+    pipClearPick() { this.pipPicked = null; this.$nextTick(() => this.pipApply()); },
     pipApply() {
       const w = this._pipWin; if (!w) return;
       try {
-        const n = Math.max((this.students || []).length, 1);
         const aw = screen.availWidth || 1280, ah = screen.availHeight || 800;
         const sx = screen.availLeft || 0, sy = screen.availTop || 0;
-        const side = this.pipSide, vert = side === 'left' || side === 'right';
         const TITLE = 48, FRAME = 16;
         let iw, ih;
-        if (!vert) {
-          const cw = Math.max(26, Math.min(44, Math.floor((aw - 60) / n) - 3));
-          this.pipDim = { cw, ch: 40, fs: Math.min(18, Math.round(cw * 0.45)) };
-          iw = Math.min(aw - 24, Math.max(n * (cw + 3) + 14, 420));
-          ih = 44 + 6 + 40 + 14;
-        } else {
-          iw = 184;
-          const barH = 2 * 40 + 4 + (this.pipPicked ? 44 : 0) + 6;
-          const ch = Math.max(22, Math.min(44, Math.floor((ah - TITLE - barH - 24) / n) - 3));
-          this.pipDim = { cw: iw - 14, ch, fs: Math.min(18, Math.round(ch * 0.55)) };
-          ih = barH + n * (ch + 3) + 14;
+        if (this.pipCollapsed) { iw = 76; ih = 64; }
+        else {
+          const rows = Math.ceil(Math.max((this.students || []).length, 1) / 5);
+          iw = 5 * 43 + 14;
+          ih = 42 + (this.pipPicked ? 42 : 0) + rows * 43 + 40 + 12;
         }
         const W = iw + FRAME, H = Math.min(ih + TITLE, ah);
         w.resizeTo(W, H);
-        const x = side === 'left' ? sx + 4 : (side === 'right' ? sx + aw - W - 4 : sx + Math.round((aw - W) / 2));
-        const y = side === 'top' ? sy + 4 : (side === 'bottom' ? sy + ah - H - 4 : sy + Math.round((ah - H) / 2));
+        const c = this.pipCorner || 'br';
+        const x = c[1] === 'l' ? sx + 4 : sx + aw - W - 4;
+        const y = c[0] === 't' ? sy + 4 : sy + ah - H - 4;
         w.moveTo(x, y);
       } catch (e) {}
     },
