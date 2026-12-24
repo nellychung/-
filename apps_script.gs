@@ -77,7 +77,8 @@ function parent_(t) {
     const state = (!d || !d.completed) ? 'n' : (d.fix ? 'f' : 'd');
     return { title: h.title, state: state, completed: state === 'd', date: h.date || '', done: state === 'd' ? String((d && (d.fixDone || d.doneDate)) || '') : '' };
   });
-  const hw = hwAll.filter(h => !(h.date && h.date < cutKey && h.state !== 'f')).map(h => ({ title: h.title, state: h.state, completed: h.completed, date: h.date, done: h.done }));
+  const todayK = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
+  const hw = hwAll.filter(h => !(h.date && h.date > todayK)).filter(h => !(h.date && h.date < cutKey && h.state !== 'f')).map(h => ({ title: h.title, state: h.state, completed: h.completed, date: h.date, done: h.done }));
   // 最近 30 天：每天的到校、請假、徽章（自動 + 老師給的）、當天作業（只回傳這位孩子自己的）
   const BD = { focus: ['👂', '上課專心'], nap: ['😴', '午休安靜休息'], duty: ['🎖️', '認真負責'], help: ['🤝', '樂於助人'], speak: ['🙋', '勇於發言／嘗試'], clean: ['🧹', '打掃認真'], tidy: ['🪑', '座位整齊乾淨'], basket: ['🧺', '抽屜籃整齊'], grow: ['🌱', '有進步'] };
   const lateT = String((((st.daily || {}).settings) || {}).lateTime || '07:50');
