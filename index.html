@@ -1133,7 +1133,7 @@
             <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
               <div v-for="hw in shownHw" :key="hw.id" class="rounded-2xl border-2 border-purple-100 bg-purple-50/40 p-2">
                 <div class="flex items-center gap-2 mb-2">
-                  <span v-if="hwMd(hw)" class="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-600 shrink-0">{{ hwMd(hw) }}</span><span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span>
+                  <button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-600 shrink-0 border border-purple-200">📅 {{ hwMd(hw) || '設日期' }} ✎</button><span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span>
                   <span class="ml-auto text-xs font-black px-2 py-0.5 rounded-full" :class="hwCount(hw, 'n') + hwCount(hw, 'f') ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'">{{ hwCount(hw, 'n') + hwCount(hw, 'f') ? '未完成 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) : '🎉 全部完成' }}</span>
                   <button @click="hwCfgId = hw.id" :title="'訂正期限：' + hwDaysText(hw)" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-purple-200 text-[11px] font-black text-purple-600">⚙️ {{ hwDaysText(hw) }}</button>
                   <button @click="removeHomework(hw.id)" class="text-rose-300 hover:text-rose-500 shrink-0 px-1">✕</button>
@@ -1149,6 +1149,22 @@
           </template>
         </div>
 
+        <div v-if="hwDateId" class="fixed inset-0 z-[90] bg-slate-900/50 flex items-center justify-center p-4" @click.self="hwDateId = ''">
+          <div class="bg-white rounded-3xl p-5 w-[360px] max-w-full shadow-2xl text-center space-y-3">
+            <div class="font-black text-slate-800 text-base">作業日期：{{ hwDateTitle }}</div>
+            <div class="text-xs font-bold text-slate-500">這份作業算在哪一天的作業（書卷聖劍士也是依這個日期計算）。</div>
+            <input type="date" v-model="hwDateVal" class="w-full px-3 py-2 border-2 border-purple-200 rounded-xl text-lg font-black text-slate-800 text-center outline-none focus:border-purple-500" />
+            <div class="grid grid-cols-3 gap-2">
+              <button @click="hwDateQuick(0)" class="py-2 rounded-xl bg-purple-50 text-purple-700 font-black text-sm">今天</button>
+              <button @click="hwDateQuick(1)" class="py-2 rounded-xl bg-purple-50 text-purple-700 font-black text-sm">明天</button>
+              <button @click="hwDateQuick('mon')" class="py-2 rounded-xl bg-purple-50 text-purple-700 font-black text-sm">下週一</button>
+            </div>
+            <div class="flex justify-center gap-3">
+              <button @click="hwDateId = ''" class="px-5 py-2 rounded-full bg-slate-100 font-black text-slate-600">取消</button>
+              <button @click="saveHwDate" class="px-5 py-2 rounded-full bg-purple-600 font-black text-white">儲存</button>
+            </div>
+          </div>
+        </div>
         <div v-if="hwCfgId" class="fixed inset-0 z-[90] bg-slate-900/50 flex items-center justify-center p-4" @click.self="hwCfgId = ''">
           <div class="bg-white rounded-3xl p-5 w-[340px] max-w-full shadow-2xl text-center space-y-3">
             <div class="font-black text-slate-800 text-base">訂正期限：{{ hwCfgTitle }}</div>
@@ -3692,7 +3708,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {},
+      hwPeek: null, hwPeekT: null, hwFx: {}, hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -4019,6 +4035,7 @@ const __app = createApp({
     },
     shownHw() { return this.hwShowOld ? this.homeworkList : this.homeworkList.filter(h => !this.hwIsOld(h)); },
     oldHwCount() { return this.homeworkList.filter(h => this.hwIsOld(h)).length; },
+    hwDateTitle() { const h = this.homeworkList.find(x => x.id === this.hwDateId); return h ? h.title : ''; },
     hwCfgTitle() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? h.title : ''; },
     hwCfgDays() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? this.hwDays(h) : 0; },
     dashCells() { return this.sortedStudents; },
@@ -5837,6 +5854,22 @@ const __app = createApp({
       if (!lp.fired && lp.key === student.id + '|' + hw.id) this.hwTap(student, hw);
     },
     hwAbort() { if (this._lp) { clearTimeout(this._lp.t); this._lp = null; } },
+    openHwDate(hw) { this.hwDateId = hw.id; this.hwDateVal = /^\d{4}-\d\d-\d\d$/.test(hw.date || '') ? hw.date : pkTodayKey(); },
+    hwDateQuick(w) {
+      const d = new Date();
+      if (w === 'mon') d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); else d.setDate(d.getDate() + w);
+      this.hwDateVal = pkDateKey(d);
+    },
+    saveHwDate() {
+      const h = this.homeworkList.find(x => x.id === this.hwDateId);
+      if (h && /^\d{4}-\d\d-\d\d$/.test(this.hwDateVal)) {
+        h.date = this.hwDateVal;
+        this.saveData();
+        this.students.forEach(st => this.checkWeekly(st));
+        this.showToast('作業日期改成 ' + this.hwMd(h));
+      }
+      this.hwDateId = '';
+    },
     hwMarkFx(pairs) {
       const o = {}; pairs.forEach(p => { o[p] = true; });
       this.hwFx = o;
