@@ -354,6 +354,23 @@
     .owe-strip{background:#fbbf24;color:#78350f;font-weight:900;font-size:13px;line-height:1;min-height:20px;display:flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 1px 0 #b45309}
     .btn-plus{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
     .hw-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:18px;font-weight:900;font-size:26px;padding:0 8px}
+    .pip-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px;background:#f5f3ff;min-height:100vh;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+    .pip-bar{display:flex;gap:8px;margin-bottom:8px}
+    .pip-mode{flex:1;font-size:22px;font-weight:900;padding:8px 0;border-radius:14px;border:3px solid #ddd6fe;background:#fff;color:#6b7280}
+    .pip-mode.on-plus{background:#10b981;border-color:#047857;color:#fff}
+    .pip-mode.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
+    .pip-undo{flex:1.2;font-size:15px;font-weight:900;border-radius:14px;border:3px solid #fde68a;background:#fffbeb;color:#92400e}
+    .pip-undo:disabled{opacity:.35}
+    .pip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+    .pip-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;border-radius:14px;border:3px solid;font-weight:900;line-height:1.1;touch-action:manipulation}
+    .pip-cell.plus{background:#d1fae5;border-color:#34d399;color:#065f46}
+    .pip-cell.minus{background:#ffe4e6;border-color:#fb7185;color:#9f1239}
+    .pip-cell:active{transform:scale(.93)}
+    .pip-seat{font-size:26px}
+    .pip-name{font-size:11px;font-weight:700;opacity:.8;max-width:100%;overflow:hidden;white-space:nowrap}
+    .pip-score{font-size:12px;opacity:.7}
+    .pip-float{position:absolute;left:50%;top:40%;z-index:5;font-size:26px;font-weight:900;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff}
+    .pip-float.p{color:#047857}.pip-float.m{color:#be123c}
     .stu-hw .hw-chip-s{min-width:58px;height:58px;border-radius:16px;font-size:34px}
     .hw-chip-s{min-width:36px;height:36px;border-radius:12px;font-size:18px;padding:0 6px}
 </style>
@@ -451,6 +468,7 @@
           <button @click="showPickerModal = true" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
             <i class="fa-solid fa-dice"></i> 隨機抽籤
           </button>
+          <button v-if="teacherMode" @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
           <button v-if="teacherMode" @click="openBadgeBatch()" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-amber-300 text-amber-900 hover:bg-amber-400 transition shadow-sm">🏅 發徽章</button>
         </div>
        </div>
@@ -1797,6 +1815,23 @@
   </transition>
 
   <!-- 自訂加減經驗值 -->
+  <teleport v-if="pipBody" :to="pipBody">
+    <div class="pip-root">
+      <div class="pip-bar">
+        <button class="pip-mode" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
+        <button class="pip-mode" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
+        <button class="pip-undo" :disabled="!undoBar" @click="undoLast()">{{ undoBar ? '↩ 還原 ' + undoBar.seat + ' 號' : '↩ 還原' }}</button>
+      </div>
+      <div class="pip-grid">
+        <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">
+          <span class="pip-seat">{{ st.seatNumber }}</span>
+          <span class="pip-name">{{ st.name }}</span>
+          <span class="pip-score">{{ st.score }}</span>
+          <span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span>
+        </button>
+      </div>
+    </div>
+  </teleport>
   <teleport to="body"><div v-if="hwPeek" style="position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden" @click="closeHwPeek">
     <div class="zy-font bg-white rounded-3xl shadow-2xl border-4 w-full max-w-3xl p-6 text-center" style="max-height:92vh;overflow:auto" :class="hwPeek.miss.length || hwPeek.fix.length ? 'border-rose-300' : 'border-emerald-300'" @click.stop>
       <div class="text-6xl font-black text-purple-800 mb-4">{{ hwPeek.seat }} 號</div>
@@ -3709,7 +3744,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {}, hwDateId: '', hwDateVal: '',
+      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -3820,7 +3855,7 @@ const __app = createApp({
 
   watch: {
     className(v) { if (!this.parentMode) document.title = '智慧班級經營' + (v ? '-' + v : ''); },
-    teacherMode(v) { if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
+    teacherMode(v) { if (!v) this.closePip(); if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
     currentTab(v) { if (v === 'weekly') this.students.forEach(st => this.checkWeekly(st)); }
   },
   computed: {
@@ -5856,6 +5891,31 @@ const __app = createApp({
       if (!lp.fired && lp.key === student.id + '|' + hw.id) this.hwTap(student, hw);
     },
     hwAbort() { if (this._lp) { clearTimeout(this._lp.t); this._lp = null; } },
+    async openPip() {
+      if (!window.documentPictureInPicture) { this.showToast('這個瀏覽器不支援浮動視窗，請用電腦版 Chrome 或 Edge'); return; }
+      if (this._pipWin) { try { this._pipWin.focus(); } catch (e) {} return; }
+      try {
+        const w = await window.documentPictureInPicture.requestWindow({ width: 460, height: 560 });
+        this._pipWin = w;
+        // 把這頁的樣式複製進小視窗
+        [...document.styleSheets].forEach(sh => {
+          try {
+            const st = w.document.createElement('style');
+            st.textContent = [...sh.cssRules].map(x => x.cssText).join('\n');
+            w.document.head.appendChild(st);
+          } catch (e) {
+            if (sh.href) { const l = w.document.createElement('link'); l.rel = 'stylesheet'; l.href = sh.href; w.document.head.appendChild(l); }
+          }
+        });
+        w.document.title = '加減分';
+        w.document.body.style.margin = '0';
+        const box = w.document.createElement('div');
+        w.document.body.appendChild(box);
+        this.pipBody = box;
+        w.addEventListener('pagehide', () => { this.pipBody = null; this._pipWin = null; });
+      } catch (e) { this.showToast('浮動視窗開不起來：' + ((e && e.message) || e)); }
+    },
+    closePip() { try { if (this._pipWin) this._pipWin.close(); } catch (e) {} this.pipBody = null; this._pipWin = null; },
     openHwDate(hw) { this.hwDateId = hw.id; this.hwDateVal = /^\d{4}-\d\d-\d\d$/.test(hw.date || '') ? hw.date : pkTodayKey(); },
     hwDateQuick(w) {
       const d = new Date();
