@@ -355,33 +355,33 @@
     .owe-strip{background:#fbbf24;color:#78350f;font-weight:900;font-size:13px;line-height:1;min-height:20px;display:flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 1px 0 #b45309}
     .btn-plus{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
     .hw-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:18px;font-weight:900;font-size:26px;padding:0 8px}
-    .pip-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px;background:#f5f3ff;min-height:100vh;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-    .pip-bar{display:flex;gap:8px;margin-bottom:8px}
-    .mini-sticky{position:sticky;top:0;z-index:20;background:#f5f3ff;padding-bottom:6px}
-    .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}
-    .pip-cell.mini-cell{flex-direction:row;justify-content:flex-start;gap:8px;padding:8px 10px;min-height:56px}
-    .mini-cell .pip-seat{font-size:28px;min-width:38px;text-align:center}
-    .mini-info{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0}
-    .pip-mode{flex:1;font-size:22px;font-weight:900;padding:8px 0;border-radius:14px;border:3px solid #ddd6fe;background:#fff;color:#6b7280}
-    .pip-mode.on-plus{background:#10b981;border-color:#047857;color:#fff}
-    .pip-mode.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
-    .pip-undo{flex:1.2;font-size:15px;font-weight:900;border-radius:14px;border:3px solid #fde68a;background:#fffbeb;color:#92400e}
-    .pip-undo:disabled{opacity:.35}
-    .pip-tool{width:48px;font-size:22px;border-radius:14px;border:3px solid #ddd6fe;background:#fff}
-    .pip-pick{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px 10px;border-radius:14px;background:#fef3c7;border:3px solid #fbbf24}
-    .pip-pick-n{flex:1;font-size:24px;font-weight:900;color:#78350f}
-    .pip-pick-b{font-size:20px;font-weight:900;padding:6px 14px;border-radius:12px;background:#10b981;color:#fff;border:0}
-    .pip-pick-x{font-size:18px;font-weight:900;padding:6px 10px;border-radius:12px;background:#fff;border:2px solid #fbbf24;color:#92400e}
-    .pip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-    .pip-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;border-radius:14px;border:3px solid;font-weight:900;line-height:1.1;touch-action:manipulation}
+    .pip-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:6px;background:#f5f3ff;min-height:100vh;box-sizing:border-box;-webkit-user-select:none;user-select:none;overflow:hidden}
+    .pip-root button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+    .pip-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
+    .pip-root.vert .pip-bar{display:grid;grid-template-columns:repeat(4,1fr)}
+    .pip-b{height:36px;min-width:36px;padding:0 6px;font-size:18px;font-weight:900;border-radius:10px;border:2px solid #ddd6fe;background:#fff;color:#6b7280;line-height:1}
+    .pip-b.pm{font-size:17px;min-width:48px}
+    .pip-b.on-plus{background:#10b981;border-color:#047857;color:#fff}
+    .pip-b.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
+    .pip-b:disabled{opacity:.35}
+    .pip-b small{font-size:10px;margin-left:1px}
+    .pip-b.side{font-size:14px;min-width:30px;padding:0 4px}
+    .pip-b.side.cur{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}
+    .pip-strip{display:flex;gap:3px}
+    .pip-root.vert .pip-strip{flex-direction:column}
+    .pip-cell{position:relative;flex:1 1 0;min-width:0;width:var(--cw);height:var(--ch);border-radius:8px;border:2px solid;font-weight:900;font-size:var(--fs);line-height:1;padding:0;touch-action:manipulation}
+    .pip-root.horiz .pip-cell{flex:0 0 var(--cw)}
+    .pip-root.vert .pip-cell{flex:0 0 var(--ch)}
     .pip-cell.plus{background:#d1fae5;border-color:#34d399;color:#065f46}
     .pip-cell.minus{background:#ffe4e6;border-color:#fb7185;color:#9f1239}
-    .pip-cell:active{transform:scale(.93)}
-    .pip-seat{font-size:26px}
-    .pip-name{font-size:11px;font-weight:700;opacity:.8;max-width:100%;overflow:hidden;white-space:nowrap}
-    .pip-score{font-size:12px;opacity:.7}
-    .pip-float{position:absolute;left:50%;top:40%;z-index:5;font-size:26px;font-weight:900;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff}
+    .pip-cell:active{transform:scale(.9)}
+    .pip-float{position:absolute;left:50%;top:10%;z-index:5;font-size:20px;font-weight:900;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff;pointer-events:none}
     .pip-float.p{color:#047857}.pip-float.m{color:#be123c}
+    .pip-pick{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:10px;background:#fef3c7;border:2px solid #fbbf24;grid-column:1/-1}
+    .pip-pick-n{flex:1;font-size:18px;font-weight:900;color:#78350f;white-space:nowrap}
+    .pip-pick-n small{font-size:12px;margin-left:3px}
+    .pip-pick-b{font-size:15px;font-weight:900;padding:4px 8px;border-radius:8px;background:#10b981;color:#fff;border:0}
+    .pip-pick-x{font-size:13px;font-weight:900;padding:4px 7px;border-radius:8px;background:#fff;border:2px solid #fbbf24;color:#92400e}
     .stu-hw .hw-chip-s{min-width:58px;height:58px;border-radius:16px;font-size:34px}
     .hw-chip-s{min-width:36px;height:36px;border-radius:12px;font-size:18px;padding:0 6px}
 </style>
@@ -466,29 +466,7 @@
     </template>
   </div>
 
-  <div v-if="miniMode && !parentMode" class="pip-root mini-page">
-    <div class="pip-bar mini-sticky">
-      <button class="pip-mode" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
-      <button class="pip-mode" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
-      <button class="pip-tool" @click="pipPick()">🎲</button>
-    </div>
-    <div class="pip-bar">
-      <button class="pip-undo" style="padding:6px 0" :disabled="!undoBar" @click="undoLast()">{{ undoBar ? '↩ 還原 ' + undoBar.seat + ' 號' : '↩ 還原' }}</button>
-    </div>
-    <div v-if="pipPicked" class="pip-pick">
-      <span class="pip-pick-n">🎯 {{ pipPicked.seatNumber }} 號 {{ pipPicked.name }}</span>
-      <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
-      <button class="pip-pick-x" @click="pipPicked = null">✕</button>
-    </div>
-    <div class="mini-grid">
-      <button v-for="st in seatStudents" :key="st.id" class="pip-cell mini-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">
-        <span class="pip-seat">{{ st.seatNumber }}</span>
-        <span class="mini-info"><span class="pip-name" style="font-size:14px">{{ st.name }}</span><span class="pip-score" style="font-size:13px">{{ st.score }}</span></span>
-        <span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span>
-      </button>
-    </div>
-  </div>
-  <div v-if="!parentMode && !miniMode">
+  <div v-if="!parentMode">
     <!-- 頂部導覽列 -->
     <header class="macaron-header text-[#8a3b12] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 shadow-md 2xl:grid 2xl:grid-cols-[1fr_auto_1fr]">
       <div class="flex flex-col items-start gap-y-1 2xl:justify-self-start">
@@ -501,7 +479,6 @@
           <button @click="openPicker()" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
             <i class="fa-solid fa-dice"></i> 隨機抽籤
           </button>
-          <button v-if="teacherMode" @click="openMini()" title="開一個窄版加減分頁（平板用分割檢視／Slide Over 放在簡報旁邊）" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-100 text-sky-900 hover:bg-sky-200 transition shadow-sm">📱 窄版</button>
           <button v-if="teacherMode" @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
           <button v-if="teacherMode" @click="openBadgeBatch()" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-amber-300 text-amber-900 hover:bg-amber-400 transition shadow-sm">🏅 發徽章</button>
         </div>
@@ -1850,26 +1827,24 @@
 
   <!-- 自訂加減經驗值 -->
   <teleport v-if="pipBody" :to="pipBody">
-    <div class="pip-root">
+    <div class="pip-root" :class="pipVert ? 'vert' : 'horiz'" :style="pipStyle">
       <div class="pip-bar">
-        <button class="pip-mode" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
-        <button class="pip-mode" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
-        <button class="pip-undo" :disabled="!undoBar" @click="undoLast()">{{ undoBar ? '↩ 還原 ' + undoBar.seat + ' 號' : '↩ 還原' }}</button>
-        <button class="pip-tool" @click="pipPick()">🎲</button>
-        <button class="pip-tool" @click="pipToggleMini()">{{ pipMini ? '⤢' : '⤡' }}</button>
+        <button class="pip-b pm" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
+        <button class="pip-b pm" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
+        <button class="pip-b" :disabled="!undoBar" @click="undoLast()" title="還原">↩<small v-if="undoBar">{{ undoBar.seat }}</small></button>
+        <button class="pip-b" @click="pipPick()" title="隨機抽籤">🎲</button>
+        <button class="pip-b side" :class="pipSide === 'top' ? 'cur' : ''" @click="pipSetSide('top')" title="靠上">⬆</button>
+        <button class="pip-b side" :class="pipSide === 'bottom' ? 'cur' : ''" @click="pipSetSide('bottom')" title="靠下">⬇</button>
+        <button class="pip-b side" :class="pipSide === 'left' ? 'cur' : ''" @click="pipSetSide('left')" title="靠左">⬅</button>
+        <button class="pip-b side" :class="pipSide === 'right' ? 'cur' : ''" @click="pipSetSide('right')" title="靠右">➡</button>
+        <div v-if="pipPicked" class="pip-pick">
+          <span class="pip-pick-n">🎯{{ pipPicked.seatNumber }}<small>{{ pipPicked.name }}</small></span>
+          <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
+          <button class="pip-pick-x" @click="pipClearPick()">✕</button>
+        </div>
       </div>
-      <div v-if="pipPicked" class="pip-pick">
-        <span class="pip-pick-n">🎯 {{ pipPicked.seatNumber }} 號 {{ pipPicked.name }}</span>
-        <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
-        <button class="pip-pick-x" @click="pipPicked = null">✕</button>
-      </div>
-      <div v-show="!pipMini" class="pip-grid">
-        <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">
-          <span class="pip-seat">{{ st.seatNumber }}</span>
-          <span class="pip-name">{{ st.name }}</span>
-          <span class="pip-score">{{ st.score }}</span>
-          <span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span>
-        </button>
+      <div class="pip-strip">
+        <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
       </div>
     </div>
   </teleport>
@@ -3785,7 +3760,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipMini: false, hwDateId: '', hwDateVal: '',
+      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipSide: (() => { try { return localStorage.getItem('pk_pip_side') || 'bottom'; } catch (e) { return 'bottom'; } })(), pipDim: { cw: 40, ch: 40, fs: 17 }, hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -3800,7 +3775,6 @@ const __app = createApp({
       alertState: { show: false, msg: '' },
       confirmState: { show: false, msg: '', resolve: null },
       parentMode: (typeof location !== 'undefined') && new URLSearchParams(location.search).has('p'),
-      miniMode: (typeof location !== 'undefined') && new URLSearchParams(location.search).has('mini'),
       parentState: { className: '', child: null, homework: [], days: [], idx: 0, hwOpen: false, error: '', updated: '' },
       students: [],
       homeworkList: [],
@@ -4113,6 +4087,8 @@ const __app = createApp({
     },
     shownHw() { const l = this.hwShowOld ? this.homeworkList : this.homeworkList.filter(h => !this.hwIsOld(h)); return this.teacherMode ? l : l.filter(h => !this.hwIsFuture(h)); },
     oldHwCount() { return this.homeworkList.filter(h => this.hwIsOld(h)).length; },
+    pipVert() { return this.pipSide === 'left' || this.pipSide === 'right'; },
+    pipStyle() { const d = this.pipDim; return '--cw:' + d.cw + 'px;--ch:' + d.ch + 'px;--fs:' + d.fs + 'px'; },
     hwDateTitle() { const h = this.homeworkList.find(x => x.id === this.hwDateId); return h ? h.title : ''; },
     hwCfgTitle() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? h.title : ''; },
     hwCfgDays() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? this.hwDays(h) : 0; },
@@ -5933,7 +5909,6 @@ const __app = createApp({
       if (!lp.fired && lp.key === student.id + '|' + hw.id) this.hwTap(student, hw);
     },
     hwAbort() { if (this._lp) { clearTimeout(this._lp.t); this._lp = null; } },
-    openMini() { try { window.open(location.pathname + '?mini=1', '_blank'); } catch (e) { location.href = location.pathname + '?mini=1'; } },
     async openPip() {
       if (!window.documentPictureInPicture) { this.showToast('這個瀏覽器不支援浮動視窗，請用電腦版 Chrome 或 Edge'); return; }
       if (this._pipWin) { try { this._pipWin.focus(); } catch (e) {} return; }
@@ -5955,7 +5930,8 @@ const __app = createApp({
         const box = w.document.createElement('div');
         w.document.body.appendChild(box);
         this.pipBody = box;
-        setTimeout(() => this.pipDock(), 150);
+        this.pipApply();
+        setTimeout(() => this.pipApply(), 200);
         w.addEventListener('pagehide', () => { this.pipBody = null; this._pipWin = null; });
       } catch (e) { this.showToast('浮動視窗開不起來：' + ((e && e.message) || e)); }
     },
@@ -6453,21 +6429,41 @@ const __app = createApp({
     openPicker() { this.showPickerModal = true; this.startPickStudent(); },
     pipPick() {
       if (!this.students.length) return;
+      const had = !!this.pipPicked;
       this.pipPicked = this.students[Math.floor(Math.random() * this.students.length)];
+      if (!had) this.$nextTick(() => this.pipApply());
     },
     pipPickPlus() { const st = this.pipPicked; if (st) { this.quickPlus(st, 1); } },
-    // 視窗貼邊：靠螢幕右下角
-    pipDock() {
+    // 浮動視窗：全班排成一條，可靠上／下／左／右，視窗大小依方向自動調整
+    pipSetSide(side) { this.pipSide = side; try { localStorage.setItem('pk_pip_side', side); } catch (e) {} this.pipApply(); },
+    pipClearPick() { this.pipPicked = null; this.pipApply(); },
+    pipApply() {
+      const w = this._pipWin; if (!w) return;
       try {
-        const w = this._pipWin; if (!w) return;
-        const W = w.outerWidth || 460, H = w.outerHeight || 560;
-        const sx = (screen.availLeft || 0), sy = (screen.availTop || 0);
-        w.moveTo(sx + screen.availWidth - W - 4, sy + screen.availHeight - H - 4);
+        const n = Math.max((this.students || []).length, 1);
+        const aw = screen.availWidth || 1280, ah = screen.availHeight || 800;
+        const sx = screen.availLeft || 0, sy = screen.availTop || 0;
+        const side = this.pipSide, vert = side === 'left' || side === 'right';
+        const TITLE = 48, FRAME = 16;
+        let iw, ih;
+        if (!vert) {
+          const cw = Math.max(26, Math.min(44, Math.floor((aw - 60) / n) - 3));
+          this.pipDim = { cw, ch: 40, fs: Math.min(18, Math.round(cw * 0.45)) };
+          iw = Math.min(aw - 24, Math.max(n * (cw + 3) + 14, 420));
+          ih = 44 + 6 + 40 + 14;
+        } else {
+          iw = 184;
+          const barH = 2 * 40 + 4 + (this.pipPicked ? 44 : 0) + 6;
+          const ch = Math.max(22, Math.min(44, Math.floor((ah - TITLE - barH - 24) / n) - 3));
+          this.pipDim = { cw: iw - 14, ch, fs: Math.min(18, Math.round(ch * 0.55)) };
+          ih = barH + n * (ch + 3) + 14;
+        }
+        const W = iw + FRAME, H = Math.min(ih + TITLE, ah);
+        w.resizeTo(W, H);
+        const x = side === 'left' ? sx + 4 : (side === 'right' ? sx + aw - W - 4 : sx + Math.round((aw - W) / 2));
+        const y = side === 'top' ? sy + 4 : (side === 'bottom' ? sy + ah - H - 4 : sy + Math.round((ah - H) / 2));
+        w.moveTo(x, y);
       } catch (e) {}
-    },
-    pipToggleMini() {
-      this.pipMini = !this.pipMini;
-      try { const w = this._pipWin; if (w) { w.resizeTo(460, this.pipMini ? 190 : 560); this.pipDock(); } } catch (e) {}
     },
 
     pickGift(stu) { this.showGiftPicker = false; this.openProfileModal(stu); this.giftFromLunch = true; },
@@ -6757,7 +6753,12 @@ const __app = createApp({
           const gap = diff - explained;
           if (Math.abs(gap) >= 15) {
             // 分數保護：從別台同步來的變動，如果大到 15 分以上、又找不到對應的加扣分紀錄，就不接受，維持這台原本的分數，並留下紀錄
-            const guard = animate === true;
+            // 兩台各自擋對方時會來回吵（一台擋 +29，另一台又擋 -29）：同一個雲端分數只擋一次，第二次就接受，讓兩台收斂
+            const rs = Number(x.score) || 0;
+            this._guardSeen = this._guardSeen || {};
+            const seen = this._guardSeen[x.id] = this._guardSeen[x.id] || [];
+            const guard = animate === true && !seen.includes(rs);
+            if (animate === true && !seen.includes(rs)) { seen.push(rs); if (seen.length > 6) seen.shift(); }
             if (guard) { x.score = (Number(oldScores[x.id]) || 0) + explained; this._guardFixed = true; }
             add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: guard ? '🛡 擋下不明的分數變動 ' + (gap > 0 ? '+' : '') + gap + '（沒有對應的加扣分紀錄，已維持原分數）' : '⚠ 分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄）', change: 0 });
           }
