@@ -357,6 +357,11 @@
     .hw-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:18px;font-weight:900;font-size:26px;padding:0 8px}
     .pip-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px;background:#f5f3ff;min-height:100vh;box-sizing:border-box;-webkit-user-select:none;user-select:none}
     .pip-bar{display:flex;gap:8px;margin-bottom:8px}
+    .mini-sticky{position:sticky;top:0;z-index:20;background:#f5f3ff;padding-bottom:6px}
+    .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}
+    .pip-cell.mini-cell{flex-direction:row;justify-content:flex-start;gap:8px;padding:8px 10px;min-height:56px}
+    .mini-cell .pip-seat{font-size:28px;min-width:38px;text-align:center}
+    .mini-info{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0}
     .pip-mode{flex:1;font-size:22px;font-weight:900;padding:8px 0;border-radius:14px;border:3px solid #ddd6fe;background:#fff;color:#6b7280}
     .pip-mode.on-plus{background:#10b981;border-color:#047857;color:#fff}
     .pip-mode.on-minus{background:#f43f5e;border-color:#be123c;color:#fff}
@@ -461,7 +466,29 @@
     </template>
   </div>
 
-  <div v-if="!parentMode">
+  <div v-if="miniMode && !parentMode" class="pip-root mini-page">
+    <div class="pip-bar mini-sticky">
+      <button class="pip-mode" :class="pipSign > 0 ? 'on-plus' : ''" @click="pipSign = 1">＋1</button>
+      <button class="pip-mode" :class="pipSign < 0 ? 'on-minus' : ''" @click="pipSign = -1">－1</button>
+      <button class="pip-tool" @click="pipPick()">🎲</button>
+    </div>
+    <div class="pip-bar">
+      <button class="pip-undo" style="padding:6px 0" :disabled="!undoBar" @click="undoLast()">{{ undoBar ? '↩ 還原 ' + undoBar.seat + ' 號' : '↩ 還原' }}</button>
+    </div>
+    <div v-if="pipPicked" class="pip-pick">
+      <span class="pip-pick-n">🎯 {{ pipPicked.seatNumber }} 號 {{ pipPicked.name }}</span>
+      <button class="pip-pick-b" @click="pipPickPlus()">＋1</button>
+      <button class="pip-pick-x" @click="pipPicked = null">✕</button>
+    </div>
+    <div class="mini-grid">
+      <button v-for="st in seatStudents" :key="st.id" class="pip-cell mini-cell" :class="pipSign > 0 ? 'plus' : 'minus'" @click="quickPlus(st, pipSign)">
+        <span class="pip-seat">{{ st.seatNumber }}</span>
+        <span class="mini-info"><span class="pip-name" style="font-size:14px">{{ st.name }}</span><span class="pip-score" style="font-size:13px">{{ st.score }}</span></span>
+        <span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span>
+      </button>
+    </div>
+  </div>
+  <div v-if="!parentMode && !miniMode">
     <!-- 頂部導覽列 -->
     <header class="macaron-header text-[#8a3b12] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 shadow-md 2xl:grid 2xl:grid-cols-[1fr_auto_1fr]">
       <div class="flex flex-col items-start gap-y-1 2xl:justify-self-start">
@@ -474,6 +501,7 @@
           <button @click="openPicker()" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-black bg-amber-200 text-amber-900 hover:bg-amber-300 transition flex items-center gap-1 shadow-sm">
             <i class="fa-solid fa-dice"></i> 隨機抽籤
           </button>
+          <button v-if="teacherMode" @click="openMini()" title="開一個窄版加減分頁（平板用分割檢視／Slide Over 放在簡報旁邊）" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-100 text-sky-900 hover:bg-sky-200 transition shadow-sm">📱 窄版</button>
           <button v-if="teacherMode" @click="openPip()" title="開一個浮在最上層的小視窗，看電子書或簡報時也能加減分" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-sky-200 text-sky-900 hover:bg-sky-300 transition shadow-sm">🪟 浮動加減分</button>
           <button v-if="teacherMode" @click="openBadgeBatch()" class="whitespace-nowrap ml-1 px-2.5 py-1 rounded-xl text-xs font-black bg-amber-300 text-amber-900 hover:bg-amber-400 transition shadow-sm">🏅 發徽章</button>
         </div>
@@ -3772,6 +3800,7 @@ const __app = createApp({
       alertState: { show: false, msg: '' },
       confirmState: { show: false, msg: '', resolve: null },
       parentMode: (typeof location !== 'undefined') && new URLSearchParams(location.search).has('p'),
+      miniMode: (typeof location !== 'undefined') && new URLSearchParams(location.search).has('mini'),
       parentState: { className: '', child: null, homework: [], days: [], idx: 0, hwOpen: false, error: '', updated: '' },
       students: [],
       homeworkList: [],
@@ -5904,6 +5933,7 @@ const __app = createApp({
       if (!lp.fired && lp.key === student.id + '|' + hw.id) this.hwTap(student, hw);
     },
     hwAbort() { if (this._lp) { clearTimeout(this._lp.t); this._lp = null; } },
+    openMini() { try { window.open(location.pathname + '?mini=1', '_blank'); } catch (e) { location.href = location.pathname + '?mini=1'; } },
     async openPip() {
       if (!window.documentPictureInPicture) { this.showToast('這個瀏覽器不支援浮動視窗，請用電腦版 Chrome 或 Edge'); return; }
       if (this._pipWin) { try { this._pipWin.focus(); } catch (e) {} return; }
