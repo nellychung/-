@@ -2620,6 +2620,9 @@ function pkMonKey(d) {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)), p = n => String(n).padStart(2, '0');
   return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate());
 }
+// 政府行政機關辦公日曆表（人事行政總處）：週一到週五裡的國定假日／補假，2026～2027。學校自己的停課日不在這裡
+const PK_HOLIDAYS = new Set(["2026-01-01", "2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-27", "2026-04-03", "2026-04-06", "2026-05-01", "2026-06-19", "2026-09-25", "2026-09-28", "2026-10-09", "2026-10-26", "2026-12-25", "2027-01-01", "2027-02-04", "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10", "2027-03-01", "2027-04-05", "2027-04-06", "2027-04-30", "2027-06-09", "2027-09-15", "2027-09-28", "2027-10-11", "2027-10-25", "2027-12-24", "2027-12-31"]);
+function pkIsSchoolDay(k) { const d = k.split('-').map(Number), w = new Date(d[0], d[1] - 1, d[2]).getDay(); return w >= 1 && w <= 5 && !PK_HOLIDAYS.has(k); }
 function pkWeekDays(mon, n) {
   const [y, m, d] = mon.split('-').map(Number), out = [], p = k => String(k).padStart(2, '0');
   for (let i = 0; i < n; i++) { const x = new Date(y, m - 1, d + i); out.push(x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate())); }
@@ -5441,6 +5444,7 @@ const __app = createApp({
         // 一天算一天：當天出的作業，當天全部按完成；沒出作業的過去日子也算
         const today = pkTodayKey();
         pkWeekDays(mon || this.weekKey, 5).forEach(k => {
+          if (!pkIsSchoolDay(k)) return;
           if (k > (until || today)) return;
           const hws = this.homeworkList.filter(h => h.date === k);
           if (!hws.length) { if (until || k < today) n++; return; }
@@ -5468,7 +5472,8 @@ const __app = createApp({
           if (!t.on) return;
           if (t.type === 'hwday' && !settleKey) return;
           const n = this.weekCount(st, t.type, mon, t.type === 'hwday' ? settleKey : undefined), got = wk.aw[st.id] && wk.aw[st.id][t.id];
-          const tgt = t.type === 'hwday' ? Math.min(Number(t.target) || 0, pkWeekDays(mon, 5).filter(k => k <= settleKey).length) : t.target;
+          const tgt = t.type === 'hwday' ? Math.min(Number(t.target) || 0, pkWeekDays(mon, 5).filter(k => k <= settleKey && pkIsSchoolDay(k)).length) : t.target;
+          if (t.type === 'hwday' && tgt <= 0) return;
           const bid = 'wk-' + mon + '-' + t.id;
           if (n >= tgt && !got) {
             if (!wk.aw[st.id]) wk.aw[st.id] = {};
@@ -5624,7 +5629,10 @@ const __app = createApp({
     checkFriendAuto(now) {
       if (!this.teacherMode) return;
       const c = this.weeklyCfg();
-      if (!c.friendAuto || now.getDay() !== 5) return;
+      if (!c.friendAuto) return;
+      // 本週最後一個上課日（週五放假就是週四）才自動結算
+      const tk = pkTodayKey(), sd = pkWeekDays(this.weekKey, 5).filter(k => pkIsSchoolDay(k));
+      if (!sd.length || sd[sd.length - 1] !== tk) return;
       const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       if (hm < (c.friendTime || '12:40') || this.friendDone) return;
       const k = pkTodayKey();
