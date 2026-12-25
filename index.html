@@ -5447,7 +5447,7 @@ const __app = createApp({
           if (!pkIsSchoolDay(k)) return;
           if (k > (until || today)) return;
           const hws = this.homeworkList.filter(h => h.date === k);
-          if (!hws.length) { if (until || k < today) n++; return; }
+          if (!hws.length) { if (k < today) n++; return; }
           if (hws.every(h => { const d = st.homeworks && st.homeworks[h.id]; return d && d.completed && !d.fix && (d.fixDone || d.doneDate) === k; })) n++;
         });
       }
