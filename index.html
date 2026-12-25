@@ -5428,7 +5428,7 @@ const __app = createApp({
       if (fix) this.refreshBadgeNames(w);
       return w;
     },
-    weekCount(st, type, mon) {
+    weekCount(st, type, mon, until) {
       let n = 0;
       pkWeekDays(mon || this.weekKey, 5).forEach(k => {
         const r = this.daily.days[k]; if (!r) return;
@@ -5441,9 +5441,9 @@ const __app = createApp({
         // 一天算一天：當天出的作業，當天全部按完成；沒出作業的過去日子也算
         const today = pkTodayKey();
         pkWeekDays(mon || this.weekKey, 5).forEach(k => {
-          if (k > today) return;
+          if (k > (until || today)) return;
           const hws = this.homeworkList.filter(h => h.date === k);
-          if (!hws.length) { if (k < today) n++; return; }
+          if (!hws.length) { if (until || k < today) n++; return; }
           if (hws.every(h => { const d = st.homeworks && st.homeworks[h.id]; return d && d.completed && !d.fix && (d.fixDone || d.doneDate) === k; })) n++;
         });
       }
@@ -5462,11 +5462,15 @@ const __app = createApp({
       this._wkBusy = true;
       try {
         const cfg = this.weeklyCfg(), mon = this.weekKey, wk = this.weekAw(mon);
+        // 「作業當天完成」只在本週「友你真好」結算時一起算：結算那天（週五，或週五放假時你提早結算的那天）之前的天數；目標天數最多就是這幾天
+        const settleKey = wk.friend ? pkDateKey(new Date(wk.friend.t)) : '';
         cfg.tasks.forEach(t => {
           if (!t.on) return;
-          const n = this.weekCount(st, t.type, mon), got = wk.aw[st.id] && wk.aw[st.id][t.id];
+          if (t.type === 'hwday' && !settleKey) return;
+          const n = this.weekCount(st, t.type, mon, t.type === 'hwday' ? settleKey : undefined), got = wk.aw[st.id] && wk.aw[st.id][t.id];
+          const tgt = t.type === 'hwday' ? Math.min(Number(t.target) || 0, pkWeekDays(mon, 5).filter(k => k <= settleKey).length) : t.target;
           const bid = 'wk-' + mon + '-' + t.id;
-          if (n >= t.target && !got) {
+          if (n >= tgt && !got) {
             if (!wk.aw[st.id]) wk.aw[st.id] = {};
             wk.aw[st.id][t.id] = 1;
             if (!st.badges) st.badges = [];
@@ -5474,7 +5478,7 @@ const __app = createApp({
             this._noPts = true;
             try { if (t.exp) this.addScore(st, Number(t.exp) || 0, '每週任務達成：' + t.name, t.icon + ' 任務達成'); } finally { this._noPts = false; }
             this.showBigFx(`${st.name} 完成「${t.name}」`, t.icon + ' 獲得「' + (t.badge || t.name) + '」徽章！', 'plus');
-          } else if (n < t.target && got) {
+          } else if (n < tgt && got) {
             delete wk.aw[st.id][t.id];
             st.badges = (st.badges || []).filter(b => b.id !== bid);
             this._noPts = true;
@@ -5555,6 +5559,7 @@ const __app = createApp({
           this.addScore(st, exp, '友你真好星期五：第 ' + top.g + ' 組', '🤝 友你真好');
         });
       } finally { this._noPts = false; }
+      this.students.forEach(st => this.checkWeekly(st));
       this.saveData();
       this.showFriendPopup(wk.friend);
       return true;
