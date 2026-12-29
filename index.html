@@ -6034,6 +6034,8 @@ const __app = createApp({
     hwCat(hw) {
       if (hw && hw.cat) return hw.cat;
       const t0 = String((hw && hw.title) || '');
+      // 「N號本」不管後面接什麼（早修、L2、第三課…）都算同一本
+      const bk = t0.match(/^\s*(\d+)\s*號本/); if (bk) return bk[1] + '號本';
       let t = t0;
       // 一直剝掉結尾的「頁碼、第○課／單元／頁、L5／U3」之類，剩下的就是「哪一本」
       for (let i = 0; i < 4; i++) {
