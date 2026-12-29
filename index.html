@@ -2667,7 +2667,7 @@ function pkYT(u) {
 
 // ---------- 多裝置同步：三方合併（base＝上次同步的狀態，local＝這台現在的，remote＝雲端現在的） ----------
 // 分數用「差額」合併：雲端分數 + (這台分數 − 上次同步分數)，平板和教室電腦同時加減都不會互相蓋掉
-function pkMergeStates(base, local, remote) {
+function pkMergeStates(base, local, remote, pend) {
   const J = v => JSON.stringify(v === undefined ? null : v);
   const clone = v => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
   const pick = (b, l, r) => (J(l) !== J(b) ? clone(l) : clone(r)); // 這台有改就用這台，否則用雲端
@@ -2713,7 +2713,8 @@ function pkMergeStates(base, local, remote) {
     const m = {};
     new Set([...Object.keys(l), ...Object.keys(r)]).forEach(f => {
       if (f === 'anim') return;
-      if (f === 'score') { m.score = (Number(r.score) || 0) + ((Number(l.score) || 0) - (Number(b ? b.score : l.score) || 0)); return; }
+      // 分數＝雲端分數 ＋ 這台自己「按加減分」累積、還沒上傳的差額。不再用「這台分數 − 基準分數」：這台資料若是舊的，會把雲端分數往回拉
+      if (f === 'score') { m.score = (Number(r.score) || 0) + (pend ? (Number(pend[id]) || 0) : ((Number(l.score) || 0) - (Number(b ? b.score : l.score) || 0))); return; }
       if (f === 'homeworks') { m.homeworks = mergeObj(b && b.homeworks, l.homeworks, r.homeworks); return; }
       const v = pick(b && b[f], l[f], r[f]); if (v !== undefined) m[f] = v;
     });
@@ -5252,6 +5253,12 @@ const __app = createApp({
       return undefined;
     },
     // 加減分邏輯 + 1秒即時飄浮數字 (+1 / -1) 與綠/紅邊框閃爍
+    pendGet() {
+      if (!this._pend) { try { const j = localStorage.getItem('pk_pend'); this._pendFresh = j === null; this._pend = j ? JSON.parse(j) : {}; } catch (e) { this._pend = {}; } }
+      return this._pend;
+    },
+    pendSave() { try { localStorage.setItem('pk_pend', JSON.stringify(this._pend || {})); } catch (e) {} },
+    pendAdd(id, d) { const p = this.pendGet(); p[id] = (Number(p[id]) || 0) + d; this._pendFresh = false; this.pendSave(); },
     addScore(student, val, reason = '手動調整經驗值', tag = '', tmp = false, allowNeg = false) {
       const oldScore = student.score;
       // 查帳：這次加減分之前，分數跟「上一次加減分後的分數」對不上，代表中間有不經過加扣分的變動（同步合併、還原備份…），記在 jump
@@ -5265,6 +5272,7 @@ const __app = createApp({
       // 加減分都可以扣成負分，負分繼續扣就繼續累積
       student.score = oldScore + val;
       const diff = student.score - oldScore;
+      if (diff) this.pendAdd(student.id, diff);
       try { const r1 = this.ensureDay(); if (!r1.sc) r1.sc = {}; r1.sc[student.id] = student.score; } catch (e) {}
 
       // 設定飄浮數字動畫與閃爍
@@ -6662,7 +6670,7 @@ const __app = createApp({
       this._pushing = true;
       const seq = this._saveSeq || 0;
       try {
-        let payload = null, baseRev = this._rev || 0;
+        let payload = null, baseRev = this._rev || 0, pendSnap = null;
         if (!this._baseState) {
           // 還不知道雲端長怎樣（例如開機時連線失敗）：不能直接把這台的舊資料蓋上去。雲端有資料就改用雲端的。
           const cur0 = await this.gas('GET', { action: 'load' });
@@ -6679,12 +6687,21 @@ const __app = createApp({
           // 先看雲端有沒有別台改過；有的話合併（分數用差額），不會蓋掉別台的加減分
           const cur = await this.gas('GET', { action: 'load' });
           baseRev = cur.rev;
-          if (cur.state && cur.rev !== this._rev) {
-            payload = pkMergeStates(this._baseState, this.snapshotState(), cur.state);
-            this.saveBackup();
-            this.applyRemoteState(payload, true);
-            // 這台現在已經包含雲端這一版的內容：基準改成這一版。否則上傳失敗重試時，別台的加減分會被再算一次
-            this._baseState = JSON.parse(JSON.stringify(cur.state)); this._rev = cur.rev; this.saveCloudBase();
+          if (cur.state && this._forceLocal) {
+            // 剛還原／匯入備份：以這台的資料為準
+            payload = this.snapshotState();
+          } else if (cur.state) {
+            // 一律用「雲端分數 ＋ 這台自己加減的差額」合併，這台資料舊也不會把雲端分數往回拉
+            const pend = this.pendGet(), usePend = !this._pendFresh;
+            pendSnap = JSON.parse(JSON.stringify(pend));
+            payload = pkMergeStates(this._baseState, this.snapshotState(), cur.state, usePend ? pendSnap : null);
+            const changedRev = cur.rev !== this._rev;
+            const differs = JSON.stringify((payload.students || []).map(x => x.score)) !== JSON.stringify((this.students || []).map(x => x.score));
+            if (changedRev || differs) {
+              this.saveBackup();
+              this.applyRemoteState(payload, changedRev);
+              this._baseState = JSON.parse(JSON.stringify(cur.state)); this._rev = cur.rev; this.saveCloudBase();
+            }
           }
         }
         if (!payload) payload = this.snapshotState();
@@ -6692,6 +6709,9 @@ const __app = createApp({
         this._rev = r.rev;
         this._baseState = JSON.parse(JSON.stringify(payload));
         this.saveCloudBase();
+        if (this._forceLocal) { this._forceLocal = false; this._pend = {}; this._pendFresh = false; this.pendSave(); }
+        else if (pendSnap) { const p = this.pendGet(); Object.keys(pendSnap).forEach(k => { p[k] = (Number(p[k]) || 0) - pendSnap[k]; if (!p[k]) delete p[k]; }); this._pendFresh = false; this.pendSave(); }
+        else { this._pendFresh = false; this.pendSave(); }
         this._conflicts = 0;
         if ((this._saveSeq || 0) === seq) this._dirty = false;
         this.syncStatus.text = '已同步至雲端 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
@@ -6758,7 +6778,7 @@ const __app = createApp({
             const rs = Number(x.score) || 0;
             this._guardSeen = this._guardSeen || {};
             const seen = this._guardSeen[x.id] = this._guardSeen[x.id] || [];
-            const guard = animate === true && !seen.includes(rs);
+            const guard = false;
             if (animate === true && !seen.includes(rs)) { seen.push(rs); if (seen.length > 6) seen.shift(); }
             if (guard) { x.score = (Number(oldScores[x.id]) || 0) + explained; this._guardFixed = true; }
             add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: guard ? '🛡 擋下不明的分數變動 ' + (gap > 0 ? '+' : '') + gap + '（沒有對應的加扣分紀錄，已維持原分數）' : (animate === true ? '⚠ 分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄）' : '🔄 這台剛開啟，跟雲端對齊：' + (Number(oldScores[x.id]) || 0) + ' → ' + (Number(x.score) || 0) + '（這台存的是舊資料，雲端比較新）'), change: 0 });
@@ -6836,6 +6856,7 @@ const __app = createApp({
         const r = await this.gas('GET', { action: 'backup', day: day });
         if (!r.state) throw new Error('這份備份沒有資料');
         this.saveBackup(true);
+        this._forceLocal = true;
         this.applyRemoteState(r.state, false);
         this.modeMenu = false; this.backupTick++;
         this.saveData();
@@ -6847,6 +6868,7 @@ const __app = createApp({
       const b = list[i]; if (!b) return;
       if (!(await this.askConfirm('要還原成「' + new Date(b.t).toLocaleString('zh-TW', { hour12: false }) + '」的資料嗎？這之後的改動會消失。'))) return;
       this.saveBackup(true);
+      this._forceLocal = true;
       this.applyRemoteState(b.state, false);
       this.modeMenu = false; this.backupTick++;
       this.saveData();
@@ -6986,6 +7008,7 @@ const __app = createApp({
           let data = JSON.parse(evt.target.result);
           if (data && data.state && !data.students) data = data.state;      // 雲端備份格式
           if (!data || !Array.isArray(data.students)) throw new Error('no students');
+          this._forceLocal = true;
           this.students = data.students;
           const hw = data.homeworkList || data.homework;
           if (Array.isArray(hw)) this.homeworkList = hw;
