@@ -1146,7 +1146,7 @@
             </div>
 
             <div v-if="hwOverview" class="mb-3"><div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-10 gap-2">
-  <div v-for="r in seatHwSummary" :key="r.id" class="rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
+  <div v-for="r in seatHwSummary" :key="r.id" @click="openHwPeek(r.id)" class="cursor-pointer active:scale-95 transition rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
     <div class="zy-font text-xl font-black leading-none text-purple-900">{{ r.seat }}</div>
     <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
       <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
