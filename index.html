@@ -5262,8 +5262,8 @@ const __app = createApp({
           r0.jump[student.id] = (r0.jump[student.id] || 0) + (Number(oldScore) - Number(last));
         }
       } catch (e) {}
-      // 一般加減分最低到 0；實體兌換可以扣成負數。已經是負數時，不會被「拉回 0」，加分則從負數往上加
-      student.score = Math.max(allowNeg ? -1e9 : Math.min(0, oldScore), oldScore + val);
+      // 一般加減分：正分最低扣到 0；已經是負分的人，繼續扣就繼續往下累積（不會卡在原分數）；實體兌換可以扣成負數
+      student.score = Math.max((allowNeg || oldScore < 0) ? -1e9 : 0, oldScore + val);
       const diff = student.score - oldScore;
       try { const r1 = this.ensureDay(); if (!r1.sc) r1.sc = {}; r1.sc[student.id] = student.score; } catch (e) {}
 
@@ -6761,7 +6761,7 @@ const __app = createApp({
             const guard = animate === true && !seen.includes(rs);
             if (animate === true && !seen.includes(rs)) { seen.push(rs); if (seen.length > 6) seen.shift(); }
             if (guard) { x.score = (Number(oldScores[x.id]) || 0) + explained; this._guardFixed = true; }
-            add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: guard ? '🛡 擋下不明的分數變動 ' + (gap > 0 ? '+' : '') + gap + '（沒有對應的加扣分紀錄，已維持原分數）' : '⚠ 分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄）', change: 0 });
+            add.push({ time: new Date().toLocaleTimeString('zh-TW', { hour12: false }), name: x.name, action: guard ? '🛡 擋下不明的分數變動 ' + (gap > 0 ? '+' : '') + gap + '（沒有對應的加扣分紀錄，已維持原分數）' : (animate === true ? '⚠ 分數多了 ' + (gap > 0 ? '+' : '') + gap + '（找不到對應紀錄）' : '🔄 這台剛開啟，跟雲端對齊：' + (Number(oldScores[x.id]) || 0) + ' → ' + (Number(x.score) || 0) + '（這台存的是舊資料，雲端比較新）'), change: 0 });
           }
         });
         if (add.length) this.logs = [...add, ...this.logs];
