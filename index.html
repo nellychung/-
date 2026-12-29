@@ -5262,8 +5262,8 @@ const __app = createApp({
           r0.jump[student.id] = (r0.jump[student.id] || 0) + (Number(oldScore) - Number(last));
         }
       } catch (e) {}
-      // 一般加減分：正分最低扣到 0；已經是負分的人，繼續扣就繼續往下累積（不會卡在原分數）；實體兌換可以扣成負數
-      student.score = Math.max((allowNeg || oldScore < 0) ? -1e9 : 0, oldScore + val);
+      // 加減分都可以扣成負分，負分繼續扣就繼續累積
+      student.score = oldScore + val;
       const diff = student.score - oldScore;
       try { const r1 = this.ensureDay(); if (!r1.sc) r1.sc = {}; r1.sc[student.id] = student.score; } catch (e) {}
 
