@@ -5822,8 +5822,8 @@ const __app = createApp({
     applyCustom(sign, makeup) {
       const st = this.customModal.student;
       if (!st) return;
-      const n = Math.min(50, Math.floor(Math.abs(Number(this.customModal.value))));
-      if (!n) { this.notify('請先輸入要加或扣的經驗值（正整數，最多 50）'); return; }
+      const n = Math.floor(Math.abs(Number(this.customModal.value)));
+      if (!n) { this.notify('請先輸入要加或扣的經驗值（正整數）'); return; }
       const why = String(this.customModal.reason || '').trim();
       this.playPM(sign > 0);
       this._makeup = !!makeup;
