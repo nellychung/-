@@ -384,7 +384,45 @@
     .stu-hw .hw-chip-s{min-width:58px;height:58px;border-radius:16px;font-size:34px}
     .hw-chip-s{min-width:36px;height:36px;border-radius:12px;font-size:18px;padding:0 6px}
 </style>
-</head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Bpmf+Huninn&display=swap">
+<style>
+/* 作業頁：粉彩粗框（只影響作業頁） */
+.hwp{--ink:#5a4636;--no:#ffb3c4;--fix:#ffe08a;--ok:#8fe0c4;color:var(--ink);font-family:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.hwp .zy{font-family:"Bpmf Huninn","Huninn","Bpmf Iansui","Microsoft JhengHei",sans-serif}
+.hwp-box{background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:26px;padding:14px 16px}
+.hwp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.hwp-h{font-size:28px;line-height:1.3;background:linear-gradient(transparent 62%,#ffd56b 62%);padding:0 6px}
+.hwp-btn{border:3px solid var(--ink);border-bottom-width:6px;border-radius:999px;background:#fff;padding:4px 14px;font-size:16px;line-height:1.5;min-height:42px}
+.hwp-btn:active,.hwp-x:active{transform:translateY(2px)}
+.hwp-btn.sky,.hwp-btn.on{background:#cfe6fb}.hwp-btn.on{box-shadow:inset 0 0 0 2px var(--ink)}.hwp-btn.sun{background:#ffd56b}.hwp-btn.mint{background:#c9f2e2}
+.hwp-btn.s{font-size:15px;min-height:36px;padding:2px 11px;border-width:2.5px;border-bottom-width:4px}
+.hwp-in{border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:16px;outline:none;background:#fffaf0;color:var(--ink);width:270px;max-width:100%}
+.hwp-in:focus{background:#fff;box-shadow:0 0 0 3px #ffd56b}
+.hwp-x{width:32px;height:32px;border-radius:50%;color:#b0485f;font-size:16px;flex:none}.hwp-x:hover{background:#ffe3ea}
+.hwp-tip{font-size:14px;color:#7d6a5a}
+.hwp-k{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.hwp-k i{width:24px;height:24px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#fff}
+.hwp-k .n,.hwp-c.n{background:var(--no)}.hwp-k .f,.hwp-c.f{background:var(--fix)}.hwp-k .d{background:var(--ok)}
+.hwp-cards{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));padding-top:4px}
+.hwp-card{display:flex;flex-direction:column;gap:10px}
+.hwp-t{font-size:23px;line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:0}
+.hwp-nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;justify-items:center;padding:4px 0}
+.hwp .hwb{position:relative;width:100%;max-width:52px;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-bottom-width:6px;border-radius:50%;box-shadow:none;color:var(--ink);font-size:21px;line-height:1;font-weight:400;padding:0;display:grid;place-items:center}
+.hwp .hwb.hwc-n{background:var(--no)}.hwp .hwb.hwc-f{background:var(--fix)}.hwp .hwb.hwc-d{background:var(--ok)}
+.hwp-pre{position:absolute;right:-7px;top:-9px;min-width:23px;height:23px;padding:0 3px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:999px;background:#fff;font-style:normal;font-size:15px;line-height:1}
+.hwp-foot{margin-top:auto;border-top:2px dashed #d9cbbb;padding-top:9px;justify-content:space-between}
+.hwp-seats{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.hwp-seat{border:3px solid var(--ink);border-bottom-width:6px;border-radius:18px;background:#fff;text-align:center;padding:6px 6px 7px;font-size:16px}
+.hwp-seat.all{background:#c9f2e2}.hwp-seat b{display:block;font-size:28px;line-height:1.15;font-weight:400}
+.hwp-c{display:block;border-radius:9px;margin-top:4px;padding:1px 4px}.hwp-c.z{opacity:.28}
+.hwp.stu .hwp-seats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hwp.stu .hwp-seat{font-size:21px}.hwp.stu .hwp-seat b{font-size:40px}
+.hwp.stu .hwp-k{font-size:20px}.hwp.stu .hwp-h{font-size:34px}
+.hwp-find{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.hwp-find .hwp-t{font-size:32px}.hwp-find .done{background:#e3f8ef}
+.hwp-line{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.hwp-line>span{font-size:25px;width:6.2rem;flex:none;line-height:54px}
+.hwp-ball{width:54px;height:54px;border:3px solid var(--ink);border-bottom-width:6px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1}
+@media(max-width:640px){.hwp-in{width:100%}.hwp-line{display:block}}
+</style></head>
 <body style="margin:0">
 <div class="page-wrap">
 <div id="app" v-cloak class="w-full bg-white/95 backdrop-blur-md overflow-hidden min-h-[96vh] flex flex-col justify-between">
@@ -1064,116 +1102,100 @@
         </div>
       </div>
 
-      <div v-if="currentTab === 'homework' && !teacherMode" class="stu-hw space-y-4 max-w-[1800px] mx-auto">
-        <div v-if="shownHw.length" class="bg-white/95 rounded-3xl border-2 border-purple-200 p-3 shadow-md">
-          <div class="flex flex-wrap items-center gap-4 text-xl font-black text-slate-600 mb-3">
-            <span class="zy-font text-3xl text-purple-700">📊 全班總覽</span>
-            <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-rose-400"></i>未交</span>
-            <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-amber-400"></i>待訂正</span>
-            <span class="text-slate-400">（目前顯示中的作業合計）</span>
+      <div v-if="currentTab === 'homework' && !teacherMode" class="stu-hw hwp stu space-y-4 max-w-[1800px] mx-auto">
+        <div v-if="shownHw.length" class="hwp-box">
+          <div class="hwp-row mb-3">
+            <h2 class="hwp-h zy">全班總覽</h2>
+            <span class="hwp-k"><i class="n"></i>未交</span><span class="hwp-k"><i class="f"></i>待訂正</span>
+            <span class="hwp-tip">目前顯示中的作業合計，點座號看是哪幾項</span>
           </div>
-          <div class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9 gap-3">
-  <div v-for="r in seatHwSummary" :key="r.id" @click="openHwPeek(r.id)" class="cursor-pointer active:scale-95 transition rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
-    <div class="zy-font text-4xl font-black leading-none text-purple-900">{{ r.seat }}</div>
-    <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
-      <div class="text-lg font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
-      <div class="text-lg font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
-    </div>
-    <div v-else class="mt-1 text-lg font-black text-emerald-600">✓ 全完成</div>
-  </div>
-</div>
-        </div>
-        <div class="zy-font bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-3 rounded-2xl shadow font-black text-3xl">找找看，有沒有我的座號？</div>
-        <div v-if="!seekGroups.length" class="bg-white rounded-3xl p-8 text-center text-slate-400 font-bold">今天還沒有作業</div>
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        <div v-for="g in seekGroups" :key="g.hw.id" class="zy-font rounded-2xl px-4 py-3 border-2" :class="g.miss.length || g.fix.length ? 'border-rose-200 bg-rose-50' : 'border-emerald-200 bg-emerald-50'">
-          <div class="flex items-center gap-1.5 mb-1"><span class="text-3xl">{{ g.icon }}</span><span class="text-3xl font-black text-slate-800 leading-tight">{{ g.hw.title }}</span>
-            <span v-if="!g.miss.length && !g.fix.length" class="text-2xl font-black text-emerald-600 ml-auto">全部完成</span></div>
-          <div v-if="g.miss.length" class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="text-2xl font-black text-rose-600 w-[7.5rem] shrink-0">還沒交</span>
-            <span v-for="n in g.miss" :key="n" class="hw-chip hw-chip-s bg-rose-400 text-white" style="box-shadow:0 2px 0 #be123c">{{ n }}</span>
-          </div>
-          <div v-if="g.fix.length" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-2xl font-black text-amber-700 w-[7.5rem] shrink-0">要訂正</span>
-            <span v-for="n in g.fix" :key="n" class="hw-chip hw-chip-s bg-amber-400 text-amber-900" style="box-shadow:0 2px 0 #b45309">{{ n }}</span>
+          <div class="hwp-seats">
+            <button v-for="r in seatHwSummary" :key="r.id" @click="openHwPeek(r.id)" class="hwp-seat" :class="r.n || r.f ? '' : 'all'">
+              <b>{{ r.seat }}</b>
+              <template v-if="r.n || r.f"><span class="hwp-c f" :class="r.f ? '' : 'z'">待訂正 {{ r.f }}</span><span class="hwp-c n" :class="r.n ? '' : 'z'">未交 {{ r.n }}</span></template>
+              <span v-else class="hwp-c">全完成</span>
+            </button>
           </div>
         </div>
+        <h2 class="hwp-h zy" style="display:inline-block">找找看，有沒有我的座號？</h2>
+        <div v-if="!seekGroups.length" class="hwp-box text-center text-xl">今天還沒有作業</div>
+        <div class="hwp-find">
+          <div v-for="g in seekGroups" :key="g.hw.id" class="hwp-box" :class="g.miss.length || g.fix.length ? '' : 'done'">
+            <div class="hwp-row"><span class="hwp-t zy">{{ g.hw.title }}</span><span v-if="!g.miss.length && !g.fix.length" class="text-2xl">全部完成</span></div>
+            <div v-if="g.miss.length" class="hwp-line"><span>還沒交</span><div class="hwp-row"><span v-for="n in g.miss" :key="n" class="hwp-ball" style="background:var(--no)">{{ n }}</span></div></div>
+            <div v-if="g.fix.length" class="hwp-line"><span>要訂正</span><div class="hwp-row"><span v-for="n in g.fix" :key="n" class="hwp-ball" style="background:var(--fix)">{{ n }}</span></div></div>
+          </div>
         </div>
       </div>
 
-      <div v-if="currentTab === 'homework' && teacherMode" class="space-y-3 w-full">
-        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-3 rounded-3xl shadow-lg flex flex-wrap items-center gap-2">
-          <h2 class="text-lg font-black flex items-center gap-2 mr-1"><span>📚</span> 作業・訂正</h2>
-          <button @click="hwOverview = !hwOverview" class="hw-pill bg-white/20 text-white" :class="hwOverview ? '!bg-white !text-purple-700' : ''">📊 全班總覽</button>
-          <button @click="showLeavePop(false)" class="hw-pill bg-white/20 text-white">📋 放學前檢查</button>
-          <button @click="leaveSetOpen = true" class="hw-pill bg-white/20 text-white" title="放學前檢查設定">⚙️</button>
-          <button v-if="delStack.length" @click="undoRemoveHw" class="hw-pill bg-yellow-300 text-slate-900">↩ 復原「{{ delStack[delStack.length - 1].hw.title }}」</button>
-          <button v-if="goneList.length" @click="goneOpen = !goneOpen" class="hw-pill bg-white/20 text-white" :class="goneOpen ? '!bg-white !text-purple-700' : ''">🧹 家長頁已刪作業（{{ goneList.length }}）</button>
-          <div class="flex items-center gap-1 bg-white/15 p-1.5 rounded-2xl ml-auto">
-            <input v-model="newHomeworkTitle" @keyup.enter="addHomework" placeholder="新作業名稱 (例：數學習作 P.15)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 outline-none w-48 sm:w-60" />
-            <button @click="addHomework" class="px-3 py-1.5 bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-xs font-black rounded-xl shadow">＋ 新增作業</button>
-          </div>
-          <span class="text-[11px] text-purple-100 font-bold basis-full">預設未交（粉紅）。點一下＝需訂正（+1）；再點一下＝已完成（期限內 +1）；一次就對就連點兩下。長按格子＝取消。每份作業每人最多 2 分。</span>
-        </div>
-
-        <div class="bg-white/95 rounded-2xl border-2 border-purple-100 px-3 py-2 flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-black text-purple-500">常用作業：</span>
-          <span v-for="(n, i) in hwPresetList" :key="n" class="inline-flex items-center">
-            <button @click="usePreset(n)" class="px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-black text-purple-700 active:scale-95">{{ n }}</button>
-            <button v-if="hwPresetEdit" @click="removePreset(i)" class="w-5 h-5 -ml-1 rounded-full bg-rose-100 text-rose-500 text-[10px] font-black">✕</button>
-          </span>
-          <template v-if="hwPresetEdit">
-            <input v-model="newPresetName" @keyup.enter="addPreset" placeholder="新增常用名稱" class="px-2 py-1 rounded-lg border border-purple-200 text-xs font-bold w-28 outline-none" />
-            <button @click="addPreset" class="px-2 py-1 rounded-lg bg-purple-500 text-white text-xs font-black">＋</button>
-          </template>
-          <button @click="hwPresetEdit = !hwPresetEdit" class="ml-auto text-[11px] font-black text-slate-400 hover:text-purple-500">{{ hwPresetEdit ? '完成' : '✎ 編輯常用' }}</button>
-          <span class="basis-full text-[10px] font-bold text-slate-400">點一下會填進上方的作業名稱，接著補上頁數（例：黃本 → 黃本37-39）再按新增。同一本（名稱前面相同）的作業會自動歸成一類，檢查前面的有沒有還沒完成。</span>
-        </div>
-        <div v-if="goneOpen && goneList.length" class="bg-white/95 rounded-3xl border-2 border-rose-200 p-3 shadow-md space-y-1.5">
-          <div class="text-xs font-black text-rose-600">這些是已刪除、但家長頁仍會顯示的作業紀錄。要清哪一項，就按那一項的 ✕（一次只清一項，不影響孩子的分數和其他作業）。</div>
-          <div class="flex flex-wrap gap-1.5">
-            <span v-for="g in goneList" :key="g.date + g.id" class="inline-flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-full pl-3 pr-1 py-0.5 text-xs font-black text-slate-700">{{ g.md }}　{{ g.title }}<button @click="removeGone(g)" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-100">✕</button></span>
-          </div>
-        </div>
-        <div class="bg-white/95 rounded-3xl border-2 border-purple-200 p-3 shadow-md">
-          <div v-if="homeworkList.length === 0" class="text-center py-12 text-slate-400 font-bold">目前還沒有作業，請從上方新增。</div>
-          <template v-else>
-            <div class="flex flex-wrap gap-3 text-[11px] font-black text-slate-600 mb-2 items-center">
-              <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-rose-400"></i>未交</span>
-              <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-amber-400"></i>需訂正</span>
-              <span><i class="inline-block w-4 h-4 rounded-md align-[-3px] mr-1 bg-green-600"></i>已完成（含訂正完成）</span>
-              <button v-if="oldHwCount" @click="hwShowOld = !hwShowOld" class="ml-auto px-3 py-1 rounded-full bg-slate-100 text-slate-500">{{ hwShowOld ? '收起更早的作業' : '顯示更早的作業（' + oldHwCount + '）' }}</button>
+      <div v-if="currentTab === 'homework' && teacherMode" class="hwp space-y-4 w-full">
+        <div class="hwp-box space-y-3">
+          <div class="hwp-row">
+            <h2 class="hwp-h zy">作業・訂正</h2>
+            <button @click="hwOverview = !hwOverview" class="hwp-btn" :class="hwOverview ? 'on' : ''">全班總覽</button>
+            <button @click="showLeavePop(false)" class="hwp-btn">放學前檢查</button>
+            <button @click="leaveSetOpen = true" class="hwp-btn">檢查設定</button>
+            <button v-if="delStack.length" @click="undoRemoveHw" class="hwp-btn sun">復原「{{ delStack[delStack.length - 1].hw.title }}」</button>
+            <button v-if="goneList.length" @click="goneOpen = !goneOpen" class="hwp-btn" :class="goneOpen ? 'on' : ''">家長頁已刪作業（{{ goneList.length }}）</button>
+            <div class="hwp-row ml-auto">
+              <input v-model="newHomeworkTitle" @keyup.enter="addHomework" placeholder="新作業名稱 (例：數學習作 P.15)" aria-label="新作業名稱" class="hwp-in" />
+              <button @click="addHomework" class="hwp-btn sun">新增作業</button>
             </div>
-
-            <div v-if="hwOverview" class="mb-3"><div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-10 gap-2">
-  <div v-for="r in seatHwSummary" :key="r.id" @click="openHwPeek(r.id)" class="cursor-pointer active:scale-95 transition rounded-2xl border-2 text-center py-1.5 px-1" :class="r.n || r.f ? 'bg-white border-rose-200' : 'bg-emerald-50 border-emerald-200'">
-    <div class="zy-font text-xl font-black leading-none text-purple-900">{{ r.seat }}</div>
-    <div v-if="r.n || r.f" class="mt-1 space-y-0.5">
-      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-amber-400 text-amber-900" :class="r.f ? '' : 'opacity-25'">待訂正 {{ r.f }}</div>
-      <div class="text-[11px] font-black rounded-md px-1 py-0.5 bg-rose-400 text-white" :class="r.n ? '' : 'opacity-25'">未交 {{ r.n }}</div>
-    </div>
-    <div v-else class="mt-1 text-[12px] font-black text-emerald-600">✓ 全完成</div>
-  </div>
-</div></div>
-
-            <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
-              <div v-for="hw in shownHw" :key="hw.id" class="rounded-2xl border-2 border-purple-100 bg-purple-50/40 p-2">
-                <div class="flex items-center gap-2 mb-2">
-                  <button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-600 shrink-0 border border-purple-200">📅 {{ hwMd(hw) || '設日期' }} ✎</button><span class="font-black text-purple-900 text-base truncate">{{ hw.title }}</span><span v-if="hwIsFuture(hw)" class="shrink-0 text-[11px] font-black px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-700 border border-sky-200">尚未到日期・學生看不到</span>
-                  <span class="ml-auto text-xs font-black px-2 py-0.5 rounded-full" :class="hwCount(hw, 'n') + hwCount(hw, 'f') ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'">{{ hwCount(hw, 'n') + hwCount(hw, 'f') ? '未完成 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) : '🎉 全部完成' }}</span>
-                  <button @click="hwCfgId = hw.id" :title="'訂正期限：' + hwDaysText(hw)" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-purple-200 text-[11px] font-black text-purple-600">⚙️ {{ hwDaysText(hw) }}</button>
-                  <button @click="removeHomework(hw.id)" class="text-rose-300 hover:text-rose-500 shrink-0 px-1">✕</button>
-                </div>
-                <div v-if="hwPrevList(hw).length" class="mb-1.5 text-[11px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">⚠ 前面的「{{ hwCat(hw) }}」還沒完成：<span v-for="r in hwPrevList(hw)" :key="r.seat" class="mr-1.5">{{ r.seat }}號<span class="text-amber-600">（{{ r.n }}）</span></span></div>
-                <div class="grid grid-cols-5 gap-1">
-                  <button v-for="st in seatStudents" :key="st.id" class="hwb relative" :class="'hwc-' + hwState(st, hw)"
-                          @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim && hwFx[st.id + '|' + hw.id]" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="absolute -top-1 -right-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] leading-[14px] font-black not-italic shadow">{{ hwPrevN(st, hw) }}</i></button>
-                </div>
-                <div class="mt-2 text-right"><button @click="batchSetHwStatus(hw.id)" class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[11px] rounded-full font-black">全部未交的直接完成（+2）</button></div>
+          </div>
+          <div class="hwp-row">
+            <span>常用作業：</span>
+            <span v-for="(n, i) in hwPresetList" :key="n" class="inline-flex items-center">
+              <button @click="usePreset(n)" class="hwp-btn s sky">{{ n }}</button>
+              <button v-if="hwPresetEdit" @click="removePreset(i)" class="hwp-x" :aria-label="'移除常用作業 ' + n">✕</button>
+            </span>
+            <template v-if="hwPresetEdit">
+              <input v-model="newPresetName" @keyup.enter="addPreset" placeholder="新增常用名稱" aria-label="新增常用名稱" class="hwp-in" style="width:150px" />
+              <button @click="addPreset" class="hwp-btn s sun">加入</button>
+            </template>
+            <button @click="hwPresetEdit = !hwPresetEdit" class="hwp-btn s ml-auto">{{ hwPresetEdit ? '完成' : '編輯常用' }}</button>
+          </div>
+          <div class="hwp-tip">點常用作業會填進名稱，補上頁數再新增。名稱前面相同的作業算同一本。</div>
+        </div>
+        <div v-if="goneOpen && goneList.length" class="hwp-box space-y-2">
+          <div>這些是已刪除、但家長頁仍會顯示的作業紀錄。要清哪一項，就按那一項的 ✕（一次只清一項，不影響孩子的分數和其他作業）。</div>
+          <div class="hwp-row">
+            <span v-for="g in goneList" :key="g.date + g.id" class="inline-flex items-center gap-1 rounded-full pl-3 pr-1" style="background:#ffe3ea">{{ g.md }}　{{ g.title }}<button @click="removeGone(g)" class="hwp-x" :aria-label="'清除 ' + g.title">✕</button></span>
+          </div>
+        </div>
+        <div v-if="homeworkList.length === 0" class="hwp-box text-center text-xl">目前還沒有作業，請從上方新增。</div>
+        <template v-else>
+          <div class="hwp-row" style="gap:8px 18px">
+            <span class="hwp-k"><i class="n"></i>未交</span><span class="hwp-k"><i class="f"></i>待訂正</span><span class="hwp-k"><i class="d"></i>已完成</span>
+            <span class="hwp-k"><i>2</i>同一本，前面還有幾份沒完成</span>
+            <span class="hwp-tip">點一下：待訂正 +1；再點一下：已完成，期限內 +1；長按：取消</span>
+            <button v-if="oldHwCount" @click="hwShowOld = !hwShowOld" class="hwp-btn s ml-auto">{{ hwShowOld ? '收起更早的作業' : '顯示更早的作業（' + oldHwCount + '）' }}</button>
+          </div>
+          <div v-if="hwOverview" class="hwp-box"><div class="hwp-seats">
+            <button v-for="r in seatHwSummary" :key="r.id" @click="openHwPeek(r.id)" class="hwp-seat" :class="r.n || r.f ? '' : 'all'">
+              <b>{{ r.seat }}</b>
+              <template v-if="r.n || r.f"><span class="hwp-c f" :class="r.f ? '' : 'z'">待訂正 {{ r.f }}</span><span class="hwp-c n" :class="r.n ? '' : 'z'">未交 {{ r.n }}</span></template>
+              <span v-else class="hwp-c">全完成</span>
+            </button>
+          </div></div>
+          <div class="hwp-cards">
+            <section v-for="hw in shownHw" :key="hw.id" class="hwp-box hwp-card">
+              <div class="flex items-start gap-1"><h3 class="hwp-t zy">{{ hw.title }}</h3><button @click="removeHomework(hw.id)" class="hwp-x" :aria-label="'刪除 ' + hw.title">✕</button></div>
+              <div class="hwp-row">
+                <button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="hwp-btn s sky">{{ hwMd(hw) || '設日期' }}</button>
+                <button @click="hwCfgId = hw.id" title="修改訂正期限" class="hwp-btn s">訂正期限 {{ hwDaysText(hw) }}</button>
+                <span v-if="hwIsFuture(hw)" class="hwp-tip">尚未到日期，學生看不到</span>
               </div>
-            </div>
-          </template>
-        </div>
+              <div class="hwp-nums">
+                <button v-for="st in seatStudents" :key="st.id" class="hwb" :class="'hwc-' + hwState(st, hw)" :aria-label="st.seatNumber + ' 號，' + ({ n: '未交', f: '待訂正', d: '已完成' })[hwState(st, hw)] + (hwPrevN(st, hw) ? '，前面還有 ' + hwPrevN(st, hw) + ' 份沒完成' : '')"
+                        @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim && hwFx[st.id + '|' + hw.id]" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="hwp-pre">{{ hwPrevN(st, hw) }}</i></button>
+              </div>
+              <div class="hwp-row hwp-foot">
+                <span>{{ hwCount(hw, 'n') + hwCount(hw, 'f') ? '還有 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) + ' 位沒完成' : '全部完成' }}</span>
+                <button v-if="hwCount(hw, 'n')" @click="batchSetHwStatus(hw.id)" class="hwp-btn s mint">未交的全部完成 +2</button>
+              </div>
+            </section>
+          </div>
+        </template>
 
         <div v-if="hwDateId" class="fixed inset-0 z-[90] bg-slate-900/50 flex items-center justify-center p-4" @click.self="hwDateId = ''">
           <div class="bg-white rounded-3xl p-5 w-[360px] max-w-full shadow-2xl text-center space-y-3">
