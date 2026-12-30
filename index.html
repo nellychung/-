@@ -421,6 +421,32 @@
 .hwp-find .hwp-t{font-size:32px}.hwp-find .done{background:#e3f8ef}
 .hwp-line{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.hwp-line>span{font-size:25px;width:6.2rem;flex:none;line-height:54px}
 .hwp-ball{width:54px;height:54px;border:3px solid var(--ink);border-bottom-width:6px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1}
+/* 早自修：地洞到校＋黑板外框 */
+.arr-page{--bh:max(340px,calc(100vh - 276px));display:grid;gap:14px;align-items:start}
+@media(min-width:1024px){.arr-page{grid-template-columns:minmax(400px,38%) minmax(0,1fr)}}
+.arr-page .hwp-box{padding:10px 12px}
+.arr-grid{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--bh)}
+.arr{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;padding:3px 3px 1px;border:3px solid #cdb9a6;border-radius:17px;background:#fffdf8;transition:transform .08s}
+.arr:active{transform:scale(.96)}
+.arr-no{position:absolute;left:7px;top:1px;font-size:23px;line-height:1.15;z-index:1;paint-order:stroke;-webkit-text-stroke:4px #fffdf8}
+.arr-pic{position:relative;flex:1;min-height:0;width:100%;container-type:size}
+.arr-pic svg{position:absolute;left:0;bottom:0;width:100%;height:min(68cqh,38.3cqw)}
+.arr-up{position:absolute;left:8%;right:2%;top:-6px;bottom:min(18cqh,10cqw);clip-path:inset(-80px -40px 0 -40px)}
+.arr-up img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform:translateY(112%);transition:transform .45s ease-in}
+.arr.ok img,.arr.late img{transform:none}
+.arr.ok{background:#c9f2e2;border-color:var(--ink)}.arr.late{background:#ffd3dd;border-color:var(--ink)}
+.arr.off{background:#eceae6;color:#6b625a}.arr.off svg{filter:grayscale(1)}
+.arr-lb{font-size:15px;line-height:1.25;min-height:1.25em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.arr.wait img{animation:arrPeek 56s ease-in-out infinite;animation-delay:calc(var(--i)*-2s)}
+@keyframes arrPeek{0%,95%,100%{transform:translateY(112%)}96.2%,98.7%{transform:translateY(62%)}97%{transform:translateY(62%) rotate(-5deg)}98%{transform:translateY(62%) rotate(5deg)}}
+.arr.hop img{animation:arrRise 1.1s cubic-bezier(.3,.9,.4,1)}
+@keyframes arrRise{0%{transform:translateY(112%)}18%,30%{transform:translateY(66%)}55%{transform:translateY(-24%) scale(.96,1.08)}72%{transform:scale(1.08,.9)}86%{transform:translateY(-7%)}}
+.arr.hop.ok::after{content:"+1";position:absolute;right:6px;top:0;font-size:24px;color:#b01f49;animation:arrUp 1.2s forwards}
+@keyframes arrUp{70%{opacity:1}to{transform:translateY(-16px);opacity:0}}
+.arr-time{border:2.5px solid var(--ink);border-radius:999px;background:#fffaf0;padding:2px 10px;font-size:15px}
+.arr-board .cl-board{border:5px solid #5a4636;border-bottom-width:10px;border-radius:26px;box-shadow:inset 0 0 26px rgba(0,0,0,.28)}
+@media(max-width:640px){.arr-lb{white-space:normal;text-align:center;line-height:1.1}}
+@media(prefers-reduced-motion:reduce){.arr img,.arr::after{animation:none!important;transition:none!important}}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -727,51 +753,60 @@
       <!-- 頁面 2：作業管理頁面 -->
       <!-- 座位表 -->
       <!-- 頁面：早自修 -->
-      <div v-if="currentTab === 'morning'" class="grid gap-2 lg:grid-cols-[minmax(300px,32%)_1fr] items-start" style="--bh:max(340px, calc(100vh - 245px))">
-        <div class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-orange-50 rounded-2xl px-2.5 py-1">
-            <span class="text-sm font-black text-[#8a3b12]">🌅 到班 {{ arrivedCount }} / {{ students.length }}</span>
-            <label class="flex items-center gap-1 text-[11px] font-black text-slate-600">遲到時間
-              <input type="time" v-model="daily.settings.lateTime" @change="saveDaily" class="px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white font-black text-xs" /></label>
-            <button @click="openLeave" class="px-2.5 py-0.5 rounded-xl bg-white text-[#a8481a] border border-orange-200 text-[11px] font-black">🙋 請假</button>
+      <div v-if="currentTab === 'morning'" class="arr-page">
+        <div class="hwp hwp-box space-y-2">
+          <div class="hwp-row">
+            <h2 class="hwp-h zy" style="font-size:23px">點自己的座號</h2>
+            <span class="text-xl">到班 {{ arrivedCount }} / {{ students.length }}</span>
+            <button @click="openLeave" class="hwp-btn s sky ml-auto">請假</button>
           </div>
-          <div class="grid gap-1 grid-cols-5" :style="{ height: 'var(--bh)', gridTemplateRows: 'repeat(' + Math.ceil(studentsBySeatNo.length / 5) + ', minmax(0, 1fr))' }">
-            <template v-for="stu in studentsBySeatNo" :key="stu.id">
-              <button @click="arriveTap(stu)" class="h-full flex items-center justify-center rounded-xl border-2 px-0.5 py-0.5 text-center leading-tight transition active:scale-95 min-w-0" :class="arriveClass(stu)">
-                <div class="flex flex-col items-center text-center min-w-0"><div class="flex flex-nowrap items-center justify-center gap-x-1 leading-none whitespace-nowrap"><span class="text-lg leading-none font-black">{{ stu.seatNumber }}</span><span class="text-[10px] leading-none font-black text-amber-700 bg-white/80 border border-amber-200 rounded-full px-1 py-0.5">{{ stu.score }}</span></div><span class="text-[10px] leading-tight font-black truncate block max-w-full min-h-[0.8rem]">{{ arriveText(stu) }}</span></div>
-              </button>
-            </template>
+          <div class="arr-grid" :style="{ gridTemplateRows: 'repeat(' + Math.ceil(studentsBySeatNo.length / 5) + ', minmax(0, 1fr))' }">
+            <button v-for="(stu, i) in studentsBySeatNo" :key="stu.id" @click="arriveGo(stu)" class="arr" :class="arriveKind(stu)" :style="{ '--i': (i * 11) % 28 }" :aria-label="stu.seatNumber + ' 號，' + (arriveText(stu) || '還沒到')">
+              <span class="arr-no">{{ stu.seatNumber }}</span>
+              <span class="arr-pic">
+                <svg viewBox="0 0 120 46" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="64" cy="31" rx="54" ry="15" fill="#6fae45"/><ellipse cx="64" cy="30" rx="38" ry="10" fill="#8a5a33"/><ellipse cx="64" cy="31" rx="34" ry="8" fill="#4a2b14"/></svg>
+                <span class="arr-up"><img :src="getAvatarUrl(stu)" @error="handleImageError" alt="" draggable="false" referrerpolicy="no-referrer" /></span>
+                <svg viewBox="0 0 120 46" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M26 31A38 10 0 0 0 102 31L118 31A54 15 0 0 1 10 31Z" fill="#7cbf50"/><path d="M26 31A38 10 0 0 0 102 31L98 31A34 8 0 0 1 30 31Z" fill="#a06c40"/><path d="M14 36l4-13 5 13zM21 38l5-9 3 10zM103 38l4-12 6 10z" fill="#4f8f2c"/></svg>
+              </span>
+              <span class="arr-lb">{{ arriveText(stu) }}</span>
+            </button>
           </div>
-          <div class="text-[10px] font-bold text-slate-400 px-1">依座號排列。點座號＝記下現在時間，準時 +1 分，遲到（紅色）不加分；再點一次可修改時間或取消。</div>
+          <div class="hwp-row hwp-tip" style="gap:4px 10px">
+            <label class="flex items-center gap-1">遲到時間 <input type="time" v-model="daily.settings.lateTime" @change="saveDaily" class="arr-time" /></label>
+            <span>準時 +1 分；再點一次可修改</span>
+          </div>
         </div>
 
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2 bg-white/90 rounded-2xl border border-orange-200 px-3 py-1.5">
-            <button @click="setBoardMode('board')" class="px-3 py-1 rounded-xl text-xs font-black" :class="daily.settings.boardMode !== 'photo' ? 'bg-gradient-to-r from-orange-400 to-rose-400 text-white shadow' : 'bg-white text-[#a8481a] border border-orange-200'">📋 黑板聯絡簿</button>
-            <button @click="setBoardMode('photo')" class="px-3 py-1 rounded-xl text-xs font-black" :class="daily.settings.boardMode === 'photo' ? 'bg-gradient-to-r from-orange-400 to-rose-400 text-white shadow' : 'bg-white text-[#a8481a] border border-orange-200'">🖼 照片</button>
+        <div class="arr-board space-y-2 min-w-0">
+          <div class="hwp hwp-row">
+            <button @click="setBoardMode('board')" class="hwp-btn s" :class="daily.settings.boardMode !== 'photo' ? 'sun' : ''">黑板聯絡簿</button>
+            <button @click="setBoardMode('photo')" class="hwp-btn s" :class="daily.settings.boardMode === 'photo' ? 'sun' : ''">照片</button>
             <template v-if="daily.settings.boardMode !== 'photo'">
-              <button @click="openBatch" class="px-2.5 py-1 rounded-xl bg-white text-[#a8481a] border border-orange-200 text-[11px] font-black">✏️ 整段輸入</button>
-              <button @click="clearBoard" class="px-2.5 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 text-[11px] font-black">清空</button>
-              <button @click="daily.settings.boardNum = !boardNumOn; saveDaily()" class="px-2.5 py-1 rounded-xl border text-[11px] font-black" :class="boardNumOn ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">1. 編號 {{ boardNumOn ? '開' : '關' }}</button>
-              <button @mousedown.prevent @click="editReading" class="px-2.5 py-1 rounded-xl bg-white text-sky-700 border border-sky-300 text-[11px] font-black">🔁 改注音（破音字）</button>
-              <button @click="daily.settings.boardZhuyin = !daily.settings.boardZhuyin; saveDaily()" class="px-2.5 py-1 rounded-xl border text-[11px] font-black" :class="daily.settings.boardZhuyin ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-200'">ㄅ 注音 {{ daily.settings.boardZhuyin ? '開' : '關' }}</button>
-              <label class="flex items-center gap-1 text-[11px] font-black text-slate-500">每行
-                <select :value="boardCols" @change="setBoardCols($event.target.value)" class="px-1 py-0.5 rounded-lg border border-orange-200 bg-white font-black text-xs"><option v-for="n in [4,5,6,7,8,9,10,11,12]" :key="n" :value="n">{{ n }} 欄</option></select></label>
-              <button @click="boardDateEdit = !boardDateEdit" class="px-2.5 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 text-[11px] font-black">📅 日期</button>
-              <span v-if="boardDateEdit" class="flex items-center gap-1">
-                <input v-model="daily.settings.boardDate" @change="saveDaily" :placeholder="boardDateText" class="px-2 py-0.5 rounded-lg border border-orange-200 text-xs font-bold w-48" />
-                <button @click="daily.settings.boardDate = ''; saveDaily()" class="px-2 py-0.5 rounded-lg bg-orange-100 text-[11px] font-black text-[#a8481a]">自動</button>
-              </span>
+              <button @click="openBatch" class="hwp-btn s">整段輸入</button>
+              <button @mousedown.prevent @click="editReading" class="hwp-btn s">改注音（破音字）</button>
+              <button @click="boardMore = !boardMore" class="hwp-btn s ml-auto" :class="boardMore ? 'on' : ''" :aria-expanded="boardMore">{{ boardMore ? '收起' : '更多' }}</button>
+              <div v-if="boardMore" class="hwp-row w-full">
+                <button @click="daily.settings.boardNum = !boardNumOn; saveDaily()" class="hwp-btn s" :class="boardNumOn ? 'sky' : ''">編號：{{ boardNumOn ? '開' : '關' }}</button>
+                <button @click="daily.settings.boardZhuyin = !daily.settings.boardZhuyin; saveDaily()" class="hwp-btn s" :class="daily.settings.boardZhuyin ? 'sky' : ''">注音：{{ daily.settings.boardZhuyin ? '開' : '關' }}</button>
+                <label class="flex items-center gap-1">行數
+                  <select :value="boardCols" @change="setBoardCols($event.target.value)" class="arr-time"><option v-for="n in [4,5,6,7,8,9,10,11,12]" :key="n" :value="n">{{ n }} 行</option></select></label>
+                <button @click="boardDateEdit = !boardDateEdit" class="hwp-btn s" :class="boardDateEdit ? 'on' : ''">日期</button>
+                <span v-if="boardDateEdit" class="hwp-row">
+                  <input v-model="daily.settings.boardDate" @change="saveDaily" :placeholder="boardDateText" aria-label="黑板日期" class="arr-time w-52" />
+                  <button @click="daily.settings.boardDate = ''; saveDaily()" class="hwp-btn s">自動</button>
+                </span>
+                <button @click="clearBoard" class="hwp-btn s ml-auto" style="background:#ffe3ea">清空黑板</button>
+              </div>
             </template>
             <template v-else>
-              <label class="px-3 py-1 rounded-xl bg-sky-500 text-white text-xs font-black cursor-pointer shadow-sm">📷 選擇照片<input type="file" accept="image/*" class="hidden" @change="pickBoardPhoto" /></label>
-              <button v-if="boardPhoto" @click="removeBoardPhoto" class="px-2.5 py-1 rounded-xl bg-white text-slate-500 border border-slate-200 text-[11px] font-black">移除照片</button>
-              <span class="text-[11px] font-bold text-slate-500">{{ photoMsg }}</span>
+              <label class="hwp-btn s sky cursor-pointer">選擇照片<input type="file" accept="image/*" class="hidden" @change="pickBoardPhoto" /></label>
+              <button v-if="boardPhoto" @click="removeBoardPhoto" class="hwp-btn s">移除照片</button>
+              <span class="hwp-tip">{{ photoMsg }}</span>
             </template>
           </div>
 
           <!-- 直書、由右到左：最右邊是日期，往左依序是第 1、2…6 行，每行 7 格由上往下 -->
-          <div v-if="daily.settings.boardMode !== 'photo'" class="cl-board" :class="daily.settings.boardZhuyin ? 'zy' : ''" style="--bh:max(340px, calc(100vh - 245px))">
+          <div v-if="daily.settings.boardMode !== 'photo'" class="cl-board" :class="daily.settings.boardZhuyin ? 'zy' : ''">
             <div class="flex flex-row-reverse items-stretch w-full" style="gap:calc(var(--bh) / 40);height:var(--bh)">
               <div class="cl-date" :style="{ '--du': boardDateParts.units, height: 'var(--bh)' }"><template v-for="(pt, i) in boardDateParts.parts" :key="i"><span :class="pt.n ? 'tcy' : ''">{{ pt.t }}</span></template></div>
               <div class="flex-1 min-w-0" :style="{ display: 'grid', direction: 'rtl', gridTemplateColumns: 'repeat(' + boardCols + ', minmax(0, 1fr))', gridTemplateRows: (boardNumOn ? 'minmax(0, .75fr) ' : '') + 'repeat(7, minmax(0, 1fr))' }">
@@ -787,7 +822,7 @@
               </div>
             </div>
           </div>
-          <div v-else class="bg-white/90 rounded-3xl border-2 border-orange-200 p-2 flex items-center justify-center" style="min-height:40vh">
+          <div v-else class="hwp hwp-box flex items-center justify-center" style="min-height:40vh">
             <img v-if="boardPhoto" :src="boardPhoto" class="max-w-full object-contain rounded-2xl" style="max-height:calc(100vh - 250px)" />
             <label v-else class="cursor-pointer text-center text-slate-400 font-black p-10 border-4 border-dashed border-orange-200 rounded-3xl">📷 點這裡選擇一張照片<input type="file" accept="image/*" class="hidden" @change="pickBoardPhoto" /></label>
           </div>
@@ -3756,7 +3791,7 @@ const __app = createApp({
       timeEdit: '',
       leaveDlg: { show: false, sid: '', reason: '病假', custom: '' },
       batchDlg: { show: false, text: '' },
-      boardDateEdit: false,
+      boardDateEdit: false, boardMore: false, arrHop: {},
       boardPhoto: '',
       photoMsg: '',
       lunchDefs: { brush: { k: 'brush', icon: '🪥', name: '刷牙', hd: 'bg-emerald-500', on: 'bg-emerald-600 border-emerald-800' }, meal: { k: 'meal', icon: '🍚', name: '吃光光', hd: 'bg-amber-500', on: 'bg-amber-600 border-amber-800' } },
@@ -4260,6 +4295,27 @@ const __app = createApp({
       this.leaveDlg.sid = ''; this.leaveDlg.custom = '';
     },
     removeLeave(sid) { const r = this.ensureDay(); delete r.leave[sid]; this.saveData(); },
+    // 地洞到校：點下去照原本的規則記錄，剛到的那一位播放跳出來的動畫
+    arriveGo(st) {
+      const had = !!this.dayRec.arrive[st.id];
+      this.arriveTap(st);
+      if (had || !this.dayRec.arrive[st.id]) return;
+      this.arrHop[st.id] = true;
+      setTimeout(() => { delete this.arrHop[st.id]; }, 1300);
+    },
+    arriveKind(st) {
+      const r = this.dayRec, a = r.arrive[st.id];
+      return (r.leave[st.id] ? 'off' : a ? (a.late ? 'late' : 'ok') : 'wait') + (this.arrHop[st.id] ? ' hop' : '');
+    },
+    // 平日 7:30 換到早自修、12:00 換到午餐；每個時段只換一次，之後老師可以自由切換
+    checkTabTimes(mins) {
+      const s = [[450, 'morning'], [720, 'lunch']].find(x => mins >= x[0] && mins < x[0] + 30);
+      if (!s) return;
+      const k = this.todayK + s[1];
+      if (this._tabFired === k) return;
+      this._tabFired = k;
+      this.currentTab = s[1];
+    },
     arriveClass(st) {
       const r = this.dayRec;
       if (r.leave[st.id]) return 'bg-slate-300 border-slate-500 text-slate-700';
@@ -4467,6 +4523,7 @@ const __app = createApp({
       const wd = now.getDay();
       if (wd === 0 || wd === 6) return;
       const mins = now.getHours() * 60 + now.getMinutes();
+      this.checkTabTimes(mins);
       const toMin = hm => { const m = /^(\d\d):(\d\d)$/.exec(hm || ''); return m ? (+m[1]) * 60 + (+m[2]) : -1; };
       // 午餐影片：到時間（3 分鐘內）還沒播過就跳到午餐頁開始播放
       const lt = toMin(this.daily.settings.lunchTime || '12:30');
