@@ -2967,7 +2967,7 @@ const SCENE_ART = (() => {
   };
   const P = isle(1);
   return { cy: SC_CY, top: path(P), 
-    props: SCENE_CONF.props.filter(p => !SCENE_CONF.bg || (['bush', 'tent', 'stump', 'pond'].includes(p[0]) && (p[0] === 'pond' || Math.max(Math.abs(p[1]), Math.abs(p[2])) < .96))).map(p => { const [x, y] = scXY(p[1], p[2]); return { t: p[0], x, y, w: p[3], c: p[4], inn: Math.max(Math.abs(p[1]), Math.abs(p[2])) < .96, flat: p[0] === 'pond' }; }) };
+    props: SCENE_CONF.props.filter(p => !SCENE_CONF.bg || (['tent', 'stump', 'pond'].includes(p[0]) && (p[0] === 'pond' || Math.max(Math.abs(p[1]), Math.abs(p[2])) < .96))).map(p => { const [x, y] = scXY(p[1], p[2]); return { t: p[0], x, y, w: p[3], c: p[4], inn: Math.max(Math.abs(p[1]), Math.abs(p[2])) < .96, flat: p[0] === 'pond' }; }) };
 })();
 // 休息區：固定在右下角，裡面的寶可夢越多，柵欄圍得越大
 const scRest = (n, fk = 1) => {
@@ -7144,6 +7144,8 @@ const __app = createApp({
       if (k === 'hide') {
         G.pets = near(4, c.x, c.y); G.it = G.pets[0];
         const spots = this.sceneProps.filter(p => p.inn).filter(p => p.t === 'bush' || p.t === 'tent' || p.t === 'stump').concat(this.sceneHides).map(p => ({ p, r: Math.random() - (p.tree ? .45 : 0) })).sort((m, n) => m.r - n.r).map(m => m.p);
+        if (!spots.length) return;
+        G.pets.length = Math.min(G.pets.length, spots.length + 1);   // 躲的地方不夠就少幾隻玩
         this.sceneSay(G.it, '開始數囉！', 1500);
         G.pets.slice(1).forEach((p, i) => { p.spot = spots[i]; p.run = 2.4; this.sceneGo(p, spots[i].x + .6, spots[i].y - 1.2); });
       }
