@@ -727,6 +727,10 @@
 .stc.flash-green,.stc.flash-red{z-index:5;animation:stcPopG 1.5s ease-out}.stc.flash-red{animation-name:stcPopR}
 @keyframes stcPopG{0%{transform:none}14%{transform:scale(1.06);box-shadow:0 0 0 5px #2fc48d,0 0 24px 8px rgba(47,196,141,.8)}60%{transform:none;box-shadow:0 0 0 5px #2fc48d,0 0 24px 8px rgba(47,196,141,.8)}100%{transform:none}}
 @keyframes stcPopR{0%,30%{transform:none}6%,18%{transform:translateX(-5px)}12%,24%{transform:translateX(5px)}8%,60%{box-shadow:0 0 0 5px #f0557a,0 0 24px 8px rgba(240,85,122,.75)}100%{transform:none}}
+/* 外框不要模糊效果，視窗才會以螢幕為準、浮在正中間 */
+#app{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fixed.inset-0.items-end{align-items:center!important;padding-top:.75rem!important;padding-bottom:.75rem!important}
+.fixed.inset-0{margin:0!important}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
