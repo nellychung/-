@@ -2160,8 +2160,8 @@
             <div v-if="!cardMates.length" class="ph-note">現在沒有別的同學有卡片</div>
             <template v-if="cardMate"><div>{{ cardMate.seatNumber }} 號 {{ cardMate.name }} 的卡片</div>
               <button v-for="(c, i) in cardMate.cards" :key="i" class="ph-note cd" :class="{ on: cardTr.b === i }" :aria-pressed="cardTr.b === i" @click="cardTr.b = i; cardTr.bName = c.name">{{ c.name }}</button>
-              <div v-if="!(cardMate.cards || []).length">沒有卡片，只能送給對方</div></template>
-            <div class="ph-row ph-t"><button class="hwp-btn mint" :disabled="!cardMate || cardTr.b < 0" @click="cardSwap(false)">確認交換</button><button v-if="teacherMode" class="hwp-btn" :disabled="!cardMate" @click="cardSwap(true)">送給對方</button><button class="hwp-btn" @click="cardTr = null">取消</button></div>
+              <div v-if="!(cardMate.cards || []).length">現在沒有卡片了</div></template>
+            <div class="ph-row ph-t"><button class="hwp-btn mint" :disabled="!cardMate || cardTr.b < 0" @click="cardSwap">確認交換</button><button class="hwp-btn" @click="cardTr = null">取消</button></div>
           </div>
           <div v-else class="ph-info">
             <div class="ph-name">{{ getPetName(houseStu) }}　Lv.{{ houseLv.level }}</div>
@@ -4151,7 +4151,7 @@ const __app = createApp({
     },
     houseStu() { return this.houseId !== null ? this.students.find(s => s.id === this.houseId) || null : null; },
     cardMate() { return this.cardTr ? this.students.find(s => s.id === this.cardTr.bId) || null : null; },
-    cardMates() { return this.studentsBySeatNo.filter(s => s.id !== this.houseId && (this.teacherMode || (s.cards || []).length)); },
+    cardMates() { return this.studentsBySeatNo.filter(s => s.id !== this.houseId && (s.cards || []).length); },
     houseLv() { return this.getStudentLevelData(this.houseStu ? this.houseStu.score : 0); },
     housePts() { return Number(((this.daily.days[this.todayK] || {}).pts || {})[this.houseId]) || 0; },
     houseHw() { const s = this.houseStu; return s ? this.homeworkList.filter(h => !this.hwIsFuture(h)).slice().reverse().map((h, i) => [h, this.hwState(s, h) === 'd' ? 1 : 0, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]) : []; },
@@ -6842,20 +6842,17 @@ const __app = createApp({
       this.saveData(); this.houseTouch();
       this.notify(`${me.seatNumber} 號 ${me.name}\n使用了【${c.name}】`);
     },
-    // 交換卡片：跟交換寶可夢一樣，選好雙方後確認一次就完成；單送只有教師版可以
-    async cardSwap(gift) {
+    // 交換卡片：跟交換寶可夢一樣，選好雙方後確認一次就完成
+    async cardSwap() {
       const t = this.cardTr; if (!t) return;
-      const ask = this.students.find(s => s.id === t.bId), me = this.houseStu; if (!ask || !me || (!gift && t.b < 0)) return;
-      if (!(await this.askConfirm(gift ? `${me.name} 的【${t.aName}】\n送給 ${ask.name}\n確定嗎？` : `${me.name} 的【${t.aName}】\n換\n${ask.name} 的【${t.bName}】\n確定交換嗎？`))) return;
+      const ask = this.students.find(s => s.id === t.bId), me = this.houseStu; if (!ask || !me || t.b < 0) return;
+      if (!(await this.askConfirm(`${me.name} 的【${t.aName}】\n換\n${ask.name} 的【${t.bName}】\n確定交換嗎？`))) return;
       const A = this.students.find(s => s.id === me.id), B = this.students.find(s => s.id === t.bId);   // 確認時可能剛好雲端同步，重新找一次
-      const ca = A && (A.cards || [])[t.a], cb = B && !gift ? (B.cards || [])[t.b] : null;
-      if (!ca || ca.name !== t.aName || !B || (!gift && (!cb || cb.name !== t.bName))) { this.cardTr = null; this.notify('卡片剛剛有變動，請重新選一次'); return; }
-      A.cards.splice(t.a, 1);
-      if (cb) { B.cards.splice(t.b, 1); A.cards.push(cb); }
-      if (!B.cards) B.cards = [];
-      B.cards.push(ca);
-      this.addLog(A.name, gift ? `送卡片給 ${B.name}：${ca.name}` : `與 ${B.name} 交換卡片：${ca.name} ⇄ ${cb.name}`, 0);
-      this.saveData(); this.cardTr = null; this.showToast(gift ? '送出了！' : '交換完成！'); this.houseTouch();
+      const ca = A && (A.cards || [])[t.a], cb = B && (B.cards || [])[t.b];
+      if (!ca || ca.name !== t.aName || !cb || cb.name !== t.bName) { this.cardTr = null; this.notify('卡片剛剛有變動，請重新選一次'); return; }
+      A.cards.splice(t.a, 1); B.cards.splice(t.b, 1); A.cards.push(cb); B.cards.push(ca);
+      this.addLog(A.name, `與 ${B.name} 交換卡片：${ca.name} ⇄ ${cb.name}`, 0);
+      this.saveData(); this.cardTr = null; this.showToast('交換完成！'); this.houseTouch();
     },
     houseClose() { this.cardTr = null; this.giftFromLunch = false; clearTimeout(this._hsT); clearTimeout(this._hsA); clearInterval(this._hsC); this.houseEnd = 0; this.houseId = null; },
     // 兌換完倒數幾秒自動關；中途再點畫面就重新數，確認視窗或選寵物開著時先停住
