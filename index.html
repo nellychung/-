@@ -405,7 +405,9 @@
 .hwp-k .n,.hwp-c.n{background:var(--no)}.hwp-k .f,.hwp-c.f{background:var(--fix)}.hwp-k .d{background:var(--ok)}
 .hwp-cards{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));padding-top:4px}
 .hwp-card{display:flex;flex-direction:column;gap:10px}
-.hwp-box.hwt0{background:#dcecff}.hwp-box.hwt1{background:#e6dcff}.hwp-box.hwt2{background:#ffe3cc}.hwp-box.hwt3{background:#d3f2f6}.hwp-box.hwt4{background:#efe3cf}.hwp-box.hwt5{background:#f3dcf5}.hwp-box.hwt6{background:#e2e8f0}.hwp-box.hwt7{background:#eaf1c9}
+/* 淡淡的水玉：圓點用白色半透明，疊在各類別底色上 */
+.hwp-box[class*="hwt"]{background-image:radial-gradient(rgba(255,255,255,.65) 5px,transparent 5.5px),radial-gradient(rgba(255,255,255,.65) 5px,transparent 5.5px);background-size:34px 34px;background-position:0 0,17px 17px}
+.hwp-box.hwt0{background-color:#dcecff}.hwp-box.hwt1{background-color:#e6dcff}.hwp-box.hwt2{background-color:#ffe3cc}.hwp-box.hwt3{background-color:#d3f2f6}.hwp-box.hwt4{background-color:#efe3cf}.hwp-box.hwt5{background-color:#f3dcf5}.hwp-box.hwt6{background-color:#e2e8f0}.hwp-box.hwt7{background-color:#eaf1c9}
 .hwp-t{font-size:23px;line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:0}
 .hwp-nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 6px;justify-items:center;padding:4px 0}
 .hwp .hwb{position:relative;width:100%;max-width:52px;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-bottom-width:6px;border-radius:50%;box-shadow:none;color:var(--ink);font-size:clamp(15px,1.7vw,21px);line-height:1;font-weight:400;padding:0;display:grid;place-items:center}
