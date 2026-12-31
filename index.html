@@ -2739,8 +2739,9 @@ function pkWeekDays(mon, n) {
   for (let i = 0; i < n; i++) { const x = new Date(y, m - 1, d + i); out.push(x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate())); }
   return out;
 }
+const PK_RAINBOW = 'https://www.youtube.com/watch?v=-GcCb6d6PIA';
 function pkDailyDefaults() {
-  return { settings: { breakOn: true, breaks: [{ s: '09:20', e: '09:30' }, { s: '10:10', e: '10:30' }, { s: '11:10', e: '11:20' }, { s: '14:10', e: '14:20' }, { s: '15:00', e: '15:20' }], lateTime: '07:50', lunchTime: '12:30', videoUrl: '', gargleSec: 60, brushSec: 180, boardMode: 'board', boardCells: {}, boardDate: '', boardZhuyin: true, boardCols: 8, boardNum: true, photoRev: 0, alarms: {}, weekly: pkWeeklyDefaults(), limited: { on: false, name: '限定寶可夢', rate: 5, shinyRate: 10, shinyRotate: true, pool: [], shinyPool: [] } }, days: {}, weekly: {} };
+  return { settings: { breakOn: true, breaks: [{ s: '09:20', e: '09:30' }, { s: '10:10', e: '10:30' }, { s: '11:10', e: '11:20' }, { s: '14:10', e: '14:20' }, { s: '15:00', e: '15:20' }], lateTime: '07:50', lunchTime: '12:30', videoUrl: PK_RAINBOW, vidRb: 1, gargleSec: 60, brushSec: 180, boardMode: 'board', boardCells: {}, boardDate: '', boardZhuyin: true, boardCols: 8, boardNum: true, photoRev: 0, alarms: {}, weekly: pkWeeklyDefaults(), limited: { on: false, name: '限定寶可夢', rate: 5, shinyRate: 10, shinyRotate: true, pool: [], shinyPool: [] } }, days: {}, weekly: {} };
 }
 // 把一段文字拆成黑板上的「格」：連續 1~3 個數字放同一格、國字連同讀音選擇碼（IVS）放同一格
 function pkBoardTokens(text) {
@@ -2758,7 +2759,8 @@ function pkBoardTokens(text) {
 function pkNormDaily(d) {
   const b = pkDailyDefaults();
   if (!d || typeof d !== 'object' || Array.isArray(d)) return b;
-  return { settings: { ...b.settings, ...(d.settings || {}) }, days: (d.days && typeof d.days === 'object') ? d.days : {}, weekly: (d.weekly && typeof d.weekly === 'object' && !Array.isArray(d.weekly)) ? d.weekly : {} };
+  const old = d.settings && !d.settings.vidRb ? { videoUrl: PK_RAINBOW, vidRb: 1 } : {};
+  return { settings: { ...b.settings, ...(d.settings || {}), ...old }, days: (d.days && typeof d.days === 'object') ? d.days : {}, weekly: (d.weekly && typeof d.weekly === 'object' && !Array.isArray(d.weekly)) ? d.weekly : {} };
 }
 function pkYT(u) {
   u = String(u || '').trim();
