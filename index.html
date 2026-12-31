@@ -713,6 +713,8 @@
 .sc-pet.king .sc-crown{width:52%;top:-24%;z-index:3;filter:drop-shadow(0 0 4px #ffb300)}.sc-pet.king .sc-gloom{top:-8%;left:88%;width:46%}.sc-pet.king .sc-say{left:78%;top:4px}.sc-pet.king .sc-no{background:#ffd54f}
 .sc-pet.king:not(.today) .sc-body::before{left:-10%;right:-10%;bottom:-10%;height:32%;background:radial-gradient(closest-side,rgba(255,193,7,.95),rgba(255,226,130,.6) 60%,transparent)}
 @media(prefers-reduced-motion:reduce){.sc-king{animation:none}}
+/* 全班座號：第幾階段的牌子 */
+.stc-stg{display:flex;justify-content:center;position:relative;z-index:3;margin:-7px 0 1px}.stc-stg i{font-style:normal;font-weight:400;font-size:clamp(14px,16cqi,18px);line-height:1.25;border:2px solid var(--ink);border-radius:99px;padding:0 9px;white-space:nowrap}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -943,7 +945,8 @@
                 </span>
                 <span v-if="getPetDeco(student)" class="pet-orbit" style="--r:calc(var(--ps) * .5 + 3px)"><span v-for="a in [0, 120, 240]" :key="a" class="pet-orbit-dot" :style="{ '--a': a + 'deg' }"><i>{{ getPetDeco(student) }}</i></span></span>
               </span>
-              <span class="stc-row"><span>{{ getPetName(student) }}</span><i v-if="getStudentLevelData(student.score).level >= 1" :class="stageClass(student)">{{ getStageName(student).replace(/\s/g, '').replace('(最終形態)', '').replace(/^第(\d+)階段$/, '$1階') }}</i></span>
+              <span v-if="getStudentLevelData(student.score).level >= 1" class="stc-stg"><i :class="stageClass(student)">{{ getStageName(student).replace(/\s/g, '').replace('(最終形態)', '') }}</i></span>
+              <span class="stc-row"><span>{{ getPetName(student) }}</span></span>
               <span class="stc-row"><span>Lv.{{ getStudentLevelData(student.score).level }}</span><span>{{ student.score }} 分</span></span>
               <span class="stc-bar" title="升級進度"><i :class="{ almost: getStudentLevelData(student.score).progressPercent >= 80 && getStudentLevelData(student.score).level < 100 }" :style="{ width: getStudentLevelData(student.score).progressPercent + '%' }"></i></span>
             </button>
