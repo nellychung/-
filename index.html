@@ -716,6 +716,17 @@
 /* 全班座號：第幾階段的牌子 */
 .stc-row .stc-stg{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-width:1.5px;border-style:solid;border-radius:99px;font-weight:400;font-size:13px;line-height:1}
 @container (max-width:118px){.stc-row{font-size:12px;letter-spacing:-.3px}}
+/* 加減分特效：整張卡片變色，中間跳出大牌子 */
+.stc-fx.animate-float-num{animation:stcFx 1.6s ease-out forwards;text-shadow:none}
+.stc-fx b{border:3.5px solid var(--ink);border-bottom-width:7px;border-radius:20px;background:#2fc48d;color:#fff;font-size:clamp(34px,38cqi,56px);line-height:1.15;padding:0 .32em;-webkit-text-stroke:1.5px #fff}.stc-fx.bad b{background:#f0557a}
+.stc-fx span{position:relative;z-index:1;margin-bottom:-5px;background:#fffdf8;color:var(--ink);border-color:var(--ink)}
+.grm .stc-fx b{font-size:30px;border-width:3px;border-bottom-width:5px;border-radius:14px}
+@keyframes stcFx{0%{opacity:0;transform:translate(-50%,-30%) scale(.3)}14%{opacity:1;transform:translate(-50%,-55%) scale(1.25)}26%{transform:translate(-50%,-50%) scale(.95)}34%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-95%) scale(.9)}}
+.stc.flash-green::after,.stc.flash-red::after,.grm.flash-green::after,.grm.flash-red::after{content:"";position:absolute;inset:0;z-index:20;border-radius:14px;pointer-events:none;background:rgba(94,222,170,.6);animation:stcTint 1.5s ease-out forwards}.stc.flash-red::after,.grm.flash-red::after{background:rgba(255,120,150,.55)}
+@keyframes stcTint{0%{opacity:0}12%,55%{opacity:1}100%{opacity:0}}
+.stc.flash-green,.stc.flash-red{z-index:5;animation:stcPopG 1.5s ease-out}.stc.flash-red{animation-name:stcPopR}
+@keyframes stcPopG{0%{transform:none}14%{transform:scale(1.06);box-shadow:0 0 0 5px #2fc48d,0 0 24px 8px rgba(47,196,141,.8)}60%{transform:none;box-shadow:0 0 0 5px #2fc48d,0 0 24px 8px rgba(47,196,141,.8)}100%{transform:none}}
+@keyframes stcPopR{0%,30%{transform:none}6%,18%{transform:translateX(-5px)}12%,24%{transform:translateX(5px)}8%,60%{box-shadow:0 0 0 5px #f0557a,0 0 24px 8px rgba(240,85,122,.75)}100%{transform:none}}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -5597,7 +5608,7 @@ const __app = createApp({
       const animObj = student.anim;
       setTimeout(() => {
         if (student.anim === animObj) student.anim = null;
-      }, tag ? 1900 : 1000);
+      }, tag ? 1900 : 1600);
 
       this.addLog(student.name, `${reason} (${diff > 0 ? '+' + diff : diff})`, diff, tmp);
       // 每週任務／友你真好用的統計：每天每人的淨得分、作業完成數
@@ -6186,7 +6197,7 @@ const __app = createApp({
     quickPlus(student, val) {
       const now = Date.now();
       this._cool = this._cool || {};
-      if (this._cool[student.id] && now - this._cool[student.id] < 1500) return;   // 防誤觸連按
+      if (this._cool[student.id] && now - this._cool[student.id] < 1500) { this.showToast(`${student.seatNumber} 號剛剛按過了，這一下沒有算`); return; }   // 防誤觸連按
       this._cool[student.id] = now;
       this.playPM(val > 0);
       this.addScore(student, val);
