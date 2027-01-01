@@ -811,7 +811,7 @@
 .hwk .hwp-x{position:absolute;right:9px;top:9px;background:#fffdf8;border:2.5px solid var(--ink);width:34px;height:34px}
 .hwk .hwp-nums{width:100%;gap:7px 5px;padding:0}
 .hwk .hwb{max-width:50px;border:2.5px solid var(--ink);border-bottom-width:4.5px;border-radius:50%}
-@container hwk (min-width:520px){.hwk .hwp-nums{grid-template-columns:repeat(14,minmax(0,1fr))}}
+.hwk .hwp-nums{grid-template-columns:repeat(10,minmax(0,1fr))}
 .hwk .hwb.hwc-d{background:#dff7ea}
 .hwk .hwb.hwc-n{background:#ff9fb4}
 .hwk .hwb.hwc-f{background:#ffd75e}
@@ -826,13 +826,18 @@
 .hwp .hwp-k i.n{background:#ff9fb4}.hwp .hwp-k i.f{background:#ffd75e}.hwp .hwp-k i.d{background:#dff7ea}
 /* 動物浮水印：圖墊在座號後面，不另外佔位置 */
 .hwp-box.hwk,.hwp-box.hwk.fold{background-size:0 0,0 0;isolation:isolate}
-.hwk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background-image:inherit;background-repeat:no-repeat;background-size:0 0,440px auto;background-position:0 0,right -24px bottom;opacity:.62;pointer-events:none}
+.hwk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background-image:inherit;background-repeat:no-repeat;background-size:0 0,500px auto;background-position:0 0,right -4px bottom;opacity:.62;pointer-events:none}
 .hwk.fold::before{background-size:0 0,300px auto;background-position:0 0,right 40px bottom;opacity:.6}
 .hwk .hwp-foot{min-height:0;padding:0;flex-direction:row;align-items:center}
 .hwk-say::before,.hwk-say::after{display:none}
 .hwk .hwp-x{z-index:1}
 @media(max-width:640px){.hwk::before{background-size:0 0,430px auto;background-position:0 0,right -6px bottom}.hwk .hwp-foot{padding:0}}
 .hwk-say{order:0;margin-left:0}.hwp-cards{align-items:start}
+/* 座號加大、拉開，比較不會誤按；手機改成高一點的圓角按鈕 */
+.hwp-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,580px),1fr))}
+.hwk .hwp-nums{gap:10px 5px}
+.hwk .hwb{max-width:66px;font-size:clamp(19px,2vw,27px)}
+@media(max-width:640px){.hwk .hwp-nums{gap:9px 4px}.hwk .hwb{aspect-ratio:auto;height:46px;border-radius:14px;font-size:18px}}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -4401,6 +4406,7 @@ const __app = createApp({
       try { if (localStorage.getItem('pk_offlineReady')) return; localStorage.setItem('pk_offlineReady', '1'); } catch (e) {}
       this.showToast(ev.detail && ev.detail.missing ? '離線包已存好（有 ' + ev.detail.missing + ' 張圖之後連網再補）' : '✅ 離線包已存好，沒有網路也能使用');
     });
+    if (!this.parentMode) { this.keepLoad(); window.addEventListener('pagehide', () => this.keepSave()); }
     this.updateClock();
     setInterval(this.updateClock, 1000);
     setInterval(() => this.tickTimers(), 250);
@@ -4500,6 +4506,20 @@ const __app = createApp({
       return (r.leave[st.id] ? 'off' : a ? (a.late ? 'late' : 'ok') : 'wait') + (this.arrHop[st.id] ? ' hop' : '');
     },
     // 平日 7:30 換到早自修、12:00 換到午餐；每個時段只換一次，之後老師可以自由切換
+    // 重新整理後留在原本那一頁；已經自動切過的時段不再切一次（只記在這個分頁，隔天重來）
+    keepSave() {
+      const v = JSON.stringify({ d: this.todayK, tab: this.currentTab, view: this.viewMode, full: this.sceneFull, set: this.setPage, brk: this._brk || '', fired: this._tabFired || '' });
+      if (v === this._kept) return;
+      this._kept = v; try { sessionStorage.setItem('pk_keep', v); } catch (e) {}
+    },
+    keepLoad() {
+      let k = null; try { k = JSON.parse(sessionStorage.getItem('pk_keep')); } catch (e) {}
+      if (!k || k.d !== pkTodayKey()) return;
+      this._brk = k.brk || ''; this._tabFired = k.fired || '';
+      if (this.visiblePages.some(p => p.id === k.tab)) this.currentTab = k.tab;
+      if (['scene', 'all', 'grouped'].includes(k.view)) { this.viewMode = k.view; this.sceneFull = k.view === 'scene' && !!k.full; }
+      this.setPage = k.set || '';
+    },
     checkTabTimes(mins) {
       const g = this.daily.settings, mm = t => (+t.slice(0, 2)) * 60 + (+t.slice(3, 5));
       const s = [[g.morningOn !== false ? mm(g.morningTime || '07:30') : -99, 'morning'], [g.noonOn !== false ? mm(g.noonTime || '12:00') : -99, 'lunch']].filter(x => mins >= x[0] && mins < x[0] + 30).sort((a, b) => b[0] - a[0])[0];
@@ -5328,7 +5348,7 @@ const __app = createApp({
       this.clockTs = now.getTime();
       this.todayK = pkTodayKey();
       // 午餐播放與鬧鐘：只在這台有開「自動執行」、週一到週五才會動作
-      if (!this.parentMode) { this.checkPages(now); if (this.lunchAuto) this.checkTimedEvents(now); }
+      if (!this.parentMode && this._ready) { this.checkPages(now); if (this.lunchAuto) this.checkTimedEvents(now); this.keepSave(); }
       if (!this.parentMode && this._ready) { this.checkFriendAuto(now); this.checkFriendPopup(); this.checkLeave(now); }
     },
 
