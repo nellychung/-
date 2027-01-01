@@ -733,11 +733,12 @@
 .fixed.inset-0{margin:0!important}
 .sc-owe{position:relative;flex:none;height:var(--oh);width:100%;padding:0;border:4px solid var(--ink);border-bottom-width:8px;border-radius:22px;background:#fffdf8;color:inherit;font:inherit;text-align:left}
 .so-in{position:absolute;inset:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:.22em .9em;padding:2px 14px;font-size:38px;line-height:1.2}
-.so-hw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.16em .35em}.so-n{font-weight:900;font-size:.8em}.so-r{display:inline-flex;flex-wrap:wrap;gap:.16em;align-items:center;border:2.5px solid var(--ink);border-radius:16px;padding:.08em .35em}.so-r.rs{background:#ffc6d3}.so-r.fx{background:#ffeab0}.so-r span{font-size:.62em;margin-right:.15em;white-space:nowrap}.so-r b{padding:0 .22em;min-width:1.45em;text-align:center;background:#fffdf8;border:2px solid var(--ink);border-radius:999px;line-height:1.15}
+.so-hw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.16em .35em}.so-n{font-weight:900;font-size:.8em}.so-r{display:inline-flex;flex-wrap:wrap;gap:.16em;align-items:center;border:2.5px solid var(--ink);border-radius:16px;padding:.08em .35em}.so-r.rs{background:#ffc6d3}.so-r.fx{background:#ffeab0}.so-r b{padding:0 .22em;min-width:1.45em;text-align:center;background:#fffdf8;border:2px solid var(--ink);border-radius:999px;line-height:1.15}
 .sc-wrap.side:not(.full) .sc{height:max(300px,calc(100vh - var(--hd,134px) - 185px - var(--oh)))!important}
 @container (max-width:1199px){.sc-pet{--w:clamp(32px,min(3.9cqw,10.5cqh),124px)}.sc-pet::after{content:"";position:absolute;inset:-5px -7px}.sc-no{font-size:clamp(13px,1.55cqw,18px)}}
 @media(max-width:640px){.sc-wrap:not(.full) .sc-owe{height:auto}.sc-wrap:not(.full) .so-in{position:static;padding:7px 9px;overflow:visible}.sc-wrap.side:not(.full) .sc{height:max(400px,min(132vw,66vh))!important}}
 .sc-hwc{position:absolute;left:50%;top:13%;z-index:215;transform:translateX(-50%);max-width:92%;width:max-content;text-align:center;border:4px solid var(--ink);border-bottom-width:9px;border-radius:26px;background:#c9f2e2;padding:6px 26px 9px;font-size:clamp(22px,3.3cqw,54px);line-height:1.35;pointer-events:none;animation:scHwc .45s cubic-bezier(.3,1.6,.5,1)}.sc-hwc b{display:inline-block;color:#fff;background:#138a55;border-radius:999px;padding:0 .45em;line-height:1.25}@keyframes scHwc{0%{transform:translateX(-50%) scale(.5);opacity:0}}
+.rec-n{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.rec-n input{width:3.4em;text-align:center;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf8;color:inherit;font:inherit;padding:0 2px;appearance:textfield;-moz-appearance:textfield}.rec-n input::-webkit-inner-spin-button{appearance:none;margin:0}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -943,7 +944,7 @@
               <button v-if="teacherMode" class="hwp-btn" :class="recPanel ? 'sun' : ''" :aria-expanded="recPanel" @click="recPanel = !recPanel; scenePanel = false">扣下課</button>
               <button v-if="teacherMode" class="hwp-btn" :class="scenePanel ? 'sun' : ''" :aria-expanded="scenePanel" @click="scenePanel = !scenePanel; recPanel = false">活動開關</button>
               <div v-if="recPanel && teacherMode" class="sc-panel sc-stu">
-                <div class="sc-row sc-step"><button class="hwp-btn" @click="recStep(-1)" :disabled="recSet <= 1" aria-label="少一節">－</button><span>扣 {{ recSet }} 節</span><button class="hwp-btn" @click="recStep(1)" :disabled="recSet >= 20" aria-label="多一節">＋</button></div>
+                <div class="sc-row sc-step"><button class="hwp-btn" @click="recStep(-1)" :disabled="recSet <= 1" aria-label="少一節">－</button><label class="rec-n">扣 <input type="number" inputmode="numeric" min="1" :value="recSet" aria-label="扣幾節" @focus="$event.target.select()" @change="recTo($event)" /> 節</label><button class="hwp-btn" @click="recStep(1)" aria-label="多一節">＋</button></div>
                 <div class="hwp-tip">點座號就扣，再點一次取消</div>
                 <div class="sc-pick"><button v-for="st in studentsBySeatNo" :key="st.id" :class="{ rs: recLeft[st.id] }" :aria-label="st.seatNumber + ' 號 ' + st.name" @click="toggleRecess(st)">{{ st.seatNumber }}<small v-if="recLeft[st.id]">{{ recLeft[st.id] }}節</small></button></div>
               </div>
@@ -955,8 +956,8 @@
           </div>
           <aside v-if="sceneOwe.length" class="sc-owe zy" aria-label="作業小提醒"><div class="so-in" :ref="oweFit">
             <div v-for="g in sceneOwe" :key="g.id" class="so-hw"><b class="so-n">{{ g.title }}</b>
-              <span v-if="g.n.length" class="so-r rs"><span>還沒交</span><b v-for="s in g.n" :key="s">{{ s }}</b></span>
-              <span v-if="g.f.length" class="so-r fx"><span>要訂正</span><b v-for="s in g.f" :key="s">{{ s }}</b></span>
+              <span v-if="g.n.length" class="so-r rs" role="group" aria-label="還沒交"><b v-for="s in g.n" :key="s">{{ s }}</b></span>
+              <span v-if="g.f.length" class="so-r fx" role="group" aria-label="要訂正"><b v-for="s in g.f" :key="s">{{ s }}</b></span>
             </div>
           </div></aside>
         </div>
@@ -981,7 +982,7 @@
             </button>
             <div class="stc-btn">
               <button class="gx" @pointerdown="plusDown(student)" @pointerup="plusUp(student)" @pointerleave="plusAbort" @pointercancel="plusAbort" @click.stop @contextmenu.prevent title="按一下 +1；長按可輸入多分">+1</button>
-              <button v-if="teacherMode" class="gx no" @click.stop="quickPlus(student, -1)">−1</button>
+              <button class="gx no" @click.stop="quickPlus(student, -1)">−1</button>
             </div>
           </div>
         </div>
@@ -1323,7 +1324,7 @@
         <div v-if="!seekGroups.length" class="hwp-box text-center text-xl">今天還沒有作業</div>
         <div class="hwp-find">
           <div v-for="g in seekGroups" :key="g.hw.id" class="hwp-box" :class="g.miss.length || g.fix.length ? '' : 'done'">
-            <div class="hwp-row"><span class="hwp-t zy">{{ g.hw.title }}</span><span v-if="!g.miss.length && !g.fix.length" class="text-2xl">全部完成</span></div>
+            <div class="hwp-row"><span class="hwp-t zy">{{ g.hw.title }}</span><span v-if="g.wip">老師還在改</span><span v-else-if="!g.miss.length && !g.fix.length" class="text-2xl">全部完成</span></div>
             <div v-if="g.miss.length" class="hwp-line"><span>還沒交</span><div class="hwp-row"><span v-for="n in g.miss" :key="n" class="hwp-ball" style="background:var(--no)">{{ n }}</span></div></div>
             <div v-if="g.fix.length" class="hwp-line"><span>要訂正</span><div class="hwp-row"><span v-for="n in g.fix" :key="n" class="hwp-ball" style="background:var(--fix)">{{ n }}</span></div></div>
           </div>
@@ -1383,7 +1384,7 @@
             <section v-for="hw in shownHw" :key="hw.id" class="hwp-box hwp-card" :class="'hwt' + hwTint(hw)">
               <div class="flex items-start gap-1"><h3 class="hwp-t zy">{{ hw.title }}</h3><button @click="removeHomework(hw.id)" class="hwp-x" :aria-label="'刪除 ' + hw.title">✕</button></div>
               <div class="hwp-row">
-                <button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="hwp-btn s sky">{{ hwMd(hw) || '設日期' }}</button>
+                <button v-if="hw.gradeDay === todayK && hwCount(hw, 'n') + hwCount(hw, 'f')" class="hwp-btn s" :class="hw.graded ? 'mint' : 'sun'" :aria-pressed="!!hw.graded" @click="hwGraded(hw)">{{ hw.graded ? '已改好' : '改好了' }}</button><button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="hwp-btn s sky">{{ hwMd(hw) || '設日期' }}</button>
                 <button @click="hwCfgId = hw.id" title="修改訂正期限" class="hwp-btn s">訂正期限 {{ hwDaysText(hw) }}</button>
                 <span v-if="hwIsFuture(hw)" class="hwp-tip">尚未到日期，學生看不到</span>
               </div>
@@ -1392,7 +1393,7 @@
                         @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim && hwFx[st.id + '|' + hw.id]" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="hwp-pre">{{ hwPrevN(st, hw) }}</i></button>
               </div>
               <div class="hwp-row hwp-foot">
-                <span>{{ hwCount(hw, 'n') + hwCount(hw, 'f') ? '還有 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) + ' 位沒完成' : '全部完成' }}</span>
+                <span>{{ hwWip(hw) && hwCount(hw, 'n') + hwCount(hw, 'f') ? '還在改，先不算欠' : hwCount(hw, 'n') + hwCount(hw, 'f') ? '還有 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) + ' 位沒完成' : '全部完成' }}</span>
                 <button v-if="hwCount(hw, 'n')" @click="batchSetHwStatus(hw.id)" class="hwp-btn s mint">未交的全部完成 +2</button>
               </div>
             </section>
@@ -2057,7 +2058,7 @@
           <button class="pip-b" :class="{ rs: pipMode === 'recess' }" :aria-pressed="pipMode === 'recess'" @click="pipTo('recess')">扣下課</button>
         </div>
         <div v-if="pipMode === 'hw'" class="pip-row"><select class="pip-sel" :value="pipHw ? pipHw.id : ''" @change="pipHwId = $event.target.value" aria-label="選作業"><option v-if="!activeHw.length" value="">目前沒有作業</option><option v-for="h in activeHw" :key="h.id" :value="h.id">{{ h.title }}</option></select></div>
-        <div v-if="pipMode === 'recess'" class="pip-row"><button class="pip-b" @click="recStep(-1)" :disabled="recSet <= 1" aria-label="少一節">−</button><span>扣 {{ recSet }} 節</span><button class="pip-b" @click="recStep(1)" :disabled="recSet >= 20" aria-label="多一節">＋</button></div>
+        <div v-if="pipMode === 'recess'" class="pip-row"><button class="pip-b" @click="recStep(-1)" :disabled="recSet <= 1" aria-label="少一節">−</button><label class="rec-n">扣 <input type="number" inputmode="numeric" min="1" :value="recSet" aria-label="扣幾節" @focus="$event.target.select()" @change="recTo($event)" /> 節</label><button class="pip-b" @click="recStep(1)" aria-label="多一節">＋</button></div>
         <div v-if="pipPicked" class="pip-row pip-pick"><b>{{ pipPicked.seatNumber }}</b><span>{{ pipPicked.name }}</span><button class="pip-b plus" @click="pipPickPlus()">＋1</button><button class="pip-b" aria-label="關閉抽籤結果" @click="pipClearPick()">✕</button></div>
         <div class="pip-strip">
           <button v-for="st in seatStudents" :key="st.id" class="pip-cell" :class="pipCls(st)" :aria-label="st.seatNumber + ' 號 ' + st.name" @click="pipTap(st)">{{ st.seatNumber }}<span v-if="st.anim" :key="st.anim.key" class="pip-float animate-float-num" :class="st.anim.type === '+1' ? 'p' : 'm'">{{ st.anim.label }}</span></button>
@@ -2206,8 +2207,8 @@
               <b>徽章</b><div v-if="(houseStu.badges || []).length" class="ph-row"><span v-for="g in badgeGroups(houseStu.badges)" :key="g.name" class="ph-tag">{{ g.icon }} {{ g.name }}<template v-if="g.n > 1"> ×{{ g.n }}</template></span></div><div v-else>還沒有徽章</div>
             </template>
             <template v-else-if="houseTab === 'hw'">
-              <div v-if="!houseHw.length">沒有作業</div><div v-else-if="!houseOwe.length" class="ph-note ok">作業全部完成！</div>
-              <div v-for="h in houseHw" :key="h.id" class="ph-note ph-hw" :class="{ n: 'rs', f: 'fx', d: 'ok' }[hwState(houseStu, h)]"><span>{{ h.title }}</span><span>{{ { n: '還沒交', f: '要訂正', d: '完成' }[hwState(houseStu, h)] }}</span></div>
+              <div v-if="!houseHw.length">沒有作業</div><div v-else-if="!houseOwe.length && !houseHw.some(h => hwWip(h) && hwState(houseStu, h) !== 'd')" class="ph-note ok">作業全部完成！</div>
+              <div v-for="h in houseHw" :key="h.id" class="ph-note ph-hw" :class="hwWip(h) && hwState(houseStu, h) !== 'd' ? '' : { n: 'rs', f: 'fx', d: 'ok' }[hwState(houseStu, h)]"><span>{{ h.title }}</span><span>{{ hwWip(h) && hwState(houseStu, h) !== 'd' ? '老師還在改' : { n: '還沒交', f: '要訂正', d: '完成' }[hwState(houseStu, h)] }}</span></div>
             </template>
             <template v-else-if="houseTab === 'egg'">
               <div>{{ limitedActive ? '一定會抽到特權卡，還有機會抽到限定寶可夢' : '一定會抽到特權卡' }}</div>
@@ -4175,7 +4176,7 @@ const __app = createApp({
       this.students.forEach(s => {
         let n = Number(s.recess) || 0; if (!(n > 0)) return;
         const [d0, t0] = String(s.recAt || nk + ' 23:59').split(' '), d = new Date(d0 + 'T00:00:00');
-        for (let i = 0; i < 200 && n > 0; i++, d.setDate(d.getDate() + 1)) {
+        for (let i = 0; i < 400 && n > 0; i++, d.setDate(d.getDate() + 1)) {
           const k = pkDateKey(d); if (k > nk) break;
           const r = this.daily.days[k] || {}, wd = d.getDay();
           if (wd === 0 || wd === 6 || (r.leave || {})[s.id] || (k !== nk && !Object.keys(r.arrive || {}).length)) continue;
@@ -4191,14 +4192,14 @@ const __app = createApp({
     houseLv() { return this.getStudentLevelData(this.houseStu ? this.houseStu.score : 0); },
     housePts() { return Number(((this.daily.days[this.todayK] || {}).pts || {})[this.houseId]) || 0; },
     houseHw() { const s = this.houseStu; return s ? this.homeworkList.filter(h => !this.hwIsFuture(h)).slice().reverse().map((h, i) => [h, this.hwState(s, h) === 'd' ? 1 : 0, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]) : []; },
-    houseOwe() { const s = this.houseStu; return s ? this.activeHw.filter(h => this.hwState(s, h) !== 'd') : []; },
+    houseOwe() { const s = this.houseStu; return s ? this.activeHw.filter(h => !this.hwWip(h) && this.hwState(s, h) !== 'd') : []; },
     pipHw() { const l = this.activeHw; return l.find(h => h.id === this.pipHwId) || l[l.length - 1] || null; },
     sceneDigOn() { return this.sceneOn('dig'); },
     sceneTop() { const o = {}, m = Math.max(0, ...this.students.map(s => Number(s.score) || 0)); if (m > 0) this.students.forEach(s => { if (Number(s.score) === m) o[s.id] = true; }); return o; },
     sceneToday() { const pts = (this.daily.days[this.todayK] || {}).pts || {}, o = {}, m = Math.max(0, ...this.students.map(s => Number(pts[s.id]) || 0)); if (!(m > 0)) return o; const w = this.students.filter(s => Number(pts[s.id]) === m); if (w.length <= SCENE_CONF.todayMaxTie) w.forEach(s => { o[s.id] = true; }); return o; },
-    sceneOwe() { const lv = this.dayRec.leave, l = this.seatStudents.filter(s => !lv[s.id]), q = (h, k) => l.filter(s => this.hwState(s, h) === k).map(s => s.seatNumber), all = v => l.length > 1 && v.length === l.length ? ['\u5168\u73ed'] : v; return this.activeHw.map(h => ({ id: h.id, title: h.title, n: all(q(h, 'n')), f: all(q(h, 'f')) })).filter(g => g.n.length || g.f.length); },
+    sceneOwe() { const lv = this.dayRec.leave, l = this.seatStudents.filter(s => !lv[s.id]), q = (h, k) => l.filter(s => this.hwState(s, h) === k).map(s => s.seatNumber), all = v => l.length > 1 && v.length === l.length ? ['\u5168\u73ed'] : v; return this.activeHw.filter(h => !this.hwWip(h)).map(h => ({ id: h.id, title: h.title, n: all(q(h, 'n')), f: all(q(h, 'f')) })).filter(g => g.n.length || g.f.length); },
     sceneShow() { return this.currentTab === 'dashboard' && this.viewMode === 'scene'; },
-    sceneAllDone() { return this.currentTab === 'dashboard' && this.viewMode === 'scene' && this.activeHw.length > 0 && !this.sceneOwe.length; },
+    sceneAllDone() { return this.currentTab === 'dashboard' && this.viewMode === 'scene' && this.activeHw.length > 0 && !this.sceneOwe.length && !this.activeHw.some(h => this.hwWip(h)); },
     sceneRestN() { const lv = this.dayRec.leave; return this.students.filter(s => !lv[s.id] && (this.recLeft[s.id] || this.hwOweN(s) > 0)).length; },
     sceneRest() { const v = this.sceneBox, w = v ? Math.min(124, Math.max(v.w < 1200 ? 32 : 38, Math.min(v.w * (v.w < 1200 ? .039 : .054), v.h * (v.w < 1200 ? .105 : .155)))) : 0; return scRest(this.sceneRestN, v ? Math.min(1, w * .62 / (v.h * .074)) : 1); },
     sceneProps() { const R = this.sceneRest; return SCENE_ART.props.filter(p => !R.hit(...scAB(p.x, p.y), .1) && Math.hypot(p.x - R.out[0], p.y - R.out[1]) > 6); },
@@ -4354,7 +4355,7 @@ const __app = createApp({
     activeHw() { return this.homeworkList.filter(h => !this.hwIsOld(h) && !this.hwIsFuture(h)); },
     seekGroups() {
       const icons = ['📕', '📗', '📘', '📙', '📓', '📒', '🍎', '✏️', '📐', '🎨'];
-      const gs = this.activeHw.map((hw, i) => ({
+      const gs = this.activeHw.map((hw, i) => this.hwWip(hw) ? { hw, wip: true, icon: '', miss: [], fix: [] } : ({
         hw, icon: icons[i % icons.length],
         miss: this.seatStudents.filter(s => this.hwState(s, hw) === 'n').map(s => s.seatNumber),
         fix: this.seatStudents.filter(s => this.hwState(s, hw) === 'f').map(s => s.seatNumber)
@@ -6201,7 +6202,7 @@ const __app = createApp({
     checkIdle() { if (this.teacherMode && this.idleMin > 0 && Date.now() - this.lastTouch > this.idleMin * 60000) this.goStudent(); },
 
     // ---------- 主頁 +1／-1：音效、防連按、還原、長按輸入 ----------
-    hwOweN(student) { let n = 0; this.activeHw.forEach(h => { if (this.hwState(student, h) !== 'd') n++; }); return n; },
+    hwOweN(student) { let n = 0; this.activeHw.forEach(h => { if (!this.hwWip(h) && this.hwState(student, h) !== 'd') n++; }); return n; },
     playPM(plus) {
       try {
         if (this.muted) return;
@@ -6222,8 +6223,9 @@ const __app = createApp({
     quickPlus(student, val) {
       const now = Date.now();
       this._cool = this._cool || {};
-      if (this._cool[student.id] && now - this._cool[student.id] < 1500) { this.showToast(`${student.seatNumber} 號剛剛按過了，這一下沒有算`); return; }   // 防誤觸連按
-      this._cool[student.id] = now;
+      const ck = student.id + (val > 0 ? '+' : '-');   // 加錯了馬上按另一個方向可以，不用等
+      if (this._cool[ck] && now - this._cool[ck] < 1500) { this.showToast(`${student.seatNumber} 號剛剛按過了，這一下沒有算`); return; }   // 防誤觸連按
+      this._cool[ck] = now;
       this.playPM(val > 0);
       this.addScore(student, val);
       this.undoBar = { id: student.id, seat: student.seatNumber, delta: val };
@@ -6253,6 +6255,9 @@ const __app = createApp({
     hwDays(hw) { const n = Number(hw && hw.fixDays); return n >= 0 ? n : 0; },
     hwDaysText(hw) { const n = this.hwDays(hw); return n === 0 ? '當天' : n + '天內'; },
     setHwDays(n) { const h = this.homeworkList.find(x => x.id === this.hwCfgId); if (h) { h.fixDays = n; this.saveData(); } this.hwCfgId = ''; },
+    // 今天新輸入的作業：按「改好了」才開始算欠；忘了按，隔天自動開始算
+    hwWip(h) { return !!h.gradeDay && h.gradeDay === this.todayK && !h.graded; },
+    hwGraded(h) { h.graded = !h.graded; this.saveData(); this.showToast(h.graded ? '「' + h.title + '」開始算欠作業' : '「' + h.title + '」還在改，先不算欠'); },
     hwIsFuture(h) { return !!h.date && h.date > pkTodayKey(); },
     hwIsOld(h) { return !!h.date && h.date < this.hwCutoff && !this.students.some(s => this.hwState(s, h) === 'f'); },
     hwState(student, hw) {
@@ -6461,6 +6466,7 @@ const __app = createApp({
         id: 'hw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         title: this.newHomeworkTitle.trim(),
         date: pkTodayKey(),
+        gradeDay: pkTodayKey(),
         fixDays: 0
       });
       this.newHomeworkTitle = '';
@@ -6950,7 +6956,8 @@ const __app = createApp({
       this.saveData();
       this.sceneShowCard(st, on ? `扣下課 ${n} 節，到休息區` : '取消扣下課', '', false);
     },
-    recStep(d) { this.recSet = Math.min(20, Math.max(1, this.recSet + d)); },
+    recStep(d) { this.recSet = Math.min(999, Math.max(1, this.recSet + d)); },
+    recTo(e) { this.recSet = Math.min(999, Math.max(1, Math.round(Number(e.target.value)) || 1)); e.target.value = this.recSet; },
     sceneSad(st) { return !this.dayRec.leave[st.id] && (!!this.recLeft[st.id] || this.hwOweN(st) > 0); },
     sceneRef(el) {
       if (el === (this._sc && this._sc.el)) return;
