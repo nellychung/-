@@ -507,7 +507,7 @@
 @keyframes scCard{from{transform:translate(-50%,40px)}to{transform:translate(-50%,0)}}
 @media(max-width:900px){.sc,.sc-wrap.stu .sc{height:max(420px,min(132vw,74vh))}.sc-no{padding:0 4px;border-width:1.5px}.sc-tools{right:7px;top:7px;gap:4px}.sc-hud{padding:1px 8px}.sc-card{gap:7px;padding:4px 11px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.sc *{animation:none!important}.sc-star{display:none}}
-@media(max-width:640px){.sc-nm{display:none}.sc-no{font-size:13px}.sc-tools .hwp-btn{padding:1px 8px}}
+@media(max-width:640px){.sc-no{font-size:13px}.sc-tools .hwp-btn{padding:1px 8px}}
 .sc-nm{margin-left:.35em}
 .sc-time{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:3px 8px;font-size:19px;font-family:inherit}
 .ph{position:fixed;inset:0;z-index:48;background:rgba(60,45,30,.5);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -731,6 +731,13 @@
 #app{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .fixed.inset-0.items-end{align-items:center!important;padding-top:.75rem!important;padding-bottom:.75rem!important}
 .fixed.inset-0{margin:0!important}
+.sc-owe{position:relative;flex:none;height:var(--oh);width:100%;padding:0;border:4px solid var(--ink);border-bottom-width:8px;border-radius:22px;background:#fffdf8;color:inherit;font:inherit;text-align:left}
+.so-in{position:absolute;inset:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:.22em .9em;padding:2px 14px;font-size:38px;line-height:1.2}
+.so-hw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.16em .35em}.so-n{font-weight:900;font-size:.8em}.so-r{display:inline-flex;flex-wrap:wrap;gap:.16em;align-items:center;border:2.5px solid var(--ink);border-radius:16px;padding:.08em .35em}.so-r.rs{background:#ffc6d3}.so-r.fx{background:#ffeab0}.so-r span{font-size:.62em;margin-right:.15em;white-space:nowrap}.so-r b{padding:0 .22em;min-width:1.45em;text-align:center;background:#fffdf8;border:2px solid var(--ink);border-radius:999px;line-height:1.15}
+.sc-wrap.side:not(.full) .sc{height:max(300px,calc(100vh - var(--hd,134px) - 185px - var(--oh)))!important}
+@container (max-width:1199px){.sc-pet{--w:clamp(32px,min(3.9cqw,10.5cqh),124px)}.sc-pet::after{content:"";position:absolute;inset:-5px -7px}.sc-no{font-size:clamp(13px,1.55cqw,18px)}}
+@media(max-width:640px){.sc-wrap:not(.full) .sc-owe{height:auto}.sc-wrap:not(.full) .so-in{position:static;padding:7px 9px;overflow:visible}.sc-wrap.side:not(.full) .sc{height:max(400px,min(132vw,66vh))!important}}
+.sc-hwc{position:absolute;left:50%;top:13%;z-index:215;transform:translateX(-50%);max-width:92%;width:max-content;text-align:center;border:4px solid var(--ink);border-bottom-width:9px;border-radius:26px;background:#c9f2e2;padding:6px 26px 9px;font-size:clamp(22px,3.3cqw,54px);line-height:1.35;pointer-events:none;animation:scHwc .45s cubic-bezier(.3,1.6,.5,1)}.sc-hwc b{display:inline-block;color:#fff;background:#138a55;border-radius:999px;padding:0 .45em;line-height:1.25}@keyframes scHwc{0%{transform:translateX(-50%) scale(.5);opacity:0}}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -873,7 +880,7 @@
         </div>
 
         <!-- 主頁場景：寶可夢在樂園裡走動、互動；欠作業或訂正的在休息區 -->
-        <div v-if="viewMode === 'scene'" class="hwp sc-wrap" :class="{ full: sceneFull, stu: !teacherMode }">
+        <div v-if="viewMode === 'scene'" class="hwp sc-wrap" :class="{ full: sceneFull, stu: !teacherMode, side: sceneOwe.length }" :style="{ '--oh': 'clamp(' + (sceneOwe.length > 1 ? 104 : 62) + 'px,' + [0, 10.5, 16, 18, 22][Math.min(4, sceneOwe.length)] + 'vh,250px)' }">
           <div class="sc" :ref="sceneRef">
             <div v-for="(c, i) in [[3, 0], [12, -52], [80, -80]]" :key="'c' + i" class="sc-cloud" :style="{ top: c[0] + '%', animationDelay: c[1] + 's' }"><svg viewBox="0 0 120 50"><path d="M20 42a14 14 0 0 1 2-28a22 22 0 0 1 40-4a17 17 0 0 1 28 8a12 12 0 0 1 8 24z" fill="#fff" stroke="#5a4636" stroke-width="2.5"/></svg></div>
             <img v-if="sceneConf.bg" class="sc-ground" :style="sceneBg || { objectFit: 'cover', objectPosition: '50% 40%' }" :src="sceneConf.bg" alt="" />
@@ -930,7 +937,7 @@
                 <path class="sc-lid" d="M14 42q0-22 20-22h32q20 0 20 22z" fill="#dd9556" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/><rect x="42" y="38" width="16" height="16" rx="4" fill="#ffd54f" stroke="#5a4636" stroke-width="3.5"/>
               </svg></span>
               <span v-if="sceneToday[st.id]" class="sc-tstar">今日之星</span>
-              <span class="sc-no">{{ recLeft[st.id] ? '🔒' + recLeft[st.id] + '節 ' : '' }}{{ st.seatNumber }}<span class="sc-nm"> {{ st.name }}</span></span>
+              <span class="sc-no">{{ recLeft[st.id] ? '🔒' + recLeft[st.id] + '節 ' : '' }}{{ st.seatNumber }}</span>
             </button>
             <div class="sc-tools">
               <button v-if="teacherMode" class="hwp-btn" :class="recPanel ? 'sun' : ''" :aria-expanded="recPanel" @click="recPanel = !recPanel; scenePanel = false">扣下課</button>
@@ -943,8 +950,15 @@
               <button class="hwp-btn" @click="sceneFull = !sceneFull">{{ sceneFull ? '縮小' : '放大' }}</button>
               <div v-if="scenePanel && teacherMode" class="sc-panel"><button v-for="g in sceneConf.games" :key="g[0]" class="hwp-btn" :class="sceneOn(g[0]) ? 'mint' : ''" :aria-pressed="sceneOn(g[0])" @click="toggleSceneAct(g[0])"><span>{{ g[1] }}</span><span>{{ sceneOn(g[0]) ? '開' : '關' }}</span></button></div>
             </div>
+            <div v-if="hwCard" :key="hwCard.key" class="sc-hwc zy" role="status">{{ hwCard.who }}<br />{{ hwCard.text }} <b>+1</b></div>
             <div v-if="sceneCard" :key="sceneCard.key" class="sc-card" :class="{ gold: sceneCard.gold }" role="status"><span>{{ sceneCard.gold ? sceneCard.name + '的寶可夢' : sceneCard.seat + ' 號 ' + sceneCard.name + '　' }}{{ sceneCard.text }} <b>{{ sceneCard.pt }}</b></span><button v-if="teacherMode && sceneCard.undo && undoBar" class="hwp-btn" @click="undoLast(); sceneCard = null">還原</button></div>
           </div>
+          <aside v-if="sceneOwe.length" class="sc-owe zy" aria-label="作業小提醒"><div class="so-in" :ref="oweFit">
+            <div v-for="g in sceneOwe" :key="g.id" class="so-hw"><b class="so-n">{{ g.title }}</b>
+              <span v-if="g.n.length" class="so-r rs"><span>還沒交</span><b v-for="s in g.n" :key="s">{{ s }}</b></span>
+              <span v-if="g.f.length" class="so-r fx"><span>要訂正</span><b v-for="s in g.f" :key="s">{{ s }}</b></span>
+            </div>
+          </div></aside>
         </div>
 
         <!-- 模式 A：全班緊湊卡片（27 人一頁看完） -->
@@ -2930,7 +2944,7 @@ const SCENE_CONF = {
   sadSay: ['唉…', '好想出去玩', '嗚…', '……'],   // 休息區裡的寶可夢會說的話
   houseSec: 60,   // 寵物屋沒人碰幾秒後自動關
   speed: 4.2,          // 走動速度，數字越大走越快
-  nearHome: 0.45,      // 待在自己組營火附近的比例，越小越分散
+  nearHome: 0.12,      // 待在自己組營火附近的比例，越小越分散
   meetEvery: 3,        // 大約幾秒有一對寶可夢去找朋友玩
   games: [['dig', '挖寶'], ['secret', '講悄悄話'], ['tag', '鬼抓人'], ['hide', '捉迷藏'], ['rope', '跳繩'], ['swim', '游泳']],
   fireBig: 1.75, fireSmall: 0.7,   // 營火大小：友你真好本週第一名、最後一名（中間依名次）
@@ -3950,7 +3964,7 @@ const __app = createApp({
     return {
       currentTab: 'dashboard',
       viewMode: 'all', breakBox: false,
-      recSet: 1, recPanel: false, hdMore: false, lunBox: false, houseEnd: 0, houseTab: 'me', houseId: null, cardTr: null, houseSay: '', houseAct: '', pipMode: 'pts', pipHwId: '', pipLast: null, sceneCard: null, sceneFull: false, sceneGate: false, sceneChest: null, scenePanel: false, sceneBox: null,
+      recSet: 1, recPanel: false, hdMore: false, lunBox: false, houseEnd: 0, houseTab: 'me', houseId: null, cardTr: null, houseSay: '', houseAct: '', pipMode: 'pts', pipHwId: '', pipLast: null, sceneCard: null, sceneFull: false, sceneGate: false, sceneChest: null, scenePanel: false, hwCard: null, sceneBox: null,
       sortBy: 'seat',
       searchQuery: '',
       studentAddMode: 'single',
@@ -4121,6 +4135,8 @@ const __app = createApp({
 
   watch: {
     className(v) { if (!this.parentMode) document.title = '智慧班級經營' + (v ? '-' + v : ''); },
+    sceneShow(v) { if (v) setTimeout(() => this.hwSayNext(), 700); },
+    sceneAllDone(v) { if (v) this.sceneFull = true; },
     teacherMode(v) { if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
     currentTab(v) { if (v === 'weekly') this.students.forEach(st => this.checkWeekly(st)); }
   },
@@ -4180,8 +4196,11 @@ const __app = createApp({
     sceneDigOn() { return this.sceneOn('dig'); },
     sceneTop() { const o = {}, m = Math.max(0, ...this.students.map(s => Number(s.score) || 0)); if (m > 0) this.students.forEach(s => { if (Number(s.score) === m) o[s.id] = true; }); return o; },
     sceneToday() { const pts = (this.daily.days[this.todayK] || {}).pts || {}, o = {}, m = Math.max(0, ...this.students.map(s => Number(pts[s.id]) || 0)); if (!(m > 0)) return o; const w = this.students.filter(s => Number(pts[s.id]) === m); if (w.length <= SCENE_CONF.todayMaxTie) w.forEach(s => { o[s.id] = true; }); return o; },
+    sceneOwe() { const lv = this.dayRec.leave, l = this.seatStudents.filter(s => !lv[s.id]), q = (h, k) => l.filter(s => this.hwState(s, h) === k).map(s => s.seatNumber), all = v => l.length > 1 && v.length === l.length ? ['\u5168\u73ed'] : v; return this.activeHw.map(h => ({ id: h.id, title: h.title, n: all(q(h, 'n')), f: all(q(h, 'f')) })).filter(g => g.n.length || g.f.length); },
+    sceneShow() { return this.currentTab === 'dashboard' && this.viewMode === 'scene'; },
+    sceneAllDone() { return this.currentTab === 'dashboard' && this.viewMode === 'scene' && this.activeHw.length > 0 && !this.sceneOwe.length; },
     sceneRestN() { const lv = this.dayRec.leave; return this.students.filter(s => !lv[s.id] && (this.recLeft[s.id] || this.hwOweN(s) > 0)).length; },
-    sceneRest() { const v = this.sceneBox, w = v ? Math.min(124, Math.max(38, Math.min(v.w * .054, v.h * .155))) : 0; return scRest(this.sceneRestN, v ? Math.min(1, w * .62 / (v.h * .074)) : 1); },
+    sceneRest() { const v = this.sceneBox, w = v ? Math.min(124, Math.max(v.w < 1200 ? 32 : 38, Math.min(v.w * (v.w < 1200 ? .039 : .054), v.h * (v.w < 1200 ? .105 : .155)))) : 0; return scRest(this.sceneRestN, v ? Math.min(1, w * .62 / (v.h * .074)) : 1); },
     sceneProps() { const R = this.sceneRest; return SCENE_ART.props.filter(p => !R.hit(...scAB(p.x, p.y), .1) && Math.hypot(p.x - R.out[0], p.y - R.out[1]) > 6); },
     sceneBg() { const v = this.sceneBox; if (!v) return null; const k = Math.max(v.w / SC_BG.w, v.h / SC_BG.h), w = SC_BG.w * k, h = SC_BG.h * k; return { inset: 'auto', left: (v.w - w) / 2 + 'px', top: (v.h - h) * .4 + 'px', width: w + 'px', height: h + 'px' }; },
     sceneHides() { const v = this.sceneBox, g = this.sceneBg; if (!SCENE_CONF.bg || !g) return []; const l = parseFloat(g.left), t = parseFloat(g.top), k = parseFloat(g.width) / SC_BG.w; return SC_BG.hides.map((q, i) => ({ k: i, tree: true, inn: true, x: (l + q.x * k) / v.w * 100, y: (t + q.y * k) / v.h * 100, clip: 'polygon(' + q.d.map(p => (p[0] / SC_BG.w * 100).toFixed(2) + '% ' + (p[1] / SC_BG.h * 100).toFixed(2) + '%').join(',') + ')' })).filter(q => q.x > 4 && q.x < 96); },
@@ -6315,7 +6334,7 @@ const __app = createApp({
         // 未交 → 需訂正：他有交，+1
         d.completed = true; d.submitted = true; d.fix = true; d.checked = false; d.fromSheet = false;
         d.fixDate = today; d.doneDate = today; d.pts = 1;
-        this.addScore(student, 1, `作業已交（需訂正）：${hw.title}`, '作業完成');
+        this.addScore(student, 1, `作業已交（需訂正）：${hw.title}`, '作業完成'); this.hwSay(student, hw, '作業交了');
       } else if (k === 'f') {
         // 需訂正 → 已完成：期限內再 +1
         const dl = new Date((d.fixDate || today) + 'T00:00:00'); dl.setDate(dl.getDate() + this.hwDays(hw));
@@ -6323,7 +6342,7 @@ const __app = createApp({
         d.fix = false; d.checked = true; d.fixDone = today;
         if (inTime && this.hwEarned(d) < 2) {
           d.pts = 2;
-          this.addScore(student, 1, `作業完成：${hw.title}`, '作業批改');
+          this.addScore(student, 1, `作業完成：${hw.title}`, '作業批改'); this.hwSay(student, hw, '作業完成');
         } else {
           this.addLog(student.name, `作業完成（超過訂正期限，不加分）：${hw.title}`, 0);
           this.showToast(`${student.seatNumber} 號「${hw.title}」超過訂正期限，已完成但不加分`);
@@ -6829,7 +6848,7 @@ const __app = createApp({
       const k = b ? this.todayK + b.s : "", was = this._brk || "";
       if (k === was) return;   // 只在上下課的那一刻切一次，之後老師要手動換頁都可以
       this._brk = k; this.houseClose();
-      if (k) { this.currentTab = "dashboard"; this.viewMode = "scene"; }
+      if (k) { this.currentTab = "dashboard"; this.viewMode = "scene"; this.sceneFull = true; }
       else if (this.viewMode === "scene") { this.viewMode = "all"; this.sceneFull = false; }
     },
     setBreak(i, k, v) { if (!v) return; this.daily.settings.breaks[i][k] = v; this.saveData(); },
@@ -6974,7 +6993,7 @@ const __app = createApp({
     scenePick(S, me) {
       let best = null, score = -1;
       const f = this.sceneCamps.find(x => x.g === me.g), near = f && Math.random() < SCENE_CONF.nearHome;
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 70; i++) {
         const [a, b] = near ? [f.a + (Math.random() - .5) * .62, f.b + (Math.random() - .5) * .62] : scRand();
         if (!this.sceneOk(a, b)) continue;
         const [x, y] = scXY(a, b); let d = 99;
@@ -7036,7 +7055,7 @@ const __app = createApp({
       S.pets.forEach(p => { if (!p.rest && !p.leave && !p.gate && !p.fresh && !p.path.length && r.hit(...scAB(p.x, p.y), .04)) { p.pal = null; const t = this.scenePick(S, p); this.sceneGo(p, t[0], t[1]); } });
       // 站太近又沒在一起玩的，請其中一隻走開
       const free = this.sceneFree(S);
-      free.forEach((p, i) => { if (free.slice(0, i).some(o => Math.hypot(o.x - p.x, (o.y - p.y) * .75) < 5)) p.wait = 0; });
+      free.forEach((p, i) => { if (free.slice(0, i).some(o => Math.hypot(o.x - p.x, (o.y - p.y) * .75) < 7)) p.wait = 0; });
       S.pets.forEach(p => { p.fresh = false; });
     },
     sceneFree(S, walking) { return [...S.pets.values()].filter(p => !p.rest && !p.leave && !p.pal && !p.game && !p.wet && !p.gate && (walking || !p.path.length) && !(p.digT > 0) && !(p.play > 0) && !p.fresh); },
@@ -7133,7 +7152,32 @@ const __app = createApp({
     // ---------- 上方列 ----------
     hdFit(v) { const h = v && v.el && v.el.offsetHeight; if (h && h !== this._hd) { this._hd = h; document.documentElement.style.setProperty('--hd', h + 'px'); } },
     hdSync() { if (/^雲端儲存失敗/.test(this.syncStatus.text)) this.notify(this.syncStatus.text + '\n\n（要改雲端設定，請到「更多」裡的「名單設定」）'); else this.configureCloud(); },
-    // ---------- 一起玩：鬼抓人、捉迷藏、跳繩 ----------
+    // 作業小提醒：全部列出來；字先放到最大，放不下才慢慢縮小
+    oweFit(el) {
+      if (this._oweOb) { this._oweOb.forEach(o => o.disconnect()); this._oweOb = null; }
+      if (!el) return;
+      const fit = () => { if (getComputedStyle(el).position !== 'absolute') { el.style.fontSize = '24px'; return; } let n = 40; do { el.style.fontSize = n + 'px'; } while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && --n >= 13); };
+      const soon = () => { cancelAnimationFrame(this._oweR); this._oweR = requestAnimationFrame(() => { if (el.isConnected) fit(); }); };
+      const a = new ResizeObserver(soon), b = new MutationObserver(soon);
+      a.observe(el); b.observe(el, { childList: true, subtree: true, characterData: true }); this._oweOb = [a, b];
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (el.isConnected) fit(); });
+    },
+    // 作業加分時，在樂園跳出是誰；老師人在別頁時先記著，回到樂園再出現（同時很多人就併成一張）
+    hwSay(st, hw, text) {
+      this._hwQ = (this._hwQ || []).filter(q => q.id !== st.id || q.hw !== hw); this._hwQ.push({ id: st.id, hw, k: this.hwState(st, hw), text, t: Date.now() });
+      this.$nextTick(() => this.hwSayNext());
+    },
+    hwSayNext() {
+      if (this.hwCard || !this.sceneShow) return;
+      const by = id => this.students.find(s => s.id === id);
+      const q = this._hwQ = (this._hwQ || []).filter(x => Date.now() - x.t < 600000 && by(x.id) && this.hwState(by(x.id), x.hw) === x.k);
+      if (!q.length) return;
+      const ids = [...new Set(q.filter(x => x.text === q[0].text).map(x => x.id))].slice(0, 8), text = q[0].text, l = ids.map(by).sort((a, b) => a.seatNumber - b.seatNumber);
+      this._hwQ = q.filter(x => x.text !== text || !ids.includes(x.id));
+      this.hwCard = { who: l.length === 1 ? l[0].seatNumber + ' 號 ' + l[0].name : l.map(s => s.seatNumber).join('、') + ' 號', text, key: Date.now() };
+      l.forEach(s => { const p = this._sc && this._sc.pets.get(s.id); if (p) this.sceneSay(p, '+1', 3000); });
+      clearTimeout(this._hwCT); this._hwCT = setTimeout(() => { this.hwCard = null; this.$nextTick(() => this.hwSayNext()); }, 3600);
+    },    // ---------- 一起玩：鬼抓人、捉迷藏、跳繩 ----------
     sceneOn(k) { return !(this.daily.settings.sceneOff || {})[k]; },
     toggleSceneAct(k) {
       if (!this.teacherMode) return;
