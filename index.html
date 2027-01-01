@@ -803,7 +803,23 @@
 @media(max-width:640px){.st-card{min-height:150px;padding:10px 6px}.st-card i svg{width:66px}.st-card b{font-size:19px}.st-three,.st-week{grid-template-columns:minmax(0,1fr)}.st-tab{padding:2px 8px;font-size:15px}.st-tab i{display:none}.st .hwp-box{padding:11px 10px}.st-stu{grid-template-columns:minmax(0,1fr)}.st-links{grid-template-columns:minmax(0,1fr)}.st-bar{font-size:13px}.st-bar.big{font-size:13px}.st-bar.big b{font-size:14px}}
 @media(min-width:1180px) and (max-width:1399px){.hd{gap:6px}.hd .hd-tab{padding:1px 6px}.hd-tools .hwp-btn{padding:1px 8px}.hd .hd-name{padding:1px 9px}}
 .st-pet.out{background:#efe9df}.st-pet.out img{opacity:.45;filter:grayscale(1)}
-.hwk{background-size:150px auto,cover;background-position:right 56px top 5px,right bottom;background-repeat:no-repeat}@media(max-width:560px){.hwk{background-size:84px auto,cover;background-position:right 4px top 46px,right bottom}}.hwk .hwp-t{flex:0 1 auto;background:#fffdf8;border:3px solid var(--ink);border-radius:15px;padding:2px 14px}.hwk .hwp-x{margin-left:auto;background:#fffdf8;border:2.5px solid var(--ink);width:36px;height:36px}.hwk .hwp-foot{border-top:0;justify-content:flex-start}.hwk .hwp-foot>span{background:#fffdf8;border-radius:999px;padding:1px 12px}
+/* 作業卡：全站咖啡框，圓座號，動物說話 */
+.hwp-box.hwk{background-size:150px auto,112% auto;background-position:right 54px top 4px,right bottom;background-repeat:no-repeat}
+.hwk .hwp-t{flex:0 1 auto;background:#fffdf8;border:3px solid var(--ink);border-radius:999px;padding:1px 16px}
+.hwk .hwp-x{margin-left:auto;background:#fffdf8;border:2.5px solid var(--ink);width:36px;height:36px}
+.hwk .hwp-nums{gap:9px 6px}
+.hwk .hwb{max-width:52px;border:2.5px solid var(--ink);border-bottom-width:5px;border-radius:50%}
+.hwk .hwb.hwc-d{background:#dff7ea}
+.hwk .hwb.hwc-n{background:#ff9fb4}
+.hwk .hwb.hwc-f{background:#ffd75e}
+.hwk .hwp-foot{border-top:0;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;min-height:96px;padding-top:4px}
+.hwk-say{position:relative;background:#fffdf8;border:2.5px solid var(--ink);border-radius:12px;padding:2px 14px;margin-left:auto;margin-right:35%}
+.hwk-say::before,.hwk-say::after{content:"";position:absolute;border:solid transparent;border-right:0}
+.hwk-say::before{right:-13px;top:50%;margin-top:-8px;border-width:8px 0 8px 12px;border-left-color:var(--ink)}
+.hwk-say::after{right:-8.5px;top:50%;margin-top:-6px;border-width:6px 0 6px 10px;border-left-color:#fffdf8}
+@media(max-width:640px){.hwp-box.hwk{background-size:120px auto,auto 102%;background-position:right 46px top 4px,right bottom;padding:12px 11px 10px}.hwk .hwb{border-width:2px;border-bottom-width:3.5px}.hwk-say{margin-right:40%}}
+@media(max-width:430px){.hwp-box.hwk{background-size:0 0,auto 100%}}
+.hwp .hwp-k i.n{background:#ff9fb4}.hwp .hwp-k i.f{background:#ffd75e}.hwp .hwp-k i.d{background:#dff7ea}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -1401,7 +1417,7 @@
                         @pointerdown="hwDown(st, hw, $event)" @pointerup="hwUp(st, hw)" @pointerleave="hwAbort" @pointercancel="hwAbort" @contextmenu.prevent>{{ st.seatNumber }}<span v-if="st.anim && hwFx[st.id + '|' + hw.id]" :key="st.anim.key" class="absolute left-1/2 top-1/2 z-30 font-black text-xl animate-float-num whitespace-nowrap pointer-events-none" :class="st.anim.type === '+1' ? 'text-emerald-700' : 'text-rose-700'" style="text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff">{{ st.anim.label }}</span><i v-if="hwPrevN(st, hw)" class="hwp-pre">{{ hwPrevN(st, hw) }}</i></button>
               </div>
               <div class="hwp-row hwp-foot">
-                <span>{{ hwWip(hw) && hwCount(hw, 'n') + hwCount(hw, 'f') ? '還在改，先不算欠' : hwCount(hw, 'n') + hwCount(hw, 'f') ? '還有 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) + ' 位沒完成' : '全部完成' }}</span>
+                <span class="hwk-say">{{ hwWip(hw) && hwCount(hw, 'n') + hwCount(hw, 'f') ? '還在改，先不算欠' : hwCount(hw, 'n') + hwCount(hw, 'f') ? '還有 ' + (hwCount(hw, 'n') + hwCount(hw, 'f')) + ' 位沒完成' : '全部完成' }}</span>
                 <button v-if="hwCount(hw, 'n')" @click="batchSetHwStatus(hw.id)" class="hwp-btn s mint">未交的全部完成 +2</button>
               </div>
             </section>
