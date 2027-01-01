@@ -803,7 +803,7 @@
 @media(max-width:640px){.st-card{min-height:150px;padding:10px 6px}.st-card i svg{width:66px}.st-card b{font-size:19px}.st-three,.st-week{grid-template-columns:minmax(0,1fr)}.st-tab{padding:2px 8px;font-size:15px}.st-tab i{display:none}.st .hwp-box{padding:11px 10px}.st-stu{grid-template-columns:minmax(0,1fr)}.st-links{grid-template-columns:minmax(0,1fr)}.st-bar{font-size:13px}.st-bar.big{font-size:13px}.st-bar.big b{font-size:14px}}
 @media(min-width:1180px) and (max-width:1399px){.hd{gap:6px}.hd .hd-tab{padding:1px 6px}.hd-tools .hwp-btn{padding:1px 8px}.hd .hd-name{padding:1px 9px}}
 .st-pet.out{background:#efe9df}.st-pet.out img{opacity:.45;filter:grayscale(1)}
-.hwk{background-size:190px 150px}.hwk .hwp-t{flex:0 1 auto;background:#fffdf8;border:3px solid var(--ink);border-radius:15px;padding:2px 14px}.hwk .hwp-x{margin-left:auto;background:#fffdf8;border:2.5px solid var(--ink);width:36px;height:36px}.hwk .hwp-foot{border-top-color:rgba(90,70,54,.35)}.hwk .hwp-foot>span{background:#fffdf8;border-radius:999px;padding:1px 12px}
+.hwk{background-size:150px auto,cover;background-position:right 56px top 5px,right bottom;background-repeat:no-repeat}@media(max-width:560px){.hwk{background-size:84px auto,cover;background-position:right 4px top 46px,right bottom}}.hwk .hwp-t{flex:0 1 auto;background:#fffdf8;border:3px solid var(--ink);border-radius:15px;padding:2px 14px}.hwk .hwp-x{margin-left:auto;background:#fffdf8;border:2.5px solid var(--ink);width:36px;height:36px}.hwk .hwp-foot{border-top:0;justify-content:flex-start}.hwk .hwp-foot>span{background:#fffdf8;border-radius:999px;padding:1px 12px}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -2575,8 +2575,10 @@ function pkWeekDays(mon, n) {
   for (let i = 0; i < n; i++) { const x = new Date(y, m - 1, d + i); out.push(x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate())); }
   return out;
 }
-// 作業卡：每一種作業固定一個底色（不用粉紅、黃、綠，那是未交、待訂正、已完成的顏色）
-const HW_LOOK = ['#bcdcff', '#d3c4fb', '#ffc89c', '#a5e3ee', '#e2c69a', '#ecbdf0', '#c3ccd9', '#a9bdf3', '#eeb49f', '#a8cfd2'].map(c => ({ backgroundColor: c }));
+// 作業卡：每一種作業固定一個底色（不用粉紅、黃、綠，那是未交、待訂正、已完成的顏色）；有底圖的再加上底圖
+const HW_IMG = { 0: 'bg/hw-0.jpg', 1: 'bg/hw-1.jpg', 2: 'bg/hw-2.jpg', 3: 'bg/hw-3.jpg', 4: 'bg/hw-4.jpg', 5: 'bg/hw-5.jpg', 6: 'bg/hw-6.jpg', 9: 'bg/hw-9.jpg' };
+const HW_FLOWER = 'bg/hw-flower.png';
+const HW_LOOK = ['#bcdcff', '#d3c4fb', '#ffc89c', '#a5e3ee', '#e2c69a', '#ecbdf0', '#c3ccd9', '#a9bdf3', '#eeb49f', '#a8cfd2'].map((c, i) => ({ backgroundColor: c, ...(HW_IMG[i] ? { backgroundImage: 'url("' + HW_FLOWER + '"), url("' + HW_IMG[i] + '")' } : {}) }));
 const NO_SHINY = new Set(['marshadow']);   // 官方從來沒有開放過異色
 const PK_COLD = ['weedle_line', 'deino_line', 'jangmoo_line', 'axew_line', 'rookidee_line', 'frigibax_line', 'vanillite_line', 'magnemite_line', 'chansey_line', 'lotad_line', 'swablu_line', 'oddish_line'];   // 老師還沒改過時，先下架這些
 const PK_RAINBOW = 'https://www.youtube.com/watch?v=-GcCb6d6PIA';
