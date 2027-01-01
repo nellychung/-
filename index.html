@@ -803,23 +803,36 @@
 @media(max-width:640px){.st-card{min-height:150px;padding:10px 6px}.st-card i svg{width:66px}.st-card b{font-size:19px}.st-three,.st-week{grid-template-columns:minmax(0,1fr)}.st-tab{padding:2px 8px;font-size:15px}.st-tab i{display:none}.st .hwp-box{padding:11px 10px}.st-stu{grid-template-columns:minmax(0,1fr)}.st-links{grid-template-columns:minmax(0,1fr)}.st-bar{font-size:13px}.st-bar.big{font-size:13px}.st-bar.big b{font-size:14px}}
 @media(min-width:1180px) and (max-width:1399px){.hd{gap:6px}.hd .hd-tab{padding:1px 6px}.hd-tools .hwp-btn{padding:1px 8px}.hd .hd-name{padding:1px 9px}}
 .st-pet.out{background:#efe9df}.st-pet.out img{opacity:.45;filter:grayscale(1)}
-/* 作業卡：全站咖啡框，圓座號，動物說話 */
-.hwp-box.hwk{background-size:150px auto,112% auto;background-position:right 54px top 4px,right bottom;background-repeat:no-repeat}
-.hwk .hwp-t{flex:0 1 auto;background:#fffdf8;border:3px solid var(--ink);border-radius:999px;padding:1px 16px}
-.hwk .hwp-x{margin-left:auto;background:#fffdf8;border:2.5px solid var(--ink);width:36px;height:36px}
-.hwk .hwp-nums{gap:9px 6px}
-.hwk .hwb{max-width:52px;border:2.5px solid var(--ink);border-bottom-width:5px;border-radius:50%}
+/* 作業卡：扁版。名稱、日期同一行；座號寬卡兩排；全部完成收成一條 */
+.hwp-box.hwk{container:hwk/inline-size;position:relative;display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;align-content:flex-start;gap:8px;padding:9px 12px 8px;background-size:88px auto,400px auto;background-position:right 46px top 3px,right bottom;background-repeat:no-repeat}
+.hwk>*{margin:0!important}
+.hwk>div:first-child{display:contents}.hwk>.hwp-row:not(.hwp-foot){gap:6px;margin-right:40px!important}
+.hwk .hwp-t{flex:0 1 auto;max-width:calc(100% - 42px);background:#fffdf8;border:3px solid var(--ink);border-radius:999px;padding:0 13px;font-size:21px}
+.hwk .hwp-x{position:absolute;right:9px;top:9px;background:#fffdf8;border:2.5px solid var(--ink);width:34px;height:34px}
+.hwk .hwp-nums{width:100%;gap:7px 5px;padding:0}
+.hwk .hwb{max-width:50px;border:2.5px solid var(--ink);border-bottom-width:4.5px;border-radius:50%}
+@container hwk (min-width:520px){.hwk .hwp-nums{grid-template-columns:repeat(14,minmax(0,1fr))}}
 .hwk .hwb.hwc-d{background:#dff7ea}
 .hwk .hwb.hwc-n{background:#ff9fb4}
 .hwk .hwb.hwc-f{background:#ffd75e}
-.hwk .hwp-foot{border-top:0;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;min-height:96px;padding-top:4px}
-.hwk-say{position:relative;background:#fffdf8;border:2.5px solid var(--ink);border-radius:12px;padding:2px 14px;margin-left:auto;margin-right:35%}
+.hwk .hwp-foot{width:100%;border-top:0;justify-content:flex-start;gap:8px 12px;min-height:66px;padding:0 185px 0 0}
+.hwk-say{position:relative;background:#fffdf8;border:2.5px solid var(--ink);border-radius:12px;padding:1px 11px;order:2;margin-left:auto}
 .hwk-say::before,.hwk-say::after{content:"";position:absolute;border:solid transparent;border-right:0}
 .hwk-say::before{right:-13px;top:50%;margin-top:-8px;border-width:8px 0 8px 12px;border-left-color:var(--ink)}
 .hwk-say::after{right:-8.5px;top:50%;margin-top:-6px;border-width:6px 0 6px 10px;border-left-color:#fffdf8}
-@media(max-width:640px){.hwp-box.hwk{background-size:120px auto,auto 102%;background-position:right 46px top 4px,right bottom;padding:12px 11px 10px}.hwk .hwb{border-width:2px;border-bottom-width:3.5px}.hwk-say{margin-right:40%}}
-@media(max-width:430px){.hwp-box.hwk{background-size:0 0,auto 100%}}
+.hwk.last{order:1}
+.hwp-box.hwk.fold{background-size:0 0,265px auto;background-position:0 0,right 34px bottom}.hwk.fold>.hwp-nums,.hwk.fold>.hwp-foot{display:none}
+@media(max-width:640px){.hwp-box.hwk{background-size:0 0,380px auto;padding:9px 9px 8px}.hwk .hwb{border-width:2px;border-bottom-width:3.5px}.hwk .hwp-foot{padding-right:150px}.hwk .hwp-t{font-size:19px}.hwk.fold>.hwp-row{margin-right:90px!important}}
 .hwp .hwp-k i.n{background:#ff9fb4}.hwp .hwp-k i.f{background:#ffd75e}.hwp .hwp-k i.d{background:#dff7ea}
+/* 動物浮水印：圖墊在座號後面，不另外佔位置 */
+.hwp-box.hwk,.hwp-box.hwk.fold{background-size:0 0,0 0;isolation:isolate}
+.hwk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background-image:inherit;background-repeat:no-repeat;background-size:0 0,440px auto;background-position:0 0,right -24px bottom;opacity:.62;pointer-events:none}
+.hwk.fold::before{background-size:0 0,300px auto;background-position:0 0,right 40px bottom;opacity:.6}
+.hwk .hwp-foot{min-height:0;padding:0;flex-direction:row;align-items:center}
+.hwk-say::before,.hwk-say::after{display:none}
+.hwk .hwp-x{z-index:1}
+@media(max-width:640px){.hwk::before{background-size:0 0,430px auto;background-position:0 0,right -6px bottom}.hwk .hwp-foot{padding:0}}
+.hwk-say{order:0;margin-left:0}.hwp-cards{align-items:start}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -1405,12 +1418,13 @@
             </button>
           </div></div>
           <div class="hwp-cards">
-            <section v-for="hw in shownHw" :key="hw.id" class="hwp-box hwp-card hwk" :style="hwLook(hw)">
+            <section v-for="hw in shownHw" :key="hw.id" class="hwp-box hwp-card hwk" :class="{ fold: hwDone(hw) && !hwOpen[hw.id], last: hwOpen[hw.id] === 2 || (hwDone(hw) && hwOpen[hw.id] !== 1) }" :style="hwLook(hw)">
               <div class="flex items-start gap-1"><h3 class="hwp-t zy">{{ hw.title }}</h3><button @click="removeHomework(hw.id)" class="hwp-x" :aria-label="'刪除 ' + hw.title">✕</button></div>
               <div class="hwp-row">
                 <button v-if="hw.gradeDay === todayK && hwCount(hw, 'n') + hwCount(hw, 'f')" class="hwp-btn s" :class="hw.graded ? 'mint' : 'sun'" :aria-pressed="!!hw.graded" @click="hwGraded(hw)">{{ hw.graded ? '已改好' : '改好了' }}</button><button @click="openHwDate(hw)" title="點一下可以修改作業日期" class="hwp-btn s sky">{{ hwMd(hw) || '設日期' }}</button>
                 <button @click="hwCfgId = hw.id" title="修改訂正期限" class="hwp-btn s">訂正期限 {{ hwDaysText(hw) }}</button>
                 <span v-if="hwIsFuture(hw)" class="hwp-tip">尚未到日期，學生看不到</span>
+                <button v-if="hwDone(hw)" class="hwp-btn s mint" :aria-expanded="!!hwOpen[hw.id]" @click="hwOpen[hw.id] = hwOpen[hw.id] ? 0 : 2">{{ hwOpen[hw.id] ? '收起 ▴' : '全部完成 ▾' }}</button>
               </div>
               <div class="hwp-nums">
                 <button v-for="st in seatStudents" :key="st.id" class="hwb" :class="'hwc-' + hwState(st, hw)" :aria-label="st.seatNumber + ' 號，' + ({ n: '未交', f: '待訂正', d: '已完成' })[hwState(st, hw)] + (hwPrevN(st, hw) ? '，前面還有 ' + hwPrevN(st, hw) + ' 份沒完成' : '')"
@@ -3893,7 +3907,7 @@ const __app = createApp({
       timers: { gargle: { left: 60, running: false, endAt: 0 }, brush: { left: 180, running: false, endAt: 0 } },
 
       syncStatus: { isSyncing: false, text: '連線中…' },
-      hwPeek: null, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipCollapsed: false, pipCorner: (() => { try { return localStorage.getItem('pk_pip_corner') || 'br'; } catch (e) { return 'br'; } })(), hwDateId: '', hwDateVal: '',
+      hwPeek: null, hwOpen: {}, hwPeekT: null, hwFx: {}, pipBody: null, pipSign: 1, pipPicked: null, pipCollapsed: false, pipCorner: (() => { try { return localStorage.getItem('pk_pip_corner') || 'br'; } catch (e) { return 'br'; } })(), hwDateId: '', hwDateVal: '',
       isOffline: (typeof navigator !== 'undefined' && navigator.onLine === false),
       cloudReady: false,
 
@@ -6235,8 +6249,9 @@ const __app = createApp({
     hwCount(hw, st) { return this.students.filter(s => this.hwState(s, hw) === st).length; },
     // 這一格目前已經拿到幾分（舊資料：完成過一次就是 1 分）
     hwEarned(d) { return d && d.pts !== undefined ? Number(d.pts) || 0 : (d && d.completed ? 1 : 0); },
+    hwDone(hw) { return this.seatStudents.length > 0 && !this.hwCount(hw, 'n') && !this.hwCount(hw, 'f'); },
     hwDown(student, hw, ev) {
-      this.hwAbort();
+      this.hwAbort(); if (!this.hwOpen[hw.id]) this.hwOpen[hw.id] = 1; // 正在改的卡片不要突然收起來
       const key = student.id + '|' + hw.id;
       this._lp = { key, fired: false, t: setTimeout(() => { if (this._lp && this._lp.key === key) { this._lp.fired = true; this.hwCancel(student, hw); } }, 650) };
     },
