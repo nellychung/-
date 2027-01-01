@@ -701,8 +701,8 @@
 /* 放學前檢查 */
 .ph.lvp{z-index:380}.ph.lvs{z-index:95}.lvs .ph-box{max-width:560px}
 .lvp .ph-box{width:min(1180px,100%)}.lvp-main{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.lvp-main section{flex:1 1 430px;min-width:0;border:3px solid var(--ink);border-bottom-width:7px;border-radius:22px;padding:10px 16px 14px}
-.lvp-home{background:#fff6c9}.lvp-todo{background:#ffeaf0}.lvp-main .lvp-ok{background:#c9f2e2;text-align:center;font-size:36px;padding:34px 12px}.lvp h3{font-weight:400;font-size:25px;margin-bottom:8px}
-.lvp-home img{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:14px}.lvp-home ol{display:grid;gap:9px}.lvp-home li{display:flex;align-items:flex-start;gap:12px;font-size:32px;line-height:1.4}.lvp-home li b{flex:none;font-weight:400;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:#ffd56b;font-size:25px;line-height:1}.lvp-home li span{min-width:0;overflow-wrap:anywhere}
+.lvp-home{background:#e3f3ff}.lvp .hwp-h{background:linear-gradient(transparent 58%,#b9dcfa 58%)}.lvp-todo{background:#ffeaf0}.lvp-main .lvp-ok{background:#c9f2e2;text-align:center;font-size:36px;padding:34px 12px}.lvp h3{font-weight:400;font-size:25px;margin-bottom:8px}
+.lvp-home img{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:14px}.lvp-home ol{display:grid;gap:9px}.lvp-home li{display:flex;align-items:flex-start;gap:12px;font-size:32px;line-height:1.4}.lvp-home li b{flex:none;font-weight:400;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:#b9dcfa;font-size:25px;line-height:1}.lvp-home li span{min-width:0;overflow-wrap:anywhere}
 .lvp-row{background:#fffdf8;border:2.5px solid var(--ink);border-radius:17px;padding:7px 13px 10px}.lvp-row+.lvp-row{margin-top:9px}.lvp-t{font-size:27px;line-height:1.4;overflow-wrap:anywhere}.lvp-t small{font-size:19px;margin-right:9px;color:#7d6a5a}
 .lvp-n{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}.lvp-n span{font-size:20px;margin-right:4px}.lvp-n b{font-weight:400;min-width:44px;height:44px;display:grid;place-items:center;border:2.5px solid var(--ink);border-bottom-width:5px;border-radius:13px;background:var(--no);font-size:24px;line-height:1}.lvp-n.fix b{background:var(--fix)}
 .lvp-go{display:block;width:100%;margin-top:14px;font-size:23px;min-height:54px}
@@ -739,6 +739,46 @@
 @media(max-width:640px){.sc-wrap:not(.full) .sc-owe{height:auto}.sc-wrap:not(.full) .so-in{position:static;padding:7px 9px;overflow:visible}.sc-wrap.side:not(.full) .sc{height:max(400px,min(132vw,66vh))!important}}
 .sc-hwc{position:absolute;left:50%;top:13%;z-index:215;transform:translateX(-50%);max-width:92%;width:max-content;text-align:center;border:4px solid var(--ink);border-bottom-width:9px;border-radius:26px;background:#c9f2e2;padding:6px 26px 9px;font-size:clamp(22px,3.3cqw,54px);line-height:1.35;pointer-events:none;animation:scHwc .45s cubic-bezier(.3,1.6,.5,1)}.sc-hwc b{display:inline-block;color:#fff;background:#138a55;border-radius:999px;padding:0 .45em;line-height:1.25}@keyframes scHwc{0%{transform:translateX(-50%) scale(.5);opacity:0}}
 .rec-n{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.rec-n input{width:3.4em;text-align:center;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf8;color:inherit;font:inherit;padding:0 2px;appearance:textfield;-moz-appearance:textfield}.rec-n input::-webkit-inner-spin-button{appearance:none;margin:0}
+.ph.gac{z-index:60}.ph.gac.lim{z-index:310}.gac-box{width:min(620px,100%)!important;text-align:center;overflow:hidden auto}
+.gac-t{font-size:30px;font-weight:900;line-height:1.4;margin-bottom:8px}
+.gac-stage{position:relative;container-type:size;height:min(66vh,520px);border:3px solid var(--ink);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gac-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.gac-m{position:absolute;left:50%;top:3cqh;height:95cqh;width:auto;aspect-ratio:300/380;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .45s,opacity .45s}
+.s-turn .gac-m{animation:gacRock .5s ease-in-out infinite}@keyframes gacRock{0%,100%{transform:translateX(-50%) rotate(-1.6deg)}50%{transform:translateX(-50%) rotate(1.6deg)}}
+.s-turn .gac-c{animation:gacHop .7s ease-in-out infinite}@keyframes gacHop{0%,100%{transform:none}30%{transform:translate(9px,-34px) rotate(110deg)}65%{transform:translate(-8px,-14px) rotate(250deg)}}
+.gac-k{transform-box:fill-box;transform-origin:50% 50%}.s-turn .gac-k{animation:gacKnob 2s cubic-bezier(.5,0,.4,1) forwards}@keyframes gacKnob{to{transform:rotate(720deg)}}
+.s-egg .gac-m,.s-open .gac-m{transform:translateX(-50%) scale(.9);opacity:.16}.s-open .gac-m{opacity:0}
+.gac-ball{position:absolute;left:50%;top:50%;width:46cqh;height:46cqh;margin:-23cqh 0 0 -23cqh;filter:drop-shadow(0 5px 0 rgba(90,70,54,.22))}.gac-ball svg{width:100%;height:100%;overflow:visible;display:block}
+.s-drop .gac-ball{animation:gacDrop 1s ease-in both}@keyframes gacDrop{0%{transform:translate(26%,62%) scale(.1)}38%{transform:translate(29%,86%) scale(.32) rotate(60deg)}58%{transform:translate(44%,68%) scale(.33) rotate(150deg)}78%{transform:translate(58%,86%) scale(.34) rotate(250deg)}88%{transform:translate(64%,80%) scale(.34) rotate(300deg)}100%{transform:translate(70%,86%) scale(.34) rotate(360deg)}}
+.s-egg .gac-ball{animation:gacGrow .5s cubic-bezier(.3,1.5,.5,1) both,gacWob 1.3s .7s ease-in-out infinite}@keyframes gacGrow{0%{transform:translate(70%,86%) scale(.34)}100%{transform:none}}@keyframes gacWob{0%,55%,100%{transform:none}10%,30%{transform:rotate(-11deg)}20%,40%{transform:rotate(11deg)}}
+.s-open .gac-up{animation:gacUp .8s ease-out both}.s-open .gac-lo{animation:gacLo .8s ease-out both}@keyframes gacUp{0%{transform:scale(1.06,.9)}15%{transform:none}100%{transform:translate(26px,-95px) rotate(38deg);opacity:0}}@keyframes gacLo{0%{transform:scale(1.06,.9)}15%{transform:none}100%{transform:translate(-10px,60px) rotate(-16deg);opacity:0}}
+.gac-burst{position:absolute;left:50%;top:50%}.gac-burst i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z) / -2);animation:gacBurst .85s .08s cubic-bezier(.1,.7,.4,1) both}.gac-burst svg,.gac-rain svg{width:100%;height:100%;display:block}@keyframes gacBurst{0%{transform:rotate(var(--a)) translateX(0) scale(.2);opacity:0}20%{opacity:1}100%{transform:rotate(var(--a)) translateX(calc(var(--d) * 1.35)) rotate(200deg) scale(1);opacity:.95}}
+.gac-tap{position:absolute!important;left:50%;bottom:4cqh;transform:translateX(-50%);font-size:26px!important;white-space:nowrap;padding:5px 24px!important}
+.gac-res{position:relative;min-height:min(66vh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background-size:cover;background-position:50% 78%}.gac-res>*:not(.gac-rain){position:relative}
+.gac-card{width:min(360px,100%);border:4px solid var(--ink);border-bottom-width:10px;border-radius:28px;background:#eaf5ff;padding:12px 16px 16px;animation:gacCard .6s cubic-bezier(.3,1.5,.5,1) both}@keyframes gacCard{0%{transform:translateY(40px) scale(.3) rotate(-14deg);opacity:0}}.gac-card.r2{background:#eee3ff}.gac-card.r3{background:#fff0a6}.gac-card.r4{background:linear-gradient(135deg,#ffe0e8,#fff3c4 38%,#d9f5e2 68%,#dcebff)}
+.gac-star{display:flex;justify-content:center;align-items:center;gap:3px;font-size:20px}.gac-star svg{width:30px;height:30px}.gac-star span{margin-left:5px}.gac-ic{font-size:76px;line-height:1.25}.gac-n{font-size:31px;font-weight:900;line-height:1.45}.gac-pet{width:min(190px,26vh);height:min(190px,26vh);object-fit:contain;display:block;margin:4px auto}
+.gac-say{background:#fffdf8;border:2.5px solid var(--ink);border-radius:999px;padding:1px 18px;font-size:20px}.gac-ok{font-size:27px!important;padding:6px 38px!important}.gac-ok:disabled{opacity:.5}
+.gac-pick{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;max-height:30vh;overflow:auto;padding:2px}.gac-pick button{border:3px solid var(--ink);border-bottom-width:6px;border-radius:16px;background:#fffdf8;color:inherit;font-size:20px;line-height:1.5;padding:4px 10px;touch-action:manipulation}.gac-pick button.on{background:#ffd56b}
+.gac-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}.gac-rain i{position:absolute;top:-40px;aspect-ratio:1;animation:gacRain 4s linear infinite}@keyframes gacRain{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(24px,42vh) rotate(160deg)}100%{transform:translate(-8px,86vh) rotate(340deg)}}
+@media(max-height:620px){.gac-ic{font-size:50px;line-height:1.1}.gac-t{font-size:24px}.gac-n{font-size:25px}.gac-res{gap:8px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.s-turn .gac-m,.gac-rain i{animation:none}}
+.gac-box.wild{width:min(880px,100%)!important}.wild .gac-res{gap:9px;padding:12px;min-height:0}.wild .gac-card{width:auto;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;padding:4px 20px 6px;border-bottom-width:8px}.wild .gac-star{width:100%}.wild .gac-ic{font-size:40px;line-height:1.1}.wild .gac-n{font-size:27px}.wild .gac-pick{max-height:max(150px,calc(94vh - 375px))}
+@media(max-width:640px){.gac-tap{font-size:20px!important;padding:4px 14px!important}.gac-ball{width:min(46cqh,58cqw);height:min(46cqh,58cqw);margin:calc(min(46cqh,58cqw) / -2) 0 0 calc(min(46cqh,58cqw) / -2)}.gac-t{font-size:25px}.wild .gac-pick{max-height:max(150px,calc(94vh - 500px))}.gac-say{font-size:17px}}
+.lun-stage.prep{background:#e3f6ff}.lun-stage.prep .lun-tn{font-size:min(11cqw,9vh)}.lun-pr{display:flex;align-items:center;justify-content:center;gap:3cqw;width:100%}.lun-pr svg{height:min(29cqw,27vh);width:auto;flex:none;animation:prBob 1s ease-in-out infinite alternate}.lun-pr svg:last-child{animation-delay:-1s}
+.lun-pr b{font-weight:400;font-size:min(38cqw,36vh);line-height:1;min-width:1.25em;text-align:center;font-variant-numeric:tabular-nums;animation:prNum .35s ease-out}.lun-pr.fast b{color:#c2264f}.lun-pr.fast svg{animation-duration:.25s}.lun-ps{font-size:min(5.6cqw,5vh);line-height:1.5;text-align:center}.lun-stage.prep .hwp-btn{font-size:20px}
+@keyframes prBob{from{transform:translateY(5px) rotate(-7deg)}to{transform:translateY(-7px) rotate(7deg)}}@keyframes prNum{from{transform:scale(1.18)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.lun-pr svg,.lun-pr b{animation:none}}
+.lvp{--lh:32px;--lt:1}.lvp .ph-box{width:min(1500px,100%);max-height:calc(100dvh - 24px);padding-bottom:14px}.lvp-main{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}.lvp-main section{flex:none;padding:8px 16px 11px}
+.lvp-home li{font-size:var(--lh);line-height:1.36;gap:.38em}.lvp-home li b{width:1.36em;height:1.36em;font-size:calc(var(--lh)*.8);margin-top:.12em}.lvp-home ol{gap:calc(var(--lh)*.2)}.lvp-home img{max-height:var(--li,60vh)}
+.lvp h3{font-size:calc(25px*var(--lt));margin-bottom:6px}.lvp-k{display:inline-flex;align-items:center;gap:6px;font-size:calc(20px*var(--lt));margin-left:18px;white-space:nowrap}.lvp-k i{width:1.1em;height:1.1em;border:2.5px solid var(--ink);border-radius:7px;background:var(--no)}.lvp-k i.f{background:var(--fix);margin-left:8px}
+.lvp-rows{display:flex;flex-wrap:wrap;gap:8px}.lvp-row{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:5px 12px 7px}.lvp-row+.lvp-row{margin-top:0}.lvp-t{font-size:calc(27px*var(--lt))}.lvp-t small{font-size:.72em}.lvp-n{margin:0}.lvp-n b{min-width:calc(44px*var(--lt));height:calc(44px*var(--lt));font-size:calc(24px*var(--lt))}.lvp-n b.f{background:var(--fix)}
+.lvp-go{margin-top:10px;min-height:48px}.lvp-main .lvp-ok{padding:12px;font-size:calc(34px*var(--lt))}
+@media(max-width:640px){.lvp{--lh:24px}.lvp-main section{padding:7px 10px 9px}.lvp h3{font-size:calc(21px*var(--lt))}.lvp-t{font-size:calc(22px*var(--lt))}.lvp-k{margin-left:0;display:flex}}
+.lvp-home li{line-height:1.3;break-inside:avoid}.lvp.two .lvp-home ol{display:block;columns:2;column-gap:28px}.lvp.two .lvp-home li{padding-bottom:calc(var(--lh)*.16)}
+.tight .ph-head{margin-bottom:2px}.tight .lvp-main{gap:6px}.tight .lvp-main section{padding:3px 12px 5px;border-bottom-width:5px}.tight .lvp-home ol{gap:1px}.tight .lvp-home li{line-height:1.25;padding-bottom:0!important}.tight h3{margin-bottom:2px;line-height:1.3}.tight .lvp-k{display:inline-flex;margin-left:12px}
+.tight .lvp-rows{gap:4px 6px}.tight .lvp-row{padding:1px 9px;gap:0 9px;border-width:2px;border-radius:12px}.tight .lvp-t{line-height:1.3}.tight .lvp-n{gap:3px}.tight .lvp-n b{min-width:calc(36px*var(--lt));height:calc(32px*var(--lt));border-width:2px;border-radius:9px}.tight .lvp-go{margin-top:6px;min-height:0;padding:2px 12px}
+.lvp,.lvp .ph-box{scrollbar-width:none}.lvp .ph-box::-webkit-scrollbar{display:none}
+.lvp .lvp-x{font-size:19px;min-height:40px;padding:1px 16px;flex:none}@media(max-width:640px){.lvp .lvp-x{font-size:17px}}
 .hwp-pop{background:#fffaf0;border:5px solid var(--ink);border-bottom-width:11px;border-radius:34px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:24px 28px 20px;text-align:center}
 .hwp-popno{font-size:46px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:14px}
 .hwp-popno b{font-weight:400;font-size:52px;line-height:1;min-width:92px;height:92px;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);border-bottom-width:8px;border-radius:50%}
@@ -1122,6 +1162,16 @@
             </svg>
               <div class="lun-dg">{{ currentTimeStr }}</div>
             </template>
+            <template v-if="lunchStage === 'prep'">
+              <div class="lun-tn">準備刷牙</div>
+              <div class="lun-pr" :class="{ fast: prepLeft <= 10 }">
+                <svg viewBox="0 0 100 180" aria-hidden="true" stroke="#5a4636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="52" width="20" height="120" rx="10" fill="#ffb3c4"/><path d="M50 108v44" stroke="#fff" stroke-width="6"/><rect x="36" y="10" width="22" height="50" rx="7" fill="#ffb3c4"/><path d="M58 14h20v42H58z" fill="#fffdf8"/><path d="M58 24h20M58 35h20M58 46h20" stroke-width="3" stroke="#8cc8ef"/></svg>
+                <b :key="prepLeft">{{ prepLeft }}</b>
+                <svg viewBox="0 0 130 180" aria-hidden="true" stroke="#5a4636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M92 82q32-4 30 24t-36 28" fill="none" stroke-width="18"/><path d="M92 82q32-4 30 24t-36 28" fill="none" stroke="#ffe08a" stroke-width="8"/><path d="M10 50h86l-9 112q-1 10-12 10H31q-11 0-12-10z" fill="#ffe08a"/><ellipse cx="53" cy="50" rx="43" ry="12" fill="#bfe6fb"/><path d="M53 98l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="#fffdf8" stroke-width="4"/></svg>
+              </div>
+              <div class="lun-ps">拿出牙刷和杯子，擠好牙膏！</div>
+              <button class="hwp-btn sun" @click="prepGo">直接開始</button>
+            </template>
             <template v-if="lunchStage === 'timer'">
               <div class="lun-tn">{{ timerMode === 'gargle' ? '漱口' : '刷牙' }}</div>
               <div class="lun-td">{{ timerDoneMsg ? '時間到！' : fmtTimer(timers[timerMode].left) }}</div>
@@ -1130,7 +1180,7 @@
           </div>
           <div class="lun-bar">
             <span v-if="lunchStage !== 'clock'" class="lun-now">{{ currentTimeStr }}</span>
-            <button v-if="!lunchPlaying" class="hwp-btn" @click="playLunchNow">播影片</button><button v-else class="hwp-btn on" @click="stopLunch">停影片</button>
+            <button v-if="!lunchPlaying && !prepLeft" class="hwp-btn" @click="playLunchNow">播影片</button><button v-else class="hwp-btn on" @click="stopLunch">停影片</button>
             <button v-for="q in [['gargle', '漱口', 60], ['brush', '刷牙', 180]]" :key="q[0]" class="hwp-btn" :class="timerFocus && timerMode === q[0] ? 'sun' : 'sky'" @click="lunTimer(q[0])">{{ q[1] }} {{ Math.round((daily.settings[q[0] + 'Sec'] || q[2]) / 6) / 10 }} 分</button>
             <button v-if="teacherMode" class="hwp-btn" @click="lunBox = true">設定</button>
             <span v-if="teacherMode && !lunchAuto" class="lun-off">這台的自動播放和鬧鐘是關的</span>
@@ -1180,7 +1230,7 @@
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-black text-slate-600">
               <label class="flex items-center gap-1"><input type="checkbox" :checked="weeklyCfg().friendAuto" @change="weeklyCfg().friendAuto = $event.target.checked; saveData()" class="w-4 h-4" />星期五自動結算友你真好，時間</label>
               <input type="time" :value="weeklyCfg().friendTime" @change="weeklyCfg().friendTime = $event.target.value || '12:40'; saveData()" class="px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" />
-              <span class="text-slate-400 font-bold">（老師版開著時才會執行；所有裝置都會跳出視窗）</span></div>
+              <span class="text-slate-400 font-bold">（網頁開著就會執行，老師版、學生版都可以；所有裝置都會跳出視窗）</span></div>
             <div class="flex items-center gap-1.5 text-[11px] font-black text-slate-600">🚫 友你真好不計入的組別（測試組等，用逗號分開）：
               <input :value="(weeklyCfg().friendExclude || []).join(',')" @change="weeklyCfg().friendExclude = $event.target.value.split(/[,，\s]+/).map(Number).filter(n => n > 0); saveData()" class="w-24 px-1.5 py-0.5 rounded-lg border border-orange-200 bg-white" /></div>
             <div class="space-y-1 text-[11px] font-black text-slate-600">
@@ -1827,17 +1877,19 @@
   <!-- 確認與提示視窗：搬到 body 底部，固定浮在畫面最下方（不受頁面捲動影響） -->
   <teleport to="body">
 
-    <div v-if="limResult.show" class="fixed inset-0 z-[310] bg-black/70 flex items-center justify-center p-4" @click.self="closeLim">
-      <div class="w-full max-w-sm bg-white rounded-[2rem] shadow-2xl border-8 p-6 text-center space-y-3" :class="limResult.shiny && !limResult.spin ? 'border-amber-300' : 'border-fuchsia-300'">
-        <div v-if="limResult.spin" class="py-8 space-y-3"><div class="text-6xl animate-bounce">🌟</div><div class="text-lg font-black text-fuchsia-700">抽取中…</div></div>
-        <template v-else>
-          <div class="text-sm font-black text-fuchsia-700">{{ limResult.student ? limResult.student.name : '' }} 抽到了！</div>
-          <div class="w-36 h-36 mx-auto rounded-3xl p-2 animal-sphere overflow-hidden flex items-center justify-center" :class="(limResult.pet || {}).bg"><img :src="limResult.img" @error="handleImageError" data-name="寵" referrerpolicy="no-referrer" class="w-full h-full object-contain animal-3d-img" /></div>
-          <div class="text-2xl font-black text-slate-800">{{ limResult.shiny ? '✨ ' : '' }}{{ (limResult.pet || {}).name }}</div>
-          <div v-if="limResult.shiny" class="text-sm font-black text-amber-600">🎉 恭喜抽到異色版！</div>
-          <div class="text-[11px] font-bold text-slate-500">已放進限定收藏，可以在學生資料卡設為主寵或交換。</div>
-          <button @click="limResult.show = false" class="px-8 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-sky-500 text-white font-black text-base shadow">太棒了</button>
-        </template>
+    <div v-if="limResult.show" class="hwp zy ph gac lim" @click.self="closeLim">
+      <div class="hwp-box ph-box gac-box" role="dialog" aria-label="抽到限定寶可夢">
+        <div class="gac-t">{{ limResult.student ? limResult.student.seatNumber + ' 號 ' + limResult.student.name : '' }} 抽到了！</div>
+        <div class="gac-res" :style="{ backgroundImage: 'url(' + sceneConf.bg + ')' }">
+          <div class="gac-rain" aria-hidden="true"><i v-for="n in 22" :key="n" :style="{ left: n * 61 % 100 + '%', width: 16 + n % 4 * 6 + 'px', animationDelay: -n * .43 + 's', animationDuration: 3.4 + n % 3 * .8 + 's' }" v-html="gacArt[n % gacArt.length]"></i></div>
+          <div class="gac-card r4">
+            <div class="gac-star"><span>{{ limResult.shiny ? '異色限定寶可夢' : '限定寶可夢' }}</span></div>
+            <img class="gac-pet" :src="limResult.img" @error="handleImageError" data-name="寵" referrerpolicy="no-referrer" alt="" />
+            <div class="gac-n">{{ (limResult.pet || {}).name }}</div>
+          </div>
+          <div class="gac-say">已經放進寵物屋的「收藏」</div>
+          <div class="gac-say">{{ gacEnd }} 秒後自動關閉</div>
+        </div>
       </div>
     </div>
 
@@ -1973,25 +2025,25 @@
       </div>
     </div>
     <div v-if="leavePop.show" class="hwp ph lvp" @click.self="closeLeavePop">
-      <div class="hwp-box ph-box zy" role="dialog" aria-label="放學前檢查">
-        <div class="ph-head"><span class="hwp-h">放學前檢查</span><button class="hwp-btn" @click="closeLeavePop">關閉</button></div>
+      <div ref="lvpBox" class="hwp-box ph-box zy" role="dialog" aria-label="放學前檢查">
+        <div class="ph-head"><span class="hwp-h">放學前檢查</span><button class="hwp-btn sky lvp-x" @click="closeLeavePop">知道了</button></div>
         <div class="lvp-main">
           <section v-if="leavePop.photo || leavePop.lines.length" class="lvp-home">
             <h3>要帶回家的功課</h3>
-            <img v-if="leavePop.photo" :src="leavePop.photo" alt="聯絡簿照片">
+            <img v-if="leavePop.photo" :src="leavePop.photo" alt="聯絡簿照片" @load="lvpFit">
             <ol v-else><li v-for="(l, i) in leavePop.lines" :key="i"><b>{{ i + 1 }}</b><span>{{ l }}</span></li></ol>
           </section>
           <section v-if="leavePop.rows.length" class="lvp-todo">
-            <h3>還沒完成，放學前記得補好</h3>
-            <div v-for="r in leavePop.rows" :key="r.id" class="lvp-row">
-              <div class="lvp-t"><small v-if="r.md">{{ r.md }}</small>{{ r.title }}</div>
-              <div v-if="r.miss.length" class="lvp-n no"><span>還沒交</span><b v-for="n in r.miss" :key="n">{{ n }}</b></div>
-              <div v-if="r.fix.length" class="lvp-n fix"><span>要訂正</span><b v-for="n in r.fix" :key="n">{{ n }}</b></div>
+            <h3>還沒完成，放學前記得補好<span class="lvp-k"><i></i>還沒交<i class="f"></i>要訂正</span></h3>
+            <div class="lvp-rows">
+              <div v-for="r in leavePop.rows" :key="r.id" class="lvp-row">
+                <span class="lvp-t"><small v-if="r.md">{{ r.md }}</small>{{ r.title }}</span>
+                <span class="lvp-n"><b v-for="n in r.miss" :key="n" :aria-label="n + ' 號還沒交'">{{ n }}</b><b v-for="n in r.fix" :key="'f' + n" class="f" :aria-label="n + ' 號要訂正'">{{ n }}</b></span>
+              </div>
             </div>
           </section>
-          <section v-else class="lvp-ok">全班作業都完成了！</section>
+          <section v-else-if="!leavePop.photo && !leavePop.lines.length" class="lvp-ok">全班作業都完成了！</section>
         </div>
-        <button class="hwp-btn sun lvp-go" @click="closeLeavePop">知道了</button>
       </div>
     </div>
 
@@ -2157,8 +2209,9 @@
         <div class="ph-head"><span class="ph-title">午餐設定</span><button class="hwp-btn" @click="lunBox = false">關閉</button></div>
         <h3>影片</h3>
         <label>YouTube 網址<input class="hwp-in" v-model="daily.settings.videoUrl" @change="saveDaily" placeholder="貼上影片或播放清單網址"></label>
-        <label>幾點自動播放<input type="time" class="sc-time" v-model="daily.settings.lunchTime" @change="saveDaily"></label>
+        <label>影片幾點開始<input type="time" class="sc-time" v-model="daily.settings.lunchTime" @change="saveDaily"></label>
         <div class="hwp-row"><button class="hwp-btn" :class="lunchAuto ? 'mint' : ''" :aria-pressed="lunchAuto" @click="toggleLunchAuto">這台自動播放和響鬧鐘：{{ lunchAuto ? '開' : '關' }}</button><button class="hwp-btn" @click="lunBox = false; testLunch()">測試播放</button></div>
+        <div class="hwp-row"><label>提早提醒準備刷牙<input type="number" min="0" max="300" step="5" class="sc-time" style="width:90px" :value="prepSec" @change="daily.settings.prepSec = Math.max(0, Math.min(300, Math.round(Number($event.target.value)) || 0)); saveDaily()">秒（填 0 就不提醒）</label><button class="hwp-btn" @click="prepSay(PREP_SAY)">試聽語音</button></div>
         <h3>計時</h3>
         <div class="hwp-row"><label v-for="q in [['gargle', '漱口', 60], ['brush', '刷牙', 180]]" :key="q[0]">{{ q[1] }}<input type="number" min="0.5" max="60" step="0.5" class="sc-time" style="width:90px" :value="(daily.settings[q[0] + 'Sec'] || q[2]) / 60" @change="setTimerMin(q[0], $event.target.value)">分鐘</label></div>
         <h3>鬧鐘</h3>
@@ -2294,65 +2347,46 @@
   </div>
 
   <!-- 彈窗 2：🎰 扭蛋特效 Modal -->
-  <div v-if="showGachaModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3">
-    <div class="zy-big bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900 text-white rounded-3xl p-6 max-w-md w-full shadow-2xl border-4 border-amber-400 relative text-center space-y-4">
-      <h3 class="text-xl font-black text-amber-300 flex items-center justify-center gap-2">
-        <i class="fa-solid fa-volcano text-amber-400"></i> 神秘幸運扭蛋機
-      </h3>
-
-      <div v-if="isGachaSpinning" class="py-8 space-y-4">
-        <div class="w-28 h-28 mx-auto relative flex items-center justify-center">
-          <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-rose-500 via-amber-400 to-yellow-300 shadow-2xl border-4 border-white animate-gacha-shake flex items-center justify-center text-4xl">
-            🔮
-          </div>
-        </div>
-        <div class="text-lg font-black text-yellow-200 tracking-wider animate-pulse">
-          扭蛋滾動中，幸運降臨…
-        </div>
+  <div v-if="showGachaModal" class="hwp zy ph gac">
+    <div class="hwp-box ph-box gac-box" :class="{ wild: gacStep === 'card' && (gachaResultCard || {}).isWildcard }" role="dialog" aria-label="扭蛋機">
+      <div class="gac-t">{{ gacStep === 'card' ? (gachaDrawingStudent || {}).seatNumber + ' 號 ' + (gachaDrawingStudent || {}).name + ' 抽到了！' : '扭蛋機' }}</div>
+      <div v-if="gacStep !== 'card'" class="gac-stage" :class="'s-' + gacStep">
+        <img class="gac-bg" :src="sceneConf.bg" alt="" />
+        <svg class="gac-m" viewBox="0 0 300 380" aria-hidden="true" stroke="#5a4636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="150" cy="366" rx="118" ry="11" fill="#5a4636" opacity=".18" stroke="none"/>
+          <path d="M84 340v24M216 340v24" stroke-width="16"/>
+          <circle cx="150" cy="128" r="104" fill="#eef9ff" fill-opacity=".92"/>
+          <g v-for="(c, i) in gacBalls" :key="i" :transform="'translate(' + c[0] + ' ' + c[1] + ')'"><g class="gac-c" :style="{ animationDelay: -i * .13 + 's', animationDuration: .62 + i % 4 * .11 + 's' }" stroke-width="3.5"><circle r="21" fill="#fffdf8"/><path d="M-21 0a21 21 0 0 1 42 0z" :fill="c[2]"/><path d="M-11-10a13 13 0 0 1 7-5" fill="none" stroke="#fff" stroke-width="3.5"/></g></g>
+          <path d="M74 84a86 86 0 0 1 42-42" fill="none" stroke="#fff" stroke-width="11"/>
+          <path d="M98 34q52-34 104 0l-8 12q-44-22-88 0z" fill="#ffd56b"/><circle cx="150" cy="12" r="9" fill="#ff9fb2"/>
+          <path d="M50 222q100 34 200 0l12 112q1 12-12 12H50q-13 0-12-12z" fill="#ffc6d3"/>
+          <path d="M50 222q100 34 200 0l2 17q-102 33-204 0z" fill="#ffd56b"/>
+          <g class="gac-k"><circle cx="104" cy="294" r="29" fill="#fffdf8"/><path d="M104 273v42" stroke-width="13"/><path d="M104 274v40" stroke="#ffd56b" stroke-width="6"/></g>
+          <path d="M166 326v-26a30 30 0 0 1 60 0v26z" fill="#8a6a50"/><path d="M158 326h76v11h-76z" fill="#fffdf8"/>
+        </svg>
+        <div v-if="gacStep !== 'turn'" class="gac-ball"><svg viewBox="-60 -60 120 120" aria-hidden="true" stroke="#5a4636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="gacRb" x1="0" x2="1"><stop offset="0" stop-color="#ffb3c4"/><stop offset=".35" stop-color="#ffe08a"/><stop offset=".65" stop-color="#b5e8c4"/><stop offset="1" stop-color="#b9d8fb"/></linearGradient></defs>
+          <g class="gac-lo"><path d="M-52 3a52 52 0 0 0 104 0z" fill="#fffdf8"/></g>
+          <g class="gac-up"><path d="M-52 3a52 52 0 0 1 104 0z" :fill="gacColor"/><path d="M-32-22a36 36 0 0 1 18-14" fill="none" stroke="#fff" stroke-width="8"/><path d="M-52 3h104" stroke-width="8"/></g></svg></div>
+        <div v-if="gacStep === 'open'" class="gac-burst" aria-hidden="true"><i v-for="n in gacRank > 2 ? 30 : gacRank > 1 ? 22 : 14" :key="n" :style="{ '--a': n * 137.5 + 'deg', '--d': 17 + n % 5 * 6 + 'cqh', '--z': 20 + n % 4 * 7 + 'px' }" v-html="gacArt[n % gacArt.length]"></i></div>
+        <div v-if="gacStep === 'egg'" class="gac-say gac-tap">會是什麼呢？</div>
       </div>
-
-      <div v-else-if="gachaResultCard" class="py-4 space-y-4 animate-card-pop">
-        <div class="text-base font-black text-amber-300">🎉 恭喜你獲得特權卡！</div>
-
-        <div class="p-5 rounded-2xl border-4 bg-gradient-to-b shadow-2xl text-slate-900 space-y-2 relative overflow-hidden"
-             :class="gachaResultCard.rarity === 'SSR' ? 'from-amber-200 via-yellow-300 to-amber-400 border-yellow-200 ring-4 ring-amber-300/50' : gachaResultCard.rarity === 'SR' ? 'from-purple-200 via-pink-200 to-purple-300 border-purple-300' : 'from-slate-100 to-slate-200 border-slate-300'">
-          
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-900 text-white shadow">
-              {{ gachaResultCard.rarity }}
-            </span>
-            <span class="text-[10px] font-bold text-slate-700">CLASS SPECIAL CARD</span>
-          </div>
-
-          <div class="text-3xl font-black py-2 tracking-wide text-indigo-950" v-html="zyHtml(gachaResultCard.name)"></div>
-
-          <p v-if="gachaResultCard.isWildcard" class="text-base font-extrabold text-purple-900 bg-white/80 p-2 rounded-xl border">
-            ✨ 這是萬能指定卡，可以自己選一張喜歡的卡！
-          </p>
+      <div v-else-if="gachaResultCard" class="gac-res" :style="{ backgroundImage: 'url(' + sceneConf.bg + ')' }">
+        <div v-if="gacRank > 1" class="gac-rain" aria-hidden="true"><i v-for="n in gacRank > 2 ? 18 : 9" :key="n" :style="{ left: n * 61 % 100 + '%', width: 16 + n % 4 * 6 + 'px', animationDelay: -n * .43 + 's', animationDuration: 3.4 + n % 3 * .8 + 's' }" v-html="gacArt[n % gacArt.length]"></i></div>
+        <div class="gac-card" :class="'r' + gacRank">
+          <div class="gac-star" :aria-label="['', '普通', '稀有', '超稀有'][gacRank]"><svg v-for="n in gacRank" :key="n" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10l3 6.6 7 .8-5.200 4.900 1.400 7L0 5.700-6.200 9.300l1.400-7L-10-2.600l7-.8z" fill="#ffd54f" stroke="#5a4636" stroke-width="2" stroke-linejoin="round"/></svg><span>{{ ['', '普通', '稀有', '超稀有'][gacRank] }}</span></div>
+          <div class="gac-ic">{{ gacName[0] }}</div>
+          <div class="gac-n" v-html="zyHtml(gacName[1])"></div>
         </div>
-
-        <div v-if="gachaResultCard.isWildcard" class="space-y-2 pt-2">
-          <div class="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto custom-scroll p-1">
-            <button v-for="cardOption in availableSelectCards" :key="cardOption.id" @click="wildcardSelectId = cardOption.id"
-                    :class="['zy-big w-full px-3 py-2 rounded-xl text-lg font-black text-slate-900 border-2 transition text-left flex items-center justify-between gap-2', wildcardSelectId === cardOption.id ? 'bg-amber-200 border-amber-500 ring-2 ring-amber-400' : 'bg-white border-amber-200']">
-              <span v-html="zyHtml(cardOption.name)"></span><span class="text-xs font-black px-1.5 rounded bg-indigo-600 text-white">{{ cardOption.rarity }}</span>
-            </button>
-          </div>
-          <button @click="confirmWildcardFromGacha" :disabled="!wildcardSelectId" class="w-full py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-black text-lg rounded-xl shadow-lg transition disabled:opacity-50">
-            ✨ 確定拿這張
-          </button>
-        </div>
-        <div v-else class="flex space-x-2 pt-2">
-          <button @click="showGachaModal = false" class="flex-1 py-3 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-900 font-black text-lg rounded-xl shadow-lg hover:scale-105 transition">
-            收下卡片
-          </button>
-        </div>
+        <template v-if="gachaResultCard.isWildcard">
+          <div class="gac-say" v-html="zyHtml('選一張你最喜歡的卡')"></div>
+          <div class="gac-pick"><button v-for="c in availableSelectCards" :key="c.id" :class="{ on: wildcardSelectId === c.id }" :aria-pressed="wildcardSelectId === c.id" @click="wildcardSelectId = c.id" v-html="zyHtml(c.name)"></button></div>
+          <button class="hwp-btn sun gac-ok" :disabled="!wildcardSelectId" @click="confirmWildcardFromGacha">就選這張</button>
+        </template>
+        <div v-else class="gac-say">{{ gacEnd }} 秒後自動關閉</div>
       </div>
     </div>
   </div>
-
-  <!-- 彈窗 3：✨ 自選指定卡片 Modal -->
-  <div v-if="showCardSelectModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-3">
+<div v-if="showCardSelectModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-3">
     <div class="zy-big bg-white rounded-3xl p-5 max-w-xl w-full shadow-2xl space-y-4 border-4 border-amber-400 relative max-h-[90vh] flex flex-col">
       <button @click="showCardSelectModal = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-2xl"></i></button>
 
@@ -2939,6 +2973,7 @@ const PET_BALL_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns
 const SCENE_CONF = {
   bg: 'bg/forest.webp',              // 背景圖路徑，例如 'bg/forest.png'；留空就用內建畫的草地
   headBg: 'bg/head.jpg',            // 上方列底圖（左右重複）
+  gacSec: 10,                       // 扭蛋結果顯示幾秒後自動收好
   giftSec: 3,                       // 兌換完幾秒後自動關
   lunchSec: 20,                     // 從午餐頁進來沒人碰，幾秒後自動關
   houseBg: 'bg/house.jpg',           // 寵物屋背景圖
@@ -3077,7 +3112,7 @@ const PET_EGG_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/
 // 注音字型挑錯讀音時，用這裡的規則蓋上正確注音：[正規式（比對到的最後一個字才換）, 注音符號, 聲調]
 const ZY_RULES = [
   [/(?<=[組位分餐潔序班隊副老校社部科])長/g, ['ㄓ','ㄤ'], 'ˇ'],   // 組長、加分長、午餐長、整潔長、午休秩序長…
-  [/一(?=[次件條])/g, ['ㄧ'], 'ˊ'],                                 // 一次（一＋四聲＝二聲）
+  [/一(?=[次件條下])/g, ['ㄧ'], 'ˊ'],                                 // 一次（一＋四聲＝二聲）
   [/一(?=[張個本枝支隻])/g, ['ㄧ'], 'ˋ'],                             // 一張（一＋一二三聲＝四聲）
   [/更(?=換)/g, ['ㄍ','ㄥ'], 'ˋ'],                                   // 更換
 ];
@@ -4110,7 +4145,7 @@ const __app = createApp({
       showProfileModal: false,
       profileStudent: null,
 
-      showGachaModal: false,
+      showGachaModal: false, prepLeft: 0, gacStep: '', gacEnd: 0, gacLim: null, gacArt: [FX_ART[0], FX_ART[1], FX_ART[0].replace('#fffefa', '#ffd9e2').replace(/#fffefa/g, '#ffd9e2')], gacBalls: [[78, 168, '#ffb3c4'], [118, 192, '#b9d8fb'], [160, 198, '#ffe08a'], [202, 184, '#b5e8c4'], [226, 154, '#d9c6f8'], [96, 138, '#b5e8c4'], [140, 158, '#d9c6f8'], [182, 152, '#ffb3c4'], [122, 112, '#ffe08a'], [164, 116, '#b9d8fb'], [204, 118, '#ffe08a']],
       isGachaSpinning: false,
       gachaResultCard: null,
       gachaDrawingStudent: null,
@@ -4137,6 +4172,8 @@ const __app = createApp({
   watch: {
     className(v) { if (!this.parentMode) document.title = '智慧班級經營' + (v ? '-' + v : ''); },
     sceneShow(v) { if (v) setTimeout(() => this.hwSayNext(), 700); },
+    'leavePop.show'(v) { if (v) { this.lvpFit(); try { document.fonts.ready.then(() => this.lvpFit()); } catch (e) {} } },
+    'limResult.show'(v) { if (v) this.gacAuto(() => { this.limResult.show = false; }); else clearInterval(this._gcI); },
     sceneAllDone(v) { if (v) this.sceneFull = true; },
     teacherMode(v) { if (!this.visiblePages.some(p => p.id === this.currentTab)) this.currentTab = 'dashboard'; },
     currentTab(v) { if (v === 'weekly') this.students.forEach(st => this.checkWeekly(st)); }
@@ -4233,6 +4270,9 @@ const __app = createApp({
       }
       return out;
     },
+    gacRank() { return this.gacLim ? 4 : { SSR: 3, SR: 2 }[(this.gachaResultCard || {}).rarity] || 1; },
+    gacColor() { return ['', '#b9d8fb', '#d0b8f7', '#ffd56b', 'url(#gacRb)'][this.gacRank]; },
+    gacName() { const m = /^([^\p{L}\p{N}]+)(.+)$/u.exec((this.gachaResultCard || {}).name || ''), n = (m ? m[2] : (this.gachaResultCard || {}).name || ''); return [m && m[1].trim() || '\u{1F381}', n.replace(/\s*[(\uFF08][^)\uFF09]*[)\uFF09]$/, '') || n]; },
     limitedActive() { const c = this.limitedCfg(); return !!(c.on && (c.pool.some(id => this.petById(id)) || c.shinyPool.some(id => this.petById(id)))); },
     // 每週輪替：1 隻稀有主角（原色＋異色）＋ N 隻「只抽異色版」，每週一換
     weekPlan() {
@@ -4409,7 +4449,9 @@ const __app = createApp({
     hwCfgDays() { const h = this.homeworkList.find(x => x.id === this.hwCfgId); return h ? this.hwDays(h) : 0; },
     dashCells() { return this.sortedStudents; },
     // 午餐頁中間要顯示什麼：倒數計時 > 影片 > 大時鐘
-    lunchStage() { return this.timerFocus ? 'timer' : (this.lunchPlaying ? 'video' : 'clock'); },
+    prepSec() { const n = this.daily.settings.prepSec; return n === undefined || n === null ? 30 : Number(n) || 0; },
+    PREP_SAY() { return '要刷牙囉！請拿出牙刷和杯子，擠好牙膏！'; },
+    lunchStage() { return this.prepLeft ? 'prep' : this.timerFocus ? 'timer' : (this.lunchPlaying ? 'video' : 'clock'); },
     studentsBySeatNo() { return (this.students || []).slice().sort((a, b) => (Number(a.seatNumber) || 0) - (Number(b.seatNumber) || 0)); },
     sortedStudents() {
       const list = [...this.filteredStudents];
@@ -4475,7 +4517,8 @@ const __app = createApp({
       try { const r = fn(); if (r && r.catch) r.catch(e => this.reportError(name, e)); }
       catch (e) { this.reportError(name, e); }
     };
-    step('讀取本機資料', () => this.loadLocalData());
+    window.addEventListener('resize', () => requestAnimationFrame(() => this.lvpFit()));
+    step('讀取本機資料', () => {this.loadLocalData(); this._ready = true; });
     document.addEventListener('pointerdown', () => { this.unlockAudio(); this.lastTouch = Date.now(); }, { passive: true });
     setInterval(() => this.checkIdle(), 15000);
     if (this.lunchAuto) setTimeout(() => this.loadYT().catch(() => {}), 3000);
@@ -4782,7 +4825,8 @@ const __app = createApp({
       const toMin = hm => { const m = /^(\d\d):(\d\d)$/.exec(hm || ''); return m ? (+m[1]) * 60 + (+m[2]) : -1; };
       // 午餐影片：到時間（3 分鐘內）還沒播過就跳到午餐頁開始播放
       const lt = toMin(this.daily.settings.lunchTime || '12:30');
-      if (lt >= 0 && mins >= lt && mins < lt + 3 && this._lunchFired !== this.todayK && pkYT(this.daily.settings.videoUrl)) {
+      const ls = mins * 60 + now.getSeconds() - lt * 60;   // 離影片開始幾秒；提早「準備刷牙」的秒數開始提醒，影片才會準時
+      if (lt >= 0 && ls >= -this.prepSec && ls < 180 && this._lunchFired !== this.todayK && pkYT(this.daily.settings.videoUrl)) {
         this._lunchFired = this.todayK;
         try { localStorage.setItem('pk_lunchFired', this.todayK); } catch (e) {}
         this.currentTab = 'lunch';
@@ -4843,7 +4887,10 @@ const __app = createApp({
       });
       return this._ytP;
     },
-    async playLunchNow() {
+    playLunchNow() {
+      if (this.prepSec > 0 && pkYT(this.daily.settings.videoUrl)) this.prepStart(); else this.playLunchVideo();
+    },
+    async playLunchVideo() {
       const v = pkYT(this.daily.settings.videoUrl);
       if (!v) { this.notify('請先貼上 YouTube 網址'); return; }
       this.lunchPlaying = true; this.ytMuted = false; this.ytMsg = ''; this.ytWatch();
@@ -4888,7 +4935,7 @@ const __app = createApp({
       try { localStorage.setItem('pk_lunchAuto', this.lunchAuto ? '1' : '0'); } catch (e) {}
       if (this.lunchAuto) { this.unlockAudio(); this.showToast('這台已啟用：到時間會自動播放午餐影片、響鬧鐘'); } else this.showToast('這台已停用自動播放與鬧鐘');
     },
-    stopLunch() { this.lunchPlaying = false; this.destroyPlayer(); const h = document.getElementById('ytHost'); if (h) h.innerHTML = ''; this.ytMuted = false; this.ytMsg = ''; },
+    stopLunch() { this.prepStop(); this.lunchPlaying = false; this.destroyPlayer(); const h = document.getElementById('ytHost'); if (h) h.innerHTML = ''; this.ytMuted = false; this.ytMsg = ''; },
     async brushTap(st) {
       const r = this.ensureDay();
       if (r.brush[st.id]) {
@@ -5383,7 +5430,7 @@ const __app = createApp({
       this.todayK = pkTodayKey();
       // 午餐播放與鬧鐘：只在這台有開「自動執行」、週一到週五才會動作
       if (!this.parentMode) { this.checkPages(now); if (this.lunchAuto) this.checkTimedEvents(now); }
-      if (!this.parentMode) { this.checkFriendAuto(now); this.checkFriendPopup(); this.checkLeave(now); }
+      if (!this.parentMode && this._ready) { this.checkFriendAuto(now); this.checkFriendPopup(); this.checkLeave(now); }
     },
 
     // 梯度經驗值計算精確實作
@@ -5903,6 +5950,8 @@ const __app = createApp({
       if (!top || top.avg <= 0) { this.notify('這個星期還沒有人加到分'); return; }
       const exp = Number(this.weeklyCfg().friendExp) || 0;
       if (!(await this.askConfirm(`結算「友你真好」：第 ${top.g} 組（平均每人 +${top.avg.toFixed(1)}）每人加 ${exp} 分並獲得徽章。\n每週只能結算一次，確定嗎？`))) return;
+      if (this.cfg().endpoint) await this.pullFromCloud(false);
+      if (this.friendDone) { this.notify('這個星期已經結算過了'); return; }
       this.doSettleFriend();
     },
     doSettleFriend() {
@@ -5925,7 +5974,7 @@ const __app = createApp({
       this.showFriendPopup(wk.friend);
       return true;
     },
-    // 星期五到了設定的時間（預設 12:40）自動結算；只有老師版會動作，避免兩台同時結算
+    // 星期五到了設定的時間（預設 12:40）自動結算；老師版、學生版都會動作（見 checkFriendAuto）
     // ---------- 放學前檢查：自動跳出「要帶回家的功課」＋「還沒完成的作業名單」 ----------
     boardLines() {
       const off = this.daily.settings.boardNumOff || {}, out = [];
@@ -5983,7 +6032,6 @@ const __app = createApp({
       this.showLeavePop(true);
     },
     checkFriendAuto(now) {
-      if (!this.teacherMode) return;
       const c = this.weeklyCfg();
       if (!c.friendAuto) return;
       // 本週最後一個上課日（週五放假就是週四）才自動結算
@@ -5994,9 +6042,35 @@ const __app = createApp({
       const k = pkTodayKey();
       if (this._friendTry === k) return;
       // 雲端設定好了的話，要先讀到雲端資料才結算，避免用舊資料算錯
-      if (this.cfg().endpoint && !this._baseState) return;
+      if (this.cfg().endpoint) { if (this._baseState) this.friendClaim(k); return; }
       this._friendTry = k;
       this.doSettleFriend();
+    },
+    // 有雲端時：先到雲端登記「這週由這台結算」，登記成功的那一台才加分，其他台只會同步結果
+    async friendClaim(k) {
+      if (this._frBusy || Date.now() < (this._frNext || 0) || this._dirty || this._pushing) return;
+      const top = this.groupStandings[0], mon = this.weekKey;
+      if (!top || top.avg <= 0) return;
+      const me = this._frId || (this._frId = Math.random().toString(36).slice(2));
+      this._frBusy = true; this._frNext = Date.now() + 8000;
+      try {
+        if (this._frOwn !== mon) {
+          const cur = await this.gas('GET', { action: 'load' });
+          if (!cur.state) return;
+          const st = JSON.parse(JSON.stringify(cur.state));
+          st.daily = st.daily || {}; st.daily.weekly = st.daily.weekly || {};
+          const w = st.daily.weekly[mon] = st.daily.weekly[mon] || {};
+          if (w.friend) { await this.pullFromCloud(false); return; }
+          if (w.fc && w.fc.by !== me && Date.now() - w.fc.t < 1800000) { this._frNext = Date.now() + 20000; return; }
+          w.fc = { by: me, t: Date.now() };
+          await this.gas('POST', { action: 'save' }, { state: st, base: cur.rev });
+          this._frOwn = mon;
+        }
+        await this.pullFromCloud(false);
+        if (this.friendDone || this._dirty || this._pushing || (this.weekAw(mon).fc || {}).by !== me) return;
+        this._friendTry = k;
+        this.doSettleFriend();
+      } catch (e) {} finally { this._frBusy = false; }
     },
     showFriendPopup(f) {
       if (!f) return;
@@ -6507,7 +6581,9 @@ const __app = createApp({
     },
 
     // 抽卡扭蛋
+    // 轉動 → 掉蛋 → 自己打開 → 卡片 → 自己收好，全程不用碰螢幕。結果一開始就抽好、存好，中途關掉也不會白扣分
     drawGacha(student) {
+      if (this.isGachaSpinning || this.showGachaModal) return;
       if (student.score < 50) {
         this.notify('經驗值不足 50 EXP，無法啟動扭蛋機！');
         return;
@@ -6515,31 +6591,127 @@ const __app = createApp({
       this.addScore(student, -50, '消耗 EXP 啟動扭蛋機', '🎲 扭蛋');
       student.gachaN = (student.gachaN || 0) + 1;
       this.gachaDrawingStudent = student;
-      this.showGachaModal = true;
-      this.isGachaSpinning = true;
-      this.gachaResultCard = null;
       this.wildcardSelectId = '';
-
-      setTimeout(() => {
-        this.isGachaSpinning = false;
-        // 小機率改抽到限定寶可夢（和一般扭蛋合在一起）
-        if (this.limitedActive && this.limitedLeftToday(student) > 0 && Math.random() * 100 < (Number(this.limitedCfg().rate) || 0)) {
-          this.showGachaModal = false;
-          this.grantLimited(student);
-          return;
-        }
-        const cardPicked = { ...this.pickGachaCard() };
-        this.gachaResultCard = cardPicked;
-
+      let card = null; this.gacLim = null;
+      // 小機率改抽到限定寶可夢（和一般扭蛋合在一起）
+      if (this.limitedActive && this.limitedLeftToday(student) > 0 && Math.random() * 100 < (Number(this.limitedCfg().rate) || 0) && this.grantLimited(student)) {
+        this.gacLim = { ...this.limResult }; this.limResult.show = false;
+      } else {
+        card = { ...this.pickGachaCard() };
         if (!student.cards) student.cards = [];
-        if (!cardPicked.isWildcard) {
-          student.cards.push(cardPicked);
-          this.saveData();
-        }
-      }, 1500);
+        if (!card.isWildcard) student.cards.push(card);
+      }
+      this.gachaResultCard = card;
+      this.saveData();
+      this.gacStep = 'turn'; this.isGachaSpinning = true; this.showGachaModal = true;
+      clearTimeout(this._gcT);
+      [0, .28, .56, .84, 1.12, 1.4, 1.68].forEach(t => this.gacTone(330 + t * 60, t, .1, .16, 'triangle'));
+      this._gcT = setTimeout(() => {
+        this.gacStep = 'drop';
+        [[520, .28], [430, .52], [380, .7]].forEach(n => this.gacTone(n[0], n[1], .12, .3));
+        this._gcT = setTimeout(() => { this.gacStep = 'egg'; this._gcT = setTimeout(() => this.gacOpen(), 2400); }, 1000);
+      }, 2000);
+    },
+    gacOpen() {
+      if (this.gacStep !== 'egg' || !this.showGachaModal) return;
+      clearTimeout(this._gcT); this.gacStep = 'open';
+      (this.gacRank > 2 ? [523, 659, 784, 1047, 1319] : this.gacRank > 1 ? [523, 659, 784, 1047] : [523, 659, 784]).forEach((f, i) => this.gacTone(f, .05 + i * .11, .3, .22));
+      this._gcT = setTimeout(() => {
+        this.isGachaSpinning = false;
+        if (this.gacLim) { this.showGachaModal = false; this.limResult = { ...this.gacLim, show: true }; this.gacLim = null; }
+        else { this.gacStep = 'card'; if (!this.gachaResultCard.isWildcard) this.gacAuto(() => { this.showGachaModal = false; }); }
+      }, 850);
+    },
+    gacAuto(done) {
+      clearInterval(this._gcI); this.gacEnd = SCENE_CONF.gacSec;
+      this._gcI = setInterval(() => { if (--this.gacEnd <= 0) { clearInterval(this._gcI); done(); } }, 1000);
+    },
+    gacTone(f, at, dec, vol, type, force) {
+      try {
+        if (this.muted && !force) return;
+        const ac = this._ac || (this.unlockAudio(), this._ac); if (!ac) return;
+        if (ac.state === 'suspended') ac.resume();
+        const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || 'sine'; o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dec);
+        o.start(t); o.stop(t + dec + .05);
+      } catch (e) {}
+    },
+    // ---------- 準備刷牙：鈴聲＋語音＋倒數節奏，數完自動播影片 ----------
+    prepSay(text) {
+      try {
+        const sy = window.speechSynthesis; if (!sy) return;
+        const vs = sy.getVoices().filter(v => /^zh[-_](TW|Hant)/i.test(v.lang));
+        const u = this._utt = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-TW'; u.rate = 1; u.pitch = 1.1; u.volume = 1;
+        const v = vs.find(x => /Hsiao/i.test(x.name) && /Natural|Online/i.test(x.name)) || vs.find(x => /Natural|Online/i.test(x.name)) || vs[0];
+        if (v) u.voice = v;
+        sy.cancel(); sy.speak(u);
+      } catch (e) {}
+    },
+    prepStart() {
+      if (this.prepLeft) return;
+      this.stopLunch(); this.unlockAudio();
+      ['gargle', 'brush'].forEach(k => this.resetTimer(k));
+      try { window.speechSynthesis.getVoices(); } catch (e) {}   // 先叫醒語音清單
+      this.loadYT().catch(() => {});
+      [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => this.gacTone(f, .05 + i * .16, .35, .55, 'triangle', true));
+      this._prSay = setTimeout(() => this.prepSay(this.PREP_SAY), 1300);
+      const end = Date.now() + this.prepSec * 1000, total = this.prepSec;
+      this.prepLeft = total;
+      this._prI = setInterval(() => {
+        const left = Math.ceil((end - Date.now()) / 1000);
+        if (left === this.prepLeft) return;
+        if (left <= 0) { this.prepGo(); return; }
+        this.prepLeft = left;
+        if (left === 10 && total > 15) this.prepSay('還有 10 秒！');
+        const fast = left <= 10, vol = total - left < 7 || (fast && left > 8) ? .08 : .28;   // 語音在說話時節奏小聲一點
+        (fast ? [0, .25, .5, .75] : [0, .5]).forEach((t, i) => this.gacTone([523, 659, 784, 659][(fast ? i : (left % 2) * 2 + i) % 4] * (fast ? 1.335 : 1), t, .16, vol, 'triangle', true));
+      }, 100);
+    },
+    prepStop() {
+      clearInterval(this._prI); clearTimeout(this._prSay);
+      if (this.prepLeft) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      this.prepLeft = 0;
+    },
+    prepGo() {
+      if (!this.prepLeft) return;
+      this.prepStop();
+      [1047, 1568].forEach((f, i) => this.gacTone(f, i * .14, .5, .45, 'triangle', true));
+      this.playLunchVideo();
     },
 
-    // 抽卡機率：SSR 15%、SR 35%、N 50%（先抽稀有度，再在該稀有度內隨機）
+    // 放學前檢查：一個畫面看完、不用捲。先試原本排法（聯絡簿一欄或兩欄，挑字最大的）→ 放不下就排緊 → 還是放不下才一起縮小
+    lvpFit() {
+      this.$nextTick(() => {
+        const b = this.$refs.lvpBox; if (!b) return;
+        if (window.ResizeObserver && this._lvEl !== b) { this._lvEl = b; if (this._lvO) this._lvO.disconnect(); let lw = b.parentElement.clientWidth; this._lvO = new ResizeObserver(e => { const x = e[0].target.clientWidth; if (x && x !== lw) { lw = x; requestAnimationFrame(() => this.lvpFit()); } }); this._lvO.observe(b.parentElement); }
+        const el = b.parentElement, p = el.style, small = window.innerWidth <= 640, min = small ? 24 : 32, ok = () => b.scrollHeight <= b.clientHeight + 1;
+        const lh = v => p.setProperty('--lh', v + 'px'), lt = v => p.setProperty('--lt', v), li = v => p.setProperty('--li', v + 'px');
+        const spans = [...b.querySelectorAll('.lvp-home li span')], rows = v => spans.reduce((n, s) => n + Math.round(s.offsetHeight / (v * 1.25)), 0);
+        const mode = (tight, two) => { el.classList.toggle('tight', tight); el.classList.toggle('two', two); };
+        const grow = (set, lo, hi, step, good) => { let v = lo; set(v); while (v + step <= hi) { set(v + step); if (!good(v + step)) { set(v); break; } v += step; } return v; };
+        lt(1); lh(min); li(small ? 150 : 220);
+        let best = null;
+        for (const tight of [false, true]) {
+          for (const two of (small || spans.length < 3 ? [false] : [false, true])) {
+            mode(tight, two); lh(min);
+            if (!ok()) continue;
+            const r0 = rows(min), v = spans.length ? grow(lh, min, small ? 40 : this.leavePop.rows.length ? Math.max(56, Math.min(84, window.innerWidth * .052)) : Math.max(64, Math.min(120, window.innerWidth * .08)), 2, x => ok() && rows(x) <= r0) : min;
+            if (!best || v > best.v + 4) best = { tight, two, v };
+          }
+          if (best) break;
+        }
+        if (best) {
+          mode(best.tight, best.two); lh(best.v);
+          if (this.leavePop.photo) grow(li, small ? 150 : 220, window.innerHeight, 12, ok);
+          const hm = b.querySelector('.lvp-home'), td = b.querySelector('.lvp-todo'); grow(lt, 1, 1.5, .05, () => ok() && !(hm && td && td.offsetHeight > hm.offsetHeight * .8));
+        } else {
+          mode(true, !small && spans.length > 2);
+          for (let s = .95; s >= .45; s -= .05) { lh(min * s); lt(s); li(220 * s); if (ok()) break; }
+        }
+      });
+    },
     pickGachaCard() {
       const RATES = { SSR: 15, SR: 35, N: 50 };
       const pool = this.gachaCardPool;
@@ -7082,8 +7254,15 @@ const __app = createApp({
     },
     sceneDigEnd(p) {
       const st = this.students.find(s => s.id === p.id); if (!st) return;
+      if (p.digC) { p.digT = 400; return; }   // 還在跟雲端登記，先繼續挖
       const day = this.ensureDay(); if (!day.dig) day.dig = {};
-      if (this.teacherMode && this.sceneDigOn && (day.dig[st.id] || 0) < SCENE_CONF.digPerDay && Math.random() < SCENE_CONF.digChance) {
+      const win = p.digW; p.digW = 0;
+      if (!win && this.sceneDigOn && (day.dig[st.id] || 0) < SCENE_CONF.digPerDay && Math.random() < SCENE_CONF.digChance) {
+        p.digC = 1; p.digT = 400;
+        this.sceneDigClaim(st.id).then(ok => { p.digC = 0; p.digW = ok ? 1 : 2; });
+        return;
+      }
+      if (win === 1 && !p.rest && (day.dig[st.id] || 0) < SCENE_CONF.digPerDay) {
         day.dig[st.id] = (day.dig[st.id] || 0) + 1;
         // 寶箱先跳出來打開，再浮出 +1
         this.sceneChest = st.id; p.hold = 4200;
@@ -7093,11 +7272,25 @@ const __app = createApp({
       } else this.sceneSay(p, SCENE_CONF.digItems[Math.floor(Math.random() * SCENE_CONF.digItems.length)], 2200);
       p.wait = 2500;
     },
+    // 有雲端時先登記「這位今天挖到了」，登記成功才加分；兩台同時開著也只有一台加得到
+    async sceneDigClaim(id) {
+      if (!this.cfg().endpoint) return true;
+      try {
+        const cur = await this.gas('GET', { action: 'load' }); if (!cur.state) return false;
+        const s = JSON.parse(JSON.stringify(cur.state)), k = pkTodayKey();
+        s.daily = s.daily || {}; s.daily.days = s.daily.days || {};
+        const d = s.daily.days[k] = s.daily.days[k] || {}; d.dig = d.dig || {};
+        if ((d.dig[id] || 0) >= SCENE_CONF.digPerDay) return false;
+        d.dig[id] = (d.dig[id] || 0) + 1;
+        await this.gas('POST', { action: 'save' }, { state: s, base: cur.rev });
+        return true;
+      } catch (e) { return false; }
+    },
     sceneStep(S, dt, ts) {
       if (ts - S.check > 600 || !S.check) { S.check = ts; this.sceneSync(S); }
       if (!S.still) {
         if ((S.meet -= dt) <= 0) { S.meet = SCENE_CONF.meetEvery * 1000 * (.6 + Math.random() * .8); this.sceneMeet(S); }
-        if ((S.dig -= dt) <= 0) { S.dig = SCENE_CONF.digEvery * 1000 * (.6 + Math.random() * .8); if (this.teacherMode && this.sceneDigOn) this.sceneDigStart(S); }
+        if ((S.dig -= dt) <= 0) { S.dig = SCENE_CONF.digEvery * 1000 * (.6 + Math.random() * .8); if (this.sceneDigOn) this.sceneDigStart(S); }
         if ((S.game -= dt) <= 0) { S.game = SCENE_CONF.gameEvery * 1000 * (.6 + Math.random() * .8); if (!this.sceneGameStart(S)) S.game = 1200; }
         if (!S.games.some(G => G.k === 'swim') && (S.swim -= dt) <= 0) { S.swim = 7000 + Math.random() * 6000; if (this.sceneOn('swim')) this.sceneGameNew(S, 'swim', this.sceneFree(S, true)); }
         S.games.slice().forEach(G => this.sceneGameStep(S, G, dt));
@@ -7150,7 +7343,7 @@ const __app = createApp({
       });
     },
     // 午餐計時：一次只跑一個，按了就從頭開始
-    lunTimer(k) { this.resetTimer(k === 'brush' ? 'gargle' : 'brush'); this.resetTimer(k); this.setTimerMode(k); this.startTimer(k); },
+    lunTimer(k) { this.prepStop();this.resetTimer(k === 'brush' ? 'gargle' : 'brush'); this.resetTimer(k); this.setTimerMode(k); this.startTimer(k); },
     // 影片 8 秒內沒載入就說明原因，不要只留一片黑
     ytWatch() {
       clearTimeout(this._ytW);
